@@ -117,18 +117,15 @@
 </head>
 <body class="pagina-storia">
   <main>
-    <nav class="menu-storia" aria-label="Menu della storia">
-      <a href="index.html">Tutte le storie</a>
-      <div class="versioni">
-          <a class="versione" href="7A.html" aria-label="Il cancro nel mondo, 7A">7A</a>
-          <a class="versione" href="7O.html" aria-label="Il cancro nel mondo, 7O" aria-current="page">7O</a>
-      </div>
+    <nav class="menu-storia passo-percorso" aria-label="Percorso">
+      <a href="index.html">Menu</a>
+      <span>Storia 7 di 10 · Lettura 2 di 2 <strong>7O</strong></span>
     </nav>
     <article aria-labelledby="titolo">
       <header>
         <h1 id="titolo">I decessi per cancro sono aumentati, ma nel mondo si sono fatti progressi contro la malattia</h1>
       </header>
-      <figure class="chart">
+      <figure class="chart" id="grafico">
         <img src="https://ourworldindata.org/cdn-cgi/imagedelivery/qLq-8BTgXU8yG0N6HnOy8g/225e5928-53ac-43b8-ca73-dd70481a1300/w=1620" width="1620" height="1620"
              alt="Dal 1980 al 2021 il numero di morti per cancro è più che raddoppiato; il tasso grezzo è aumentato di meno del 20% e il tasso standardizzato per età è diminuito di oltre il 20%." decoding="async">
         <figcaption><a href="https://ourworldindata.org/cdn-cgi/imagedelivery/qLq-8BTgXU8yG0N6HnOy8g/225e5928-53ac-43b8-ca73-dd70481a1300/w=1620" hreflang="en">Grafico di Our World in Data</a>. Dati: IHME, Global Burden of Disease (2024).</figcaption>
@@ -149,21 +146,59 @@
           <tr><td>Fonte dei dati</td><td lang="en">Data source</td></tr>
         </tbody>
       </table>
-      <div class="body">
+      <div class="body" id="testo">
         <p>Negli ultimi quattro decenni il numero di persone che muoiono di cancro ogni anno nel mondo <a href="https://ourworldindata.org/grapher/global-health?country=~OWID_WRL&amp;health_area=non_communicable_diseases&amp;indicator=cancer&amp;metric=number_of_deaths&amp;source=ihme&amp;tab=line">è raddoppiato</a>. A prima vista potrebbe sembrare che il cancro sia diventato più frequente e che le cure non siano migliorate. Quel dato, da solo, dà un quadro fuorviante.</p>
         <p>Rispetto al 1980, nel mondo ci sono <a href="https://ourworldindata.org/grapher/population-by-age-group?time=1980..latest">quasi quattro miliardi di persone in più</a>, e molte hanno un’età più avanzata. Questo conta molto, perché i tassi di cancro <a href="https://ourworldindata.org/cancer#cancer-risks-rise-steeply-with-age">aumentano nettamente con l’età</a>.</p>
         <p>Il grafico mostra tre misure. Il numero totale di decessi per cancro conta tutte le persone morte per la malattia: è il dato che è raddoppiato. Il tasso grezzo di mortalità, in giallo, tiene conto della dimensione della popolazione: l’aumento passa da oltre il 100% a circa il 20%. Il tasso di mortalità standardizzato per età, in blu, tiene conto anche dell’invecchiamento delle popolazioni e risulta diminuito di oltre il 20%.</p>
         <p>In media, in un dato anno una persona ha oggi una probabilità di morire di cancro inferiore a quella che aveva in passato una persona di età simile. C’è ancora molta strada da fare nella prevenzione e nella cura del cancro, e i dati mostrano che ci sono già stati progressi.</p>
         <p><a href="https://ourworldindata.org/cancer">Leggi gli approfondimenti e scopri come si evolvono le tendenze per i diversi tipi di tumore.</a></p>
       </div>
+      <section class="domande" aria-labelledby="titolo-domande">
+        <h2 id="titolo-domande">Ora rispondi alle domande</h2>
+        <p id="istruzioni-domande">Per ogni domanda, scegli una sola risposta. Puoi rileggere la storia o guardare il grafico.</p>
+        <form id="domande" data-scheda="comprensione-7O" data-prossimo="gradimento.html?storia=7" aria-describedby="istruzioni-domande">
+          <fieldset>
+            <legend>1. Rispetto al 1980, com’è cambiato il numero di persone morte di cancro ogni anno nel mondo?</legend>
+            <div class="scelte">
+              <label for="domanda-1-1">
+                <input type="radio" id="domanda-1-1" name="domanda-1" value="1" required>
+                <span>È diventato circa la metà</span>
+              </label>
+              <label for="domanda-1-2">
+                <input type="radio" id="domanda-1-2" name="domanda-1" value="2">
+                <span>È diventato circa il doppio</span>
+              </label>
+              <label for="domanda-1-3">
+                <input type="radio" id="domanda-1-3" name="domanda-1" value="3">
+                <span>È diventato circa il triplo</span>
+              </label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>2. Quando si confrontano persone della stessa età, come è cambiata la probabilità di morire di cancro in un anno?</legend>
+            <div class="scelte">
+              <label for="domanda-2-1">
+                <input type="radio" id="domanda-2-1" name="domanda-2" value="1" required>
+                <span>È rimasta uguale</span>
+              </label>
+              <label for="domanda-2-2">
+                <input type="radio" id="domanda-2-2" name="domanda-2" value="2">
+                <span>È aumentata</span>
+              </label>
+              <label for="domanda-2-3">
+                <input type="radio" id="domanda-2-3" name="domanda-2" value="3">
+                <span>È diminuita</span>
+              </label>
+            </div>
+          </fieldset>
+          <button class="azione" type="submit" hidden>Continua</button>
+        </form>
+      </section>
       <footer class="fonte-storia">
         <p>Fonte: Hannah Ritchie, <a href="https://ourworldindata.org/data-insights/global-deaths-from-cancer-have-increased-but-the-world-has-made-progress-against-it" hreflang="en">Our World in Data</a>. <a href="https://creativecommons.org/licenses/by/4.0/deed.it" rel="license">CC BY 4.0</a>.</p>
       </footer>
     </article>
-    <nav class="passaggio-storie" aria-label="Ordine di lettura">
-      <a href="7A.html">Precedente <span>7A</span></a>
-      <a href="8A.html">Successiva <span>8A</span></a>
-    </nav>
   </main>
+  <script src="percorso.js"></script>
 </body>
 </html>

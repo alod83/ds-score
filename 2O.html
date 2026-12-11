@@ -117,18 +117,15 @@
 </head>
 <body class="pagina-storia">
   <main>
-    <nav class="menu-storia" aria-label="Menu della storia">
-      <a href="index.html">Tutte le storie</a>
-      <div class="versioni">
-          <a class="versione" href="2O.html" aria-label="Le foreste nel mondo, 2O" aria-current="page">2O</a>
-          <a class="versione" href="2A.html" aria-label="Le foreste nel mondo, 2A">2A</a>
-      </div>
+    <nav class="menu-storia passo-percorso" aria-label="Percorso">
+      <a href="index.html">Menu</a>
+      <span>Storia 2 di 10 · Lettura 1 di 2 <strong>2O</strong></span>
     </nav>
     <article aria-labelledby="titolo">
       <header>
         <h1 id="titolo">La deforestazione non è più inevitabile</h1>
       </header>
-      <figure class="chart">
+      <figure class="chart" id="grafico">
         <img src="https://ourworldindata.org/cdn-cgi/imagedelivery/qLq-8BTgXU8yG0N6HnOy8g/6bdd71cd-635d-4d63-04a9-728db7336e00/w=1620" width="1620" height="1620"
              alt="Mappa mondiale con la superficie forestale per regione nel 1990 e nel 2025. Superficie nel 1990 e nel 2025, in milioni di chilometri quadrati: Nord e Centro America 7,7 e 7,8; Sud America 10,3 e 8,5; Europa 10,0 e 10,4; Africa 7,8 e 6,6; Asia occidentale, centrale e orientale 2,6 e 3,4; Asia meridionale e sud-orientale 3,2 e 2,9; Oceania 1,8 e 1,8." decoding="async">
         <figcaption><a href="https://ourworldindata.org/cdn-cgi/imagedelivery/qLq-8BTgXU8yG0N6HnOy8g/6bdd71cd-635d-4d63-04a9-728db7336e00/w=1620" hreflang="en">Grafico di Our World in Data</a>. Dati: FAO, Global Forest Resources Assessment (2025).</figcaption>
@@ -151,7 +148,7 @@
           <tr><td>Fonte dei dati</td><td lang="en">Data source</td></tr>
         </tbody>
       </table>
-      <div class="body">
+      <div class="body" id="testo">
         <p>In passato, le foreste di tutto il mondo sono state abbattute <a href="https://ourworldindata.org/world-lost-one-third-forests">su vasta scala</a>. Abbiamo perso alcuni degli ecosistemi più ricchi del pianeta.</p>
         <p>Negli ultimi decenni il quadro è diventato più complesso. La deforestazione continua, ma oggi il suo andamento varia da regione a regione. Dal 1990 alcune regioni hanno continuato a perdere vaste superfici forestali, mentre altre hanno rallentato o persino invertito questa tendenza di lungo periodo.</p>
         <p>La mappa mostra come è cambiata la superficie forestale nelle diverse regioni, sulla base dei dati più recenti dell’Organizzazione delle Nazioni Unite per l’alimentazione e l’agricoltura (FAO).</p>
@@ -159,14 +156,52 @@
         <p>Questi aumenti mostrano che la deforestazione è reversibile. Quando la pressione sul territorio diminuisce, le foreste possono ricrescere.</p>
         <p><a href="https://ourworldindata.org/global-forest-transition">In un articolo precedente ho spiegato perché si verifica la deforestazione e che cosa possiamo fare per porre fine a questa lunga storia.</a></p>
       </div>
+      <section class="domande" aria-labelledby="titolo-domande">
+        <h2 id="titolo-domande">Ora rispondi alle domande</h2>
+        <p id="istruzioni-domande">Per ogni domanda, scegli una sola risposta. Puoi rileggere la storia o guardare il grafico.</p>
+        <form id="domande" data-scheda="comprensione-2O" data-prossimo="2A.html" aria-describedby="istruzioni-domande">
+          <fieldset>
+            <legend>1. Dove sono andati persi circa 1,8 milioni di chilometri quadrati di foresta tra il 1990 e il 2025?</legend>
+            <div class="scelte">
+              <label for="domanda-1-1">
+                <input type="radio" id="domanda-1-1" name="domanda-1" value="1" required>
+                <span>In Sud America</span>
+              </label>
+              <label for="domanda-1-2">
+                <input type="radio" id="domanda-1-2" name="domanda-1" value="2">
+                <span>In Africa</span>
+              </label>
+              <label for="domanda-1-3">
+                <input type="radio" id="domanda-1-3" name="domanda-1" value="3">
+                <span>In Europa</span>
+              </label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>2. Tra Europa e Asia occidentale, centrale e orientale, dove sono cresciute di più le foreste?</legend>
+            <div class="scelte">
+              <label for="domanda-2-1">
+                <input type="radio" id="domanda-2-1" name="domanda-2" value="1" required>
+                <span>In Europa</span>
+              </label>
+              <label for="domanda-2-2">
+                <input type="radio" id="domanda-2-2" name="domanda-2" value="2">
+                <span>Sono cresciute della stessa quantità</span>
+              </label>
+              <label for="domanda-2-3">
+                <input type="radio" id="domanda-2-3" name="domanda-2" value="3">
+                <span>In Asia occidentale, centrale e orientale</span>
+              </label>
+            </div>
+          </fieldset>
+          <button class="azione" type="submit" hidden>Continua</button>
+        </form>
+      </section>
       <footer class="fonte-storia">
         <p>Fonte: Max Roser, <a href="https://ourworldindata.org/data-insights/deforestation-is-no-longer-inevitable" hreflang="en">Our World in Data</a>. <a href="https://creativecommons.org/licenses/by/4.0/deed.it" rel="license">CC BY 4.0</a>.</p>
       </footer>
     </article>
-    <nav class="passaggio-storie" aria-label="Ordine di lettura">
-      <a href="1A.html">Precedente <span>1A</span></a>
-      <a href="2A.html">Successiva <span>2A</span></a>
-    </nav>
   </main>
+  <script src="percorso.js"></script>
 </body>
 </html>

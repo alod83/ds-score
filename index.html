@@ -4,25 +4,2048 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Le dieci storie</title>
+  <style id="stile-lettura"></style>
   <link rel="stylesheet" href="stile.css">
+  <script src="percorso.js" defer></script>
+  <script src="raccolta.js" defer></script>
 </head>
 <body class="pagina-menu">
   <main>
-    <h1>Le dieci storie</h1>
-    <nav aria-label="Scegli una storia">
-      <ol class="elenco-storie" role="list">
-        <li><span>La plastica nell’oceano</span><div class="versioni"><a href="1O.html" aria-label="La plastica nell’oceano, 1O">1O</a><a href="1A.html" aria-label="La plastica nell’oceano, 1A">1A</a></div></li>
-        <li><span>Le foreste nel mondo</span><div class="versioni"><a href="2O.html" aria-label="Le foreste nel mondo, 2O">2O</a><a href="2A.html" aria-label="Le foreste nel mondo, 2A">2A</a></div></li>
-        <li><span>Carne bovina e foreste</span><div class="versioni"><a href="3O.html" aria-label="Carne bovina e foreste, 3O">3O</a><a href="3A.html" aria-label="Carne bovina e foreste, 3A">3A</a></div></li>
-        <li><span>La velocità con cui installiamo nuovi pannelli solari</span><div class="versioni"><a href="4O.html" aria-label="La velocità con cui installiamo nuovi pannelli solari, 4O">4O</a><a href="4A.html" aria-label="La velocità con cui installiamo nuovi pannelli solari, 4A">4A</a></div></li>
-        <li><span>L’energia solare in Ungheria</span><div class="versioni"><a href="5O.html" aria-label="L’energia solare in Ungheria, 5O">5O</a><a href="5A.html" aria-label="L’energia solare in Ungheria, 5A">5A</a></div></li>
-        <li><span>I bambini sotto i cinque anni</span><div class="versioni"><a href="6A.html" aria-label="I bambini sotto i cinque anni, 6A">6A</a><a href="6O.html" aria-label="I bambini sotto i cinque anni, 6O">6O</a></div></li>
-        <li><span>Il cancro nel mondo</span><div class="versioni"><a href="7A.html" aria-label="Il cancro nel mondo, 7A">7A</a><a href="7O.html" aria-label="Il cancro nel mondo, 7O">7O</a></div></li>
-        <li><span>L’accesso all’elettricità</span><div class="versioni"><a href="8A.html" aria-label="L’accesso all’elettricità, 8A">8A</a><a href="8O.html" aria-label="L’accesso all’elettricità, 8O">8O</a></div></li>
-        <li><span>Imparare a leggere e scrivere</span><div class="versioni"><a href="9A.html" aria-label="Imparare a leggere e scrivere, 9A">9A</a><a href="9O.html" aria-label="Imparare a leggere e scrivere, 9O">9O</a></div></li>
-        <li><span>La copertura della rete 4G</span><div class="versioni"><a href="10A.html" aria-label="La copertura della rete 4G, 10A">10A</a><a href="10O.html" aria-label="La copertura della rete 4G, 10O">10O</a></div></li>
-      </ol>
-    </nav>
+    <div id="schermata"></div>
+    <p class="avviso-salvataggio" id="avviso-salvataggio" role="status" hidden>In questo browser le risposte restano disponibili finché questa pagina è aperta. Scarica il CSV prima di chiuderla.</p>
+    <noscript>Attiva JavaScript nel browser per leggere le storie e salvare le risposte.</noscript>
+    <template id="modello-inizio">
+      <h1>Le dieci storie</h1>
+      <p class="introduzione-percorso">Leggi una storia alla volta. Dopo ogni lettura rispondi a due domande. Alla fine scoprirai il tuo punteggio.</p>
+      <form class="inizio-percorso" id="inizio-percorso">
+        <label for="codice-bambino">Il tuo codice</label>
+        <p id="aiuto-codice">Scrivi il codice che ti è stato dato, per esempio B01. Usa lettere e numeri.</p>
+        <input id="codice-bambino" name="codice" required maxlength="24" pattern="[A-Za-z0-9]{1,24}" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="aiuto-codice">
+        <button class="azione" type="submit">Inizia o riprendi</button>
+      </form>
+      <details class="indice-percorso">
+        <summary>Risposte raccolte</summary>
+        <p>Assegna un codice diverso a ogni bambino. Usa solo il codice nel percorso.</p>
+        <p id="conteggio-percorsi"></p>
+        <button class="azione" type="button" data-scarica="tutte" disabled>Scarica tutte le risposte (CSV)</button>
+      </details>
+    </template>
+    <template id="modello-fine">
+      <h1>Il tuo risultato</h1>
+      <p class="punteggio-finale" id="punteggio-finale"></p>
+      <p>Apri una storia per vedere le tue risposte. Puoi rileggere i passaggi sulle domande da rivedere.</p>
+      <div id="dettaglio-risultato"></div>
+      <div class="azioni-fine">
+        <button class="azione" type="button" data-scarica="bambino">Scarica le risposte (CSV)</button>
+        <button class="link-menu" type="button" data-menu>Torna al menu</button>
+      </div>
+    </template>
+    <template id="lettura-1O">
+      <nav class="menu-storia passo-percorso" aria-label="Percorso">
+        <button type="button" class="link-menu" data-menu>Menu</button>
+        <span>Storia 1 di 10 · Lettura 1 di 2 <strong>1O</strong></span>
+      </nav>
+      <article aria-labelledby="titolo">
+        <header>
+          <h1 id="titolo">Quanta plastica di scarto finisce nell’oceano?</h1>
+        </header>
+        <figure class="chart">
+          <img src="https://ourworldindata.org/cdn-cgi/imagedelivery/qLq-8BTgXU8yG0N6HnOy8g/18bbac20-0aee-407a-2ef0-5400298dff00/w=1620" width="1620" height="1620"
+               alt="Dei 353 milioni di tonnellate prodotti, 82 milioni sono gestiti male o abbandonati, 19 milioni si disperdono nell’ambiente, 6 raggiungono fiumi e coste e 1,7 arrivano nell’oceano." decoding="async">
+          <figcaption><a href="https://ourworldindata.org/cdn-cgi/imagedelivery/qLq-8BTgXU8yG0N6HnOy8g/18bbac20-0aee-407a-2ef0-5400298dff00/w=1620" hreflang="en">Grafico di Our World in Data</a>. Dati: OCSE, Global Plastic Outlook (2022), dati del 2019.</figcaption>
+        </figure>
+        <table class="chart-terms">
+          <caption>Testi del grafico</caption>
+          <thead>
+            <tr><th scope="col">Italiano</th><th scope="col">Inglese</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Circa lo 0,5% dei rifiuti di plastica nel mondo finisce nell’oceano</td><td lang="en">Around 0.5% of global plastic waste ends up in the ocean</td></tr>
+            <tr><td>Il percorso della plastica verso l’oceano nel mondo, in milioni di tonnellate all’anno.</td><td lang="en">The global pathway of plastic to the ocean, in million tonnes per year.</td></tr>
+            <tr><td>Rifiuti di plastica prodotti</td><td lang="en">Plastic waste generated</td></tr>
+            <tr><td>Rifiuti di plastica gestiti in modo inadeguato o abbandonati</td><td lang="en">Mismanaged and littered plastic waste</td></tr>
+            <tr><td>Dispersi nell’ambiente</td><td lang="en">Leaked to the environment</td></tr>
+            <tr><td>Dispersi nei fiumi e lungo le coste</td><td lang="en">Leaked to rivers and coasts</td></tr>
+            <tr><td>Trasportati fino all’oceano</td><td lang="en">Transported to the ocean</td></tr>
+            <tr><td>Il 23% è gestito in modo inadeguato. Il resto viene smaltito in discarica, riciclato o incenerito.</td><td lang="en">23% is mismanaged. The rest is landfilled, recycled, or incinerated.</td></tr>
+            <tr><td>Dati del 2019.</td><td lang="en">Data for 2019.</td></tr>
+            <tr><td>Fonte dei dati</td><td lang="en">Data source</td></tr>
+          </tbody>
+        </table>
+        <div class="body">
+          <p>Molti di noi avranno visto le immagini impressionanti della plastica nell’oceano: bottiglie e involucri ammassati, o rifiuti accumulati lungo la costa. Ma quanta della plastica che buttiamo nel mondo finisce nell’oceano?</p>
+          <p>Nel 2020 Gapminder ha <a href="https://www.gapminder.org/upgrader/q14/">posto questa domanda</a> a persone in Svezia, Norvegia, Finlandia, Danimarca e Regno Unito. Potevano scegliere fra tre risposte:</p>
+          <ol type="A"><li>Meno dell’1%</li><li>Meno del 36%</li><li>Meno del 66%</li></ol>
+          <p>Quasi nove persone su dieci hanno scelto B o C, pensando che la quota superasse un terzo.</p>
+          <p>La risposta corretta era A: circa lo 0,5% dei rifiuti di plastica finisce nell’oceano.</p>
+          <p>Il grafico mostra come l’OCSE arriva a questa stima. Nel mondo produciamo circa 350 milioni di tonnellate di rifiuti di plastica all’anno. La maggior parte viene gestita in modo responsabile, in discariche sicure, con il riciclo o con l’incenerimento. Circa un quarto, però, viene gestito male o abbandonato.</p>
+          <p>Una parte sempre più piccola di questi rifiuti si disperde nell’ambiente, raggiunge poi fiumi e coste e, infine, arriva nell’oceano. Qui finiscono circa 1,7 milioni di tonnellate, pari a circa lo 0,5% di tutti i rifiuti di plastica prodotti.</p>
+          <p>Si tende a pensare che la maggior parte della nostra plastica finisca nell’oceano, quando in realtà ci arriva solo una minima parte. Questo dovrebbe rendere più facile affrontare l’inquinamento da plastica: sappiamo già come gestirne bene la maggior parte. La sfida è fare in modo che tutta la plastica venga gestita così.</p>
+          <p><a href="https://ourworldindata.org/how-much-plastic-waste-ends-up-in-the-ocean">Leggi il mio articolo, in cui approfondisco la questione.</a></p>
+        </div>
+        <section class="domande" aria-labelledby="titolo-domande">
+          <h2 id="titolo-domande">Ora rispondi alle domande</h2>
+          <p id="istruzioni-domande">Per ogni domanda, scegli una sola risposta. Puoi rileggere la storia o guardare il grafico.</p>
+          <form id="domande" aria-describedby="istruzioni-domande">
+            <fieldset>
+              <legend>1. Secondo la stima, quanti milioni di tonnellate di rifiuti di plastica finiscono nell’oceano in un anno?</legend>
+              <div class="scelte">
+                <label for="domanda-1-1">
+                  <input type="radio" id="domanda-1-1" name="domanda-1" value="1" required>
+                  <span>6 milioni</span>
+                </label>
+                <label for="domanda-1-2">
+                  <input type="radio" id="domanda-1-2" name="domanda-1" value="2">
+                  <span>1,7 milioni</span>
+                </label>
+                <label for="domanda-1-3">
+                  <input type="radio" id="domanda-1-3" name="domanda-1" value="3">
+                  <span>19 milioni</span>
+                </label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>2. Quale quantità è più grande nel grafico?</legend>
+              <div class="scelte">
+                <label for="domanda-2-1">
+                  <input type="radio" id="domanda-2-1" name="domanda-2" value="1" required>
+                  <span>La plastica che arriva a fiumi e coste</span>
+                </label>
+                <label for="domanda-2-2">
+                  <input type="radio" id="domanda-2-2" name="domanda-2" value="2">
+                  <span>La plastica che arriva nell’oceano</span>
+                </label>
+                <label for="domanda-2-3">
+                  <input type="radio" id="domanda-2-3" name="domanda-2" value="3">
+                  <span>Le due quantità sono uguali</span>
+                </label>
+              </div>
+            </fieldset>
+            <button class="azione" type="submit" hidden>Continua</button>
+          </form>
+        </section>
+        <footer class="fonte-storia">
+          <p>Fonte: Hannah Ritchie, <a href="https://ourworldindata.org/data-insights/what-share-of-plastic-waste-ends-up-in-the-ocean" hreflang="en">Our World in Data</a>. <a href="https://creativecommons.org/licenses/by/4.0/deed.it" rel="license">CC BY 4.0</a>.</p>
+        </footer>
+      </article>
+    </template>
+    <template id="lettura-1A">
+      <nav class="menu-storia passo-percorso" aria-label="Percorso">
+        <button type="button" class="link-menu" data-menu>Menu</button>
+        <span>Storia 1 di 10 · Lettura 2 di 2 <strong>1A</strong></span>
+      </nav>
+      <article aria-labelledby="titolo">
+        <h1 id="titolo">Dove va a finire la plastica che buttiamo?</h1>
+        <p>Una bottiglia vuota è un rifiuto di plastica. Lo sono anche le confezioni che buttiamo via. A volte vediamo bottiglie e confezioni galleggiare in mare. Quanta della plastica che buttiamo arriva fin lì?</p>
+        <p>Nel 2020 un gruppo di ricerca ha fatto questa domanda in cinque paesi europei. Quasi <strong>9 persone su 10</strong> hanno scelto una risposta che indicava una quantità molto più alta di quella stimata dai ricercatori.</p>
+        <h2>Circa un sacco su 200</h2>
+        <p>Immagina tutti i rifiuti di plastica del mondo divisi in 200 sacchi uguali. La quantità che arriva nell’oceano riempirebbe <strong>circa un sacco</strong>. È quello che significa lo 0,5%.</p>
+        <p>Nel 2019 il mondo ha prodotto 353 milioni di tonnellate di rifiuti di plastica. Una tonnellata è mille chili. Nell’oceano ne sono finite circa 1,7 milioni di tonnellate. Anche una piccola parte può pesare tantissimo.</p>
+        <figure class="racconto-grafico" aria-labelledby="titolo-grafico">
+        <figcaption id="titolo-grafico">Quanta plastica arriva nell’oceano?</figcaption>
+        <p class="unita">Ogni riquadro rappresenta uno dei 200 sacchi immaginari.</p>
+        <div class="riquadri" aria-hidden="true">
+          <span class="nell-oceano"></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+          <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+          <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+          <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+          <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+          <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+          <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+          <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+          <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+          <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+        </div>
+        <p class="spiegazione-riquadri"><span class="riquadro-evidenziato" aria-hidden="true"></span><span>Il riquadro scuro mostra la parte che arriva nell’oceano. È circa <strong>1 su 200</strong>.</span></p>
+        </figure>
+        <h2>Come ci arriva?</h2>
+        <p>Quasi un quarto della plastica buttata era stato abbandonato o raccolto e trattato male. Una parte è finita a terra o in acqua. Una quantità più piccola ha raggiunto i fiumi e le coste. Da lì, solo una parte è arrivata nell’oceano.</p>
+        <p>La maggior parte dei rifiuti di plastica viene trattata in luoghi sicuri. Alcuni rifiuti vengono bruciati in impianti fatti apposta. Altri vengono riciclati, cioè usati per fare nuovi oggetti. Altri ancora vengono raccolti e conservati in luoghi appositi. Sappiamo già come trattarne gran parte. La sfida è farlo anche con il resto.</p>
+        <section class="domande" aria-labelledby="titolo-domande">
+          <h2 id="titolo-domande">Ora rispondi alle domande</h2>
+          <p id="istruzioni-domande">Per ogni domanda, scegli una sola risposta. Puoi rileggere la storia o guardare il grafico.</p>
+          <form id="domande" aria-describedby="istruzioni-domande">
+            <fieldset>
+              <legend>1. Quanti milioni di tonnellate di rifiuti di plastica sono stati prodotti nel mondo nel 2019?</legend>
+              <div class="scelte">
+                <label for="domanda-1-1">
+                  <input type="radio" id="domanda-1-1" name="domanda-1" value="1" required>
+                  <span>1,7 milioni</span>
+                </label>
+                <label for="domanda-1-2">
+                  <input type="radio" id="domanda-1-2" name="domanda-1" value="2">
+                  <span>82 milioni</span>
+                </label>
+                <label for="domanda-1-3">
+                  <input type="radio" id="domanda-1-3" name="domanda-1" value="3">
+                  <span>353 milioni</span>
+                </label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>2. Nell’esempio dei 200 sacchi, quale gruppo contiene più sacchi?</legend>
+              <div class="scelte">
+                <label for="domanda-2-1">
+                  <input type="radio" id="domanda-2-1" name="domanda-2" value="1" required>
+                  <span>Tra quelli che arrivano nell’oceano</span>
+                </label>
+                <label for="domanda-2-2">
+                  <input type="radio" id="domanda-2-2" name="domanda-2" value="2">
+                  <span>Tra quelli che non arrivano nell’oceano</span>
+                </label>
+                <label for="domanda-2-3">
+                  <input type="radio" id="domanda-2-3" name="domanda-2" value="3">
+                  <span>Ce ne sono tanti da una parte quanti dall’altra</span>
+                </label>
+              </div>
+            </fieldset>
+            <button class="azione" type="submit" hidden>Continua</button>
+          </form>
+        </section>
+        <footer class="fonte-storia">
+          <p>Fonte: Hannah Ritchie, <a href="https://ourworldindata.org/data-insights/what-share-of-plastic-waste-ends-up-in-the-ocean" hreflang="en">Our World in Data</a>. <a href="https://creativecommons.org/licenses/by/4.0/deed.it" rel="license">CC BY 4.0</a>.</p>
+        </footer>
+      </article>
+    </template>
+    <template id="lettura-2O">
+      <nav class="menu-storia passo-percorso" aria-label="Percorso">
+        <button type="button" class="link-menu" data-menu>Menu</button>
+        <span>Storia 2 di 10 · Lettura 1 di 2 <strong>2O</strong></span>
+      </nav>
+      <article aria-labelledby="titolo">
+        <header>
+          <h1 id="titolo">La deforestazione non è più inevitabile</h1>
+        </header>
+        <figure class="chart">
+          <img src="https://ourworldindata.org/cdn-cgi/imagedelivery/qLq-8BTgXU8yG0N6HnOy8g/6bdd71cd-635d-4d63-04a9-728db7336e00/w=1620" width="1620" height="1620"
+               alt="Mappa mondiale con la superficie forestale per regione nel 1990 e nel 2025. Superficie nel 1990 e nel 2025, in milioni di chilometri quadrati: Nord e Centro America 7,7 e 7,8; Sud America 10,3 e 8,5; Europa 10,0 e 10,4; Africa 7,8 e 6,6; Asia occidentale, centrale e orientale 2,6 e 3,4; Asia meridionale e sud-orientale 3,2 e 2,9; Oceania 1,8 e 1,8." decoding="async">
+          <figcaption><a href="https://ourworldindata.org/cdn-cgi/imagedelivery/qLq-8BTgXU8yG0N6HnOy8g/6bdd71cd-635d-4d63-04a9-728db7336e00/w=1620" hreflang="en">Grafico di Our World in Data</a>. Dati: FAO, Global Forest Resources Assessment (2025).</figcaption>
+        </figure>
+        <table class="chart-terms">
+          <caption>Testi del grafico</caption>
+          <thead>
+            <tr><th scope="col">Italiano</th><th scope="col">Inglese</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Variazioni della superficie forestale per regione del mondo dal 1990</td><td lang="en">Changes in forest area by world region since 1990</td></tr>
+            <tr><td>Le foreste dell’America settentrionale e centrale si sono estese.</td><td lang="en">Forests in North and Central America have expanded.</td></tr>
+            <tr><td>Le foreste stanno tornando in Europa. Dal 1990 la superficie è aumentata di 412.000 km², pari a circa la superficie terrestre della Svezia.</td><td lang="en">Forests are returning to Europe. Since 1990, the area has increased by 412,000 km². That’s about the land area of Sweden.</td></tr>
+            <tr><td>In Asia occidentale, centrale e orientale, le foreste si sono estese di 750.000 km², più del doppio della superficie del Giappone.</td><td lang="en">In Western, Central, and East Asia, they have increased by 750,000 km² — more than twice the area of Japan.</td></tr>
+            <tr><td>Africa</td><td lang="en">Africa</td></tr>
+            <tr><td>In Asia meridionale e sud-orientale, le foreste si sono ridotte, soprattutto negli anni Novanta.</td><td lang="en">In South and Southeast Asia, they have declined, particularly in the 1990s.</td></tr>
+            <tr><td>Il Sud America è la regione in cui la deforestazione è stata più estesa. 1,8 milioni di km² equivalgono a circa il doppio della superficie del Venezuela.</td><td lang="en">South America was the region with the largest deforestation. 1.8 million km² is about twice the size of Venezuela.</td></tr>
+            <tr><td>La superficie forestale complessiva dell’Oceania è rimasta invariata.</td><td lang="en">The aggregate forest area in Oceania has not changed.</td></tr>
+            <tr><td>Milioni di km²</td><td lang="en">M km²</td></tr>
+            <tr><td>Fonte dei dati</td><td lang="en">Data source</td></tr>
+          </tbody>
+        </table>
+        <div class="body">
+          <p>In passato, le foreste di tutto il mondo sono state abbattute <a href="https://ourworldindata.org/world-lost-one-third-forests">su vasta scala</a>. Abbiamo perso alcuni degli ecosistemi più ricchi del pianeta.</p>
+          <p>Negli ultimi decenni il quadro è diventato più complesso. La deforestazione continua, ma oggi il suo andamento varia da regione a regione. Dal 1990 alcune regioni hanno continuato a perdere vaste superfici forestali, mentre altre hanno rallentato o persino invertito questa tendenza di lungo periodo.</p>
+          <p>La mappa mostra come è cambiata la superficie forestale nelle diverse regioni, sulla base dei dati più recenti dell’Organizzazione delle Nazioni Unite per l’alimentazione e l’agricoltura (FAO).</p>
+          <p>La deforestazione è stata particolarmente estesa in Sud America e in Africa. Nello stesso periodo, la superficie forestale è aumentata in Europa, in America settentrionale e centrale e in ampie parti dell’Asia.</p>
+          <p>Questi aumenti mostrano che la deforestazione è reversibile. Quando la pressione sul territorio diminuisce, le foreste possono ricrescere.</p>
+          <p><a href="https://ourworldindata.org/global-forest-transition">In un articolo precedente ho spiegato perché si verifica la deforestazione e che cosa possiamo fare per porre fine a questa lunga storia.</a></p>
+        </div>
+        <section class="domande" aria-labelledby="titolo-domande">
+          <h2 id="titolo-domande">Ora rispondi alle domande</h2>
+          <p id="istruzioni-domande">Per ogni domanda, scegli una sola risposta. Puoi rileggere la storia o guardare il grafico.</p>
+          <form id="domande" aria-describedby="istruzioni-domande">
+            <fieldset>
+              <legend>1. Dove sono andati persi circa 1,8 milioni di chilometri quadrati di foresta tra il 1990 e il 2025?</legend>
+              <div class="scelte">
+                <label for="domanda-1-1">
+                  <input type="radio" id="domanda-1-1" name="domanda-1" value="1" required>
+                  <span>In Sud America</span>
+                </label>
+                <label for="domanda-1-2">
+                  <input type="radio" id="domanda-1-2" name="domanda-1" value="2">
+                  <span>In Africa</span>
+                </label>
+                <label for="domanda-1-3">
+                  <input type="radio" id="domanda-1-3" name="domanda-1" value="3">
+                  <span>In Europa</span>
+                </label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>2. Tra Europa e Asia occidentale, centrale e orientale, dove sono cresciute di più le foreste?</legend>
+              <div class="scelte">
+                <label for="domanda-2-1">
+                  <input type="radio" id="domanda-2-1" name="domanda-2" value="1" required>
+                  <span>In Europa</span>
+                </label>
+                <label for="domanda-2-2">
+                  <input type="radio" id="domanda-2-2" name="domanda-2" value="2">
+                  <span>Sono cresciute della stessa quantità</span>
+                </label>
+                <label for="domanda-2-3">
+                  <input type="radio" id="domanda-2-3" name="domanda-2" value="3">
+                  <span>In Asia occidentale, centrale e orientale</span>
+                </label>
+              </div>
+            </fieldset>
+            <button class="azione" type="submit" hidden>Continua</button>
+          </form>
+        </section>
+        <footer class="fonte-storia">
+          <p>Fonte: Max Roser, <a href="https://ourworldindata.org/data-insights/deforestation-is-no-longer-inevitable" hreflang="en">Our World in Data</a>. <a href="https://creativecommons.org/licenses/by/4.0/deed.it" rel="license">CC BY 4.0</a>.</p>
+        </footer>
+      </article>
+    </template>
+    <template id="lettura-2A">
+      <nav class="menu-storia passo-percorso" aria-label="Percorso">
+        <button type="button" class="link-menu" data-menu>Menu</button>
+        <span>Storia 2 di 10 · Lettura 2 di 2 <strong>2A</strong></span>
+      </nav>
+      <article aria-labelledby="titolo">
+        <h1 id="titolo">Dove stanno tornando le foreste?</h1>
+        <p>Per molto tempo le persone hanno abbattuto foreste in tante parti del mondo. Quando un terreno perde la sua foresta, si parla di <strong>deforestazione</strong>. Con gli alberi spariscono anche luoghi in cui vivono molte piante e molti animali.</p>
+        <h2>Dove le foreste si sono ridotte</h2>
+        <p>Tra il 1990 e il 2025, in 35 anni, l’America del Sud ha perso circa <strong>1,8 milioni di chilometri quadrati</strong> di foresta. Un chilometro quadrato è un quadrato con ogni lato lungo un chilometro. La superficie persa è circa due volte quella del Venezuela, un paese dell’America del Sud.</p>
+        <p>Anche l’Africa ha perso foreste. La loro superficie si è ridotta di circa 1,2 milioni di chilometri quadrati.</p>
+        <h2>Dove le foreste si sono estese</h2>
+        <p>In Europa, nello stesso periodo, le foreste sono cresciute di circa 412.000 chilometri quadrati. È più o meno la superficie terrestre della Svezia. Le foreste si sono estese anche nell’America del Nord, nell’America centrale e in alcune parti dell’Asia.</p>
+        <p>Se un terreno serve meno per altre attività, le piante hanno più spazio per crescere. Così, in alcuni luoghi, la foresta può tornare.</p>
+        <figure class="racconto-grafico" aria-labelledby="titolo-grafico">
+        <figcaption id="titolo-grafico">Quanto è cambiata la superficie delle foreste?</figcaption>
+        <p class="unita">Dal 1990 al 2025, in tre regioni del mondo.</p>
+        <dl class="misure">
+        <div class="misura" data-tono="calo">
+          <dt>America del Sud</dt>
+          <dd><strong>1,8 milioni di km² in meno</strong><span class="traccia" aria-hidden="true"><span class="barra" style="--quota:100.000000000%"></span></span></dd>
+        </div>
+        <div class="misura" data-tono="calo">
+          <dt>Africa</dt>
+          <dd><strong>1,2 milioni di km² in meno</strong><span class="traccia" aria-hidden="true"><span class="barra" style="--quota:66.666666667%"></span></span></dd>
+        </div>
+        <div class="misura">
+          <dt>Europa</dt>
+          <dd><strong>Circa 412.000 km² in più</strong><span class="traccia" aria-hidden="true"><span class="barra" style="--quota:22.888888889%"></span></span></dd>
+        </div>
+        </dl>
+        </figure>
+        <section class="domande" aria-labelledby="titolo-domande">
+          <h2 id="titolo-domande">Ora rispondi alle domande</h2>
+          <p id="istruzioni-domande">Per ogni domanda, scegli una sola risposta. Puoi rileggere la storia o guardare il grafico.</p>
+          <form id="domande" aria-describedby="istruzioni-domande">
+            <fieldset>
+              <legend>1. Dove sono andati persi circa 1,2 milioni di chilometri quadrati di foresta tra il 1990 e il 2025?</legend>
+              <div class="scelte">
+                <label for="domanda-1-1">
+                  <input type="radio" id="domanda-1-1" name="domanda-1" value="1" required>
+                  <span>In Europa</span>
+                </label>
+                <label for="domanda-1-2">
+                  <input type="radio" id="domanda-1-2" name="domanda-1" value="2">
+                  <span>In Africa</span>
+                </label>
+                <label for="domanda-1-3">
+                  <input type="radio" id="domanda-1-3" name="domanda-1" value="3">
+                  <span>In America del Sud</span>
+                </label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>2. Tra Africa e America del Sud, dove si è persa più foresta dal 1990 al 2025?</legend>
+              <div class="scelte">
+                <label for="domanda-2-1">
+                  <input type="radio" id="domanda-2-1" name="domanda-2" value="1" required>
+                  <span>In Africa</span>
+                </label>
+                <label for="domanda-2-2">
+                  <input type="radio" id="domanda-2-2" name="domanda-2" value="2">
+                  <span>Si è persa la stessa quantità</span>
+                </label>
+                <label for="domanda-2-3">
+                  <input type="radio" id="domanda-2-3" name="domanda-2" value="3">
+                  <span>In America del Sud</span>
+                </label>
+              </div>
+            </fieldset>
+            <button class="azione" type="submit" hidden>Continua</button>
+          </form>
+        </section>
+        <footer class="fonte-storia">
+          <p>Fonte: Max Roser, <a href="https://ourworldindata.org/data-insights/deforestation-is-no-longer-inevitable" hreflang="en">Our World in Data</a>. <a href="https://creativecommons.org/licenses/by/4.0/deed.it" rel="license">CC BY 4.0</a>.</p>
+        </footer>
+      </article>
+    </template>
+    <template id="lettura-3O">
+      <nav class="menu-storia passo-percorso" aria-label="Percorso">
+        <button type="button" class="link-menu" data-menu>Menu</button>
+        <span>Storia 3 di 10 · Lettura 1 di 2 <strong>3O</strong></span>
+      </nav>
+      <article aria-labelledby="titolo">
+        <header>
+          <h1 id="titolo">La produzione di carne bovina è stata la principale causa della deforestazione in questo secolo</h1>
+        </header>
+        <figure class="chart">
+          <img src="https://ourworldindata.org/cdn-cgi/imagedelivery/qLq-8BTgXU8yG0N6HnOy8g/928708bd-ac28-4edd-4ae2-7878c11c7700/w=1620" width="1620" height="1620"
+               alt="Carne bovina 41%, colture oleaginose 16%, piantagioni forestali 12%, cereali 12%, radici e tuberi 5%, ortaggi, frutta e frutta a guscio 5%, caffè, cacao e spezie 4%, fibre vegetali 2%, legumi 2%, zucchero 1%." decoding="async">
+          <figcaption><a href="https://ourworldindata.org/cdn-cgi/imagedelivery/qLq-8BTgXU8yG0N6HnOy8g/928708bd-ac28-4edd-4ae2-7878c11c7700/w=1620" hreflang="en">Grafico di Our World in Data</a>. Dati: Singh e Persson (2026).</figcaption>
+        </figure>
+        <table class="chart-terms">
+          <caption>Testi del grafico</caption>
+          <thead>
+            <tr><th scope="col">Italiano</th><th scope="col">Inglese</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Quali sono state le cause della deforestazione mondiale negli ultimi due decenni?</td><td lang="en">What drove global deforestation in the last two decades?</td></tr>
+            <tr><td>Tra il 2001 e il 2023 sono stati disboscati 128 milioni di ettari per fare spazio all’agricoltura e alle piantagioni. È una superficie pari a cinque volte quella del Regno Unito.</td><td lang="en">128 million hectares were deforested for agriculture and plantations between 2001 and 2023. That’s an area five times the size of the UK.</td></tr>
+            <tr><td>Carne bovina</td><td lang="en">Beef</td></tr>
+            <tr><td>Colture oleaginose (ad es. soia e palma da olio)</td><td lang="en">Oilseeds (e.g. soy, palm)</td></tr>
+            <tr><td>Attività forestali (carta e legno)</td><td lang="en">Forestry (paper, wood)</td></tr>
+            <tr><td>Cereali</td><td lang="en">Cereals</td></tr>
+            <tr><td>Radici e tuberi</td><td lang="en">Roots &amp; tubers</td></tr>
+            <tr><td>Ortaggi, frutta e frutta a guscio</td><td lang="en">Veg, fruits, nuts</td></tr>
+            <tr><td>Caffè, cacao e spezie</td><td lang="en">Coffee, cocoa, and spices</td></tr>
+            <tr><td>Fibre vegetali</td><td lang="en">Plant-based fibres</td></tr>
+            <tr><td>Legumi</td><td lang="en">Pulses</td></tr>
+            <tr><td>Zucchero</td><td lang="en">Sugar</td></tr>
+            <tr><td>La produzione di carne bovina è stata di gran lunga la causa principale, con oltre il 40% del totale.</td><td lang="en">Beef production has been the largest driver by far, contributing over 40% of the total.</td></tr>
+            <tr><td>Fonte dei dati</td><td lang="en">Data source</td></tr>
+          </tbody>
+        </table>
+        <div class="body">
+          <p>Negli ultimi due decenni sono stati disboscati circa 128 milioni di ettari per fare spazio all’agricoltura e alle piantagioni forestali. È una superficie pari a cinque volte quella del Regno Unito.</p>
+          <p>Che cosa ha determinato questa deforestazione?</p>
+          <p>Uno <a href="https://www.nature.com/articles/s43016-026-01305-4">studio recente</a> ha stimato il contributo di diversi prodotti agricoli negli ultimi decenni. Il grafico mostra la ripartizione.</p>
+          <p>La produzione di carne bovina è stata di gran lunga la causa principale, con oltre il 40% del totale. Si è trattato soprattutto di abbattere foreste per ricavare pascoli, in particolare in Brasile e in altri paesi dell’America Latina.</p>
+          <p>Al secondo posto ci sono le colture oleaginose, soprattutto soia e palma da olio. Nel caso della soia, il disboscamento si è concentrato ancora una volta in America Latina; nel caso della palma da olio, in Indonesia e Malaysia. Dopo essere stata elevata nei primi anni Duemila e negli anni Dieci, la deforestazione legata all’olio di palma <a href="https://ourworldindata.org/grapher/drivers-deforestation-commodity?uniformYAxis=0">è diminuita</a> molto negli ultimi anni.</p>
+          <p>Le piantagioni forestali sono state una causa importante di deforestazione in Nord America e in Asia orientale. Per la maggior parte degli altri prodotti, fra cui cereali, radici e tuberi e colture commerciali come cacao e caffè, la deforestazione si è concentrata in Africa, dove le rese non sono cresciute abbastanza rapidamente da compensare l’aumento della domanda.</p>
+          <p><a href="https://ourworldindata.org/what-has-driven-deforestation-in-the-21st-century">Leggi il mio articolo recente sull’argomento, con i dati suddivisi per regione.</a></p>
+        </div>
+        <section class="domande" aria-labelledby="titolo-domande">
+          <h2 id="titolo-domande">Ora rispondi alle domande</h2>
+          <p id="istruzioni-domande">Per ogni domanda, scegli una sola risposta. Puoi rileggere la storia o guardare il grafico.</p>
+          <form id="domande" aria-describedby="istruzioni-domande">
+            <fieldset>
+              <legend>1. Quanti ettari di foresta sono stati abbattuti per fare spazio all’agricoltura e alle piantagioni forestali tra il 2001 e il 2023?</legend>
+              <div class="scelte">
+                <label for="domanda-1-1">
+                  <input type="radio" id="domanda-1-1" name="domanda-1" value="1" required>
+                  <span>41 milioni</span>
+                </label>
+                <label for="domanda-1-2">
+                  <input type="radio" id="domanda-1-2" name="domanda-1" value="2">
+                  <span>16 milioni</span>
+                </label>
+                <label for="domanda-1-3">
+                  <input type="radio" id="domanda-1-3" name="domanda-1" value="3">
+                  <span>128 milioni</span>
+                </label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>2. Per la carne bovina si è abbattuta più o meno del doppio della foresta abbattuta per le piante da olio?</legend>
+              <div class="scelte">
+                <label for="domanda-2-1">
+                  <input type="radio" id="domanda-2-1" name="domanda-2" value="1" required>
+                  <span>Meno del doppio</span>
+                </label>
+                <label for="domanda-2-2">
+                  <input type="radio" id="domanda-2-2" name="domanda-2" value="2">
+                  <span>Proprio il doppio</span>
+                </label>
+                <label for="domanda-2-3">
+                  <input type="radio" id="domanda-2-3" name="domanda-2" value="3">
+                  <span>Più del doppio</span>
+                </label>
+              </div>
+            </fieldset>
+            <button class="azione" type="submit" hidden>Continua</button>
+          </form>
+        </section>
+        <footer class="fonte-storia">
+          <p>Fonte: Hannah Ritchie, <a href="https://ourworldindata.org/data-insights/beef-production-has-been-the-largest-driver-of-deforestation-this-century" hreflang="en">Our World in Data</a>. <a href="https://creativecommons.org/licenses/by/4.0/deed.it" rel="license">CC BY 4.0</a>.</p>
+        </footer>
+      </article>
+    </template>
+    <template id="lettura-3A">
+      <nav class="menu-storia passo-percorso" aria-label="Percorso">
+        <button type="button" class="link-menu" data-menu>Menu</button>
+        <span>Storia 3 di 10 · Lettura 2 di 2 <strong>3A</strong></span>
+      </nav>
+      <article aria-labelledby="titolo">
+        <h1 id="titolo">Perché si abbattono le foreste per produrre carne?</h1>
+        <p>Per coltivare o allevare animali serve terreno. A volte, per fare spazio, si abbatte una foresta. Per esempio, un terreno che prima era coperto di alberi può diventare un pascolo, cioè un campo dove gli animali mangiano l’erba.</p>
+        <h2>Quanto terreno ha perso la sua foresta?</h2>
+        <p>Dal 2001 al 2023, nel mondo sono stati abbattuti circa <strong>128 milioni di ettari</strong> di foresta per fare spazio a coltivazioni, allevamenti o piantagioni di alberi. Un ettaro è grande come un quadrato di 100 metri per lato. Tutta la superficie abbattuta equivale a circa cinque volte quella del Regno Unito.</p>
+        <h2>La carne bovina al primo posto</h2>
+        <p>Su 100 ettari di foresta abbattuti per questi usi, <strong>41</strong> sono serviti per produrre carne bovina, cioè carne di animali come mucche e manzi. Nella maggior parte dei casi si sono creati pascoli, soprattutto in Brasile e in altri paesi dell’America Latina.</p>
+        <p>Al secondo posto ci sono piante coltivate per ricavarne olio, come la soia e la palma da olio. Hanno occupato 16 ettari ogni 100. Per produrre carne bovina sono stati quindi abbattuti <strong>25 ettari in più ogni 100</strong>, più del doppio della superficie disboscata per queste piante.</p>
+        <p>In alcune zone si sono abbattute foreste anche per coltivare alberi da legno, cereali, cacao o caffè. In Indonesia e Malaysia, negli ultimi anni del periodo studiato, si sono abbattute meno foreste per produrre olio di palma.</p>
+        <figure class="racconto-grafico" aria-labelledby="titolo-grafico">
+        <figcaption id="titolo-grafico">Per che cosa si è fatto spazio?</figcaption>
+        <p class="unita">Quattro usi su 100 ettari di foresta abbattuti per campi, allevamenti e piantagioni.</p>
+        <dl class="misure">
+        <div class="misura">
+          <dt>Carne bovina</dt>
+          <dd><strong>41 ettari su 100</strong><span class="traccia" aria-hidden="true"><span class="barra" style="--quota:41.000000000%"></span></span></dd>
+        </div>
+        <div class="misura" data-tono="prima">
+          <dt>Piante da olio</dt>
+          <dd><strong>16 ettari su 100</strong><span class="traccia" aria-hidden="true"><span class="barra" style="--quota:16.000000000%"></span></span></dd>
+        </div>
+        <div class="misura" data-tono="prima">
+          <dt>Alberi per carta e legno</dt>
+          <dd><strong>12 ettari su 100</strong><span class="traccia" aria-hidden="true"><span class="barra" style="--quota:12.000000000%"></span></span></dd>
+        </div>
+        <div class="misura" data-tono="prima">
+          <dt>Cereali</dt>
+          <dd><strong>12 ettari su 100</strong><span class="traccia" aria-hidden="true"><span class="barra" style="--quota:12.000000000%"></span></span></dd>
+        </div>
+        </dl>
+        </figure>
+        <section class="domande" aria-labelledby="titolo-domande">
+          <h2 id="titolo-domande">Ora rispondi alle domande</h2>
+          <p id="istruzioni-domande">Per ogni domanda, scegli una sola risposta. Puoi rileggere la storia o guardare il grafico.</p>
+          <form id="domande" aria-describedby="istruzioni-domande">
+            <fieldset>
+              <legend>1. Nel grafico, quanti ettari su 100 sono serviti per le piante da olio?</legend>
+              <div class="scelte">
+                <label for="domanda-1-1">
+                  <input type="radio" id="domanda-1-1" name="domanda-1" value="1" required>
+                  <span>12 ettari</span>
+                </label>
+                <label for="domanda-1-2">
+                  <input type="radio" id="domanda-1-2" name="domanda-1" value="2">
+                  <span>41 ettari</span>
+                </label>
+                <label for="domanda-1-3">
+                  <input type="radio" id="domanda-1-3" name="domanda-1" value="3">
+                  <span>16 ettari</span>
+                </label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>2. Per la carne bovina si è abbattuta più o meno del doppio della foresta abbattuta per piantare alberi da carta e da legno?</legend>
+              <div class="scelte">
+                <label for="domanda-2-1">
+                  <input type="radio" id="domanda-2-1" name="domanda-2" value="1" required>
+                  <span>Più del doppio</span>
+                </label>
+                <label for="domanda-2-2">
+                  <input type="radio" id="domanda-2-2" name="domanda-2" value="2">
+                  <span>Meno del doppio</span>
+                </label>
+                <label for="domanda-2-3">
+                  <input type="radio" id="domanda-2-3" name="domanda-2" value="3">
+                  <span>Proprio il doppio</span>
+                </label>
+              </div>
+            </fieldset>
+            <button class="azione" type="submit" hidden>Continua</button>
+          </form>
+        </section>
+        <footer class="fonte-storia">
+          <p>Fonte: Hannah Ritchie, <a href="https://ourworldindata.org/data-insights/beef-production-has-been-the-largest-driver-of-deforestation-this-century" hreflang="en">Our World in Data</a>. <a href="https://creativecommons.org/licenses/by/4.0/deed.it" rel="license">CC BY 4.0</a>.</p>
+        </footer>
+      </article>
+    </template>
+    <template id="lettura-4O">
+      <nav class="menu-storia passo-percorso" aria-label="Percorso">
+        <button type="button" class="link-menu" data-menu>Menu</button>
+        <span>Storia 4 di 10 · Lettura 1 di 2 <strong>4O</strong></span>
+      </nav>
+      <article aria-labelledby="titolo">
+        <header>
+          <h1 id="titolo">Nel 2004 serviva un anno per installare un gigawatt di capacità solare. Nel 2023 bastava un giorno</h1>
+        </header>
+        <figure class="chart">
+          <img src="https://ourworldindata.org/cdn-cgi/imagedelivery/qLq-8BTgXU8yG0N6HnOy8g/642fbf54-068e-44e3-196f-9020bc7b9d00/w=2160" width="2160" height="2160"
+               alt="La linea scende da oltre mille giorni nel 2001 a circa un giorno nel 2023." decoding="async">
+          <figcaption><a href="https://ourworldindata.org/cdn-cgi/imagedelivery/qLq-8BTgXU8yG0N6HnOy8g/642fbf54-068e-44e3-196f-9020bc7b9d00/w=2160" hreflang="en">Grafico di Our World in Data</a>. Dati: IRENA (2024), elaborazione di Our World in Data.</figcaption>
+        </figure>
+        <table class="chart-terms">
+          <caption>Testi del grafico</caption>
+          <thead>
+            <tr><th scope="col">Italiano</th><th scope="col">Inglese</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Quanto tempo ha impiegato il mondo per installare un gigawatt di capacità solare?</td><td lang="en">How long did it take the world to install a gigawatt of solar power capacity?</td></tr>
+            <tr><td>Numero di giorni (scala logaritmica)</td><td lang="en">Number of days (log scale)</td></tr>
+            <tr><td>Nel 2004 serviva circa un anno</td><td lang="en">In 2004, it took about a year</td></tr>
+            <tr><td>Nel 2010 serviva meno di un mese</td><td lang="en">By 2010, it took under a month</td></tr>
+            <tr><td>Nel 2015 bastava poco più di una settimana</td><td lang="en">By 2015, just over a week</td></tr>
+            <tr><td>Nel 2023 bastava in media un solo giorno per installare un altro gigawatt di fotovoltaico nel mondo</td><td lang="en">By 2023, it took on average a single day to install another gigawatt of solar PV worldwide</td></tr>
+            <tr><td>Calcoli di Our World in Data basati sui dati IRENA (2024)</td><td lang="en">Calculated by Our World in Data based on IRENA (2024)</td></tr>
+            <tr><td>Fonte dei dati</td><td lang="en">Data source</td></tr>
+          </tbody>
+        </table>
+        <div class="body">
+          <p>Per limitare gli effetti negativi del cambiamento climatico, il mondo deve passare rapidamente dai combustibili fossili a fonti energetiche a basse emissioni di carbonio, come il solare.</p>
+          <p>Il grafico mostra quanto è accelerata questa transizione negli ultimi due decenni.</p>
+          <p>Nel 2004 serviva circa un anno per aggiungere un gigawatt di capacità solare a livello mondiale. Nel 2023, in media, se ne installava altrettanta ogni giorno.</p>
+          <p>Per dare un’idea, un gigawatt di capacità solare basta ad alimentare circa <a href="https://docs.google.com/spreadsheets/d/1-bnkK3sbZQklDGF5FOaQ9iLHSAXH93q2apIiPYYlUjI/edit?usp=sharing">200.000 abitazioni negli Stati Uniti</a>.</p>
+          <p>Gran parte della crescita è stata <a href="https://ourworldindata.org/grapher/installed-solar-pv-capacity?country=CHN~OWID_WRL~USA~IND~JPN~DEU">trainata dalla Cina</a>, che nel 2023 rappresentava circa il 43% della capacità complessiva installata nel mondo.</p>
+          <p>Uno dei principali fattori di questa accelerazione è stato il forte calo del prezzo dei pannelli solari. Dal 2001 il prezzo è sceso di circa il 95%, <a href="https://ourworldindata.org/grapher/solar-pv-prices?time=2001..latest">da 6,21 a 0,31 dollari per watt</a>.</p>
+          <p><a href="https://ourworldindata.org/cheap-renewables-growth">Scopri perché le rinnovabili come il solare sono diventate così convenienti in così poco tempo.</a></p>
+        </div>
+        <section class="domande" aria-labelledby="titolo-domande">
+          <h2 id="titolo-domande">Ora rispondi alle domande</h2>
+          <p id="istruzioni-domande">Per ogni domanda, scegli una sola risposta. Puoi rileggere la storia o guardare il grafico.</p>
+          <form id="domande" aria-describedby="istruzioni-domande">
+            <fieldset>
+              <legend>1. Quanto tempo ci voleva nel 2004 per aggiungere un gigawatt di potenza solare nel mondo?</legend>
+              <div class="scelte">
+                <label for="domanda-1-1">
+                  <input type="radio" id="domanda-1-1" name="domanda-1" value="1" required>
+                  <span>Circa un giorno</span>
+                </label>
+                <label for="domanda-1-2">
+                  <input type="radio" id="domanda-1-2" name="domanda-1" value="2">
+                  <span>Circa un anno</span>
+                </label>
+                <label for="domanda-1-3">
+                  <input type="radio" id="domanda-1-3" name="domanda-1" value="3">
+                  <span>Circa una settimana</span>
+                </label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>2. Rispetto al 2010, nel 2015 quanto tempo serviva per aggiungere la stessa potenza?</legend>
+              <div class="scelte">
+                <label for="domanda-2-1">
+                  <input type="radio" id="domanda-2-1" name="domanda-2" value="1" required>
+                  <span>Più tempo</span>
+                </label>
+                <label for="domanda-2-2">
+                  <input type="radio" id="domanda-2-2" name="domanda-2" value="2">
+                  <span>Lo stesso tempo</span>
+                </label>
+                <label for="domanda-2-3">
+                  <input type="radio" id="domanda-2-3" name="domanda-2" value="3">
+                  <span>Meno tempo</span>
+                </label>
+              </div>
+            </fieldset>
+            <button class="azione" type="submit" hidden>Continua</button>
+          </form>
+        </section>
+        <footer class="fonte-storia">
+          <p>Fonte: Charlie Giattino, <a href="https://ourworldindata.org/data-insights/in-2004-it-took-the-world-a-year-to-add-a-gigawatt-of-solar-power-now-it-takes-a-day" hreflang="en">Our World in Data</a>. <a href="https://creativecommons.org/licenses/by/4.0/deed.it" rel="license">CC BY 4.0</a>.</p>
+        </footer>
+      </article>
+    </template>
+    <template id="lettura-4A">
+      <nav class="menu-storia passo-percorso" aria-label="Percorso">
+        <button type="button" class="link-menu" data-menu>Menu</button>
+        <span>Storia 4 di 10 · Lettura 2 di 2 <strong>4A</strong></span>
+      </nav>
+      <article aria-labelledby="titolo">
+        <h1 id="titolo">Pannelli solari, da un anno a un giorno</h1>
+        <p>I pannelli solari usano la luce del Sole per produrre elettricità. L’elettricità serve, per esempio, ad accendere una lampada. Usare il Sole aiuta a ridurre l’uso di carbone, petrolio e gas. Bruciare questi combustibili produce gas che scaldano il pianeta.</p>
+        <h2>Lo stesso risultato in molto meno tempo</h2>
+        <p>Un <strong>gigawatt</strong> è un’unità che indica quanta potenza possono fornire tutti insieme, per esempio, molti pannelli solari. Secondo una stima, pannelli con questa potenza possono fornire elettricità a circa 200.000 case negli Stati Uniti.</p>
+        <p>Nel 2004 il mondo impiegava circa <strong>un anno</strong> per aggiungere abbastanza pannelli da fornire un gigawatt di potenza. Nel 2010 serviva meno di un mese. Nel 2015 bastava poco più di una settimana. Nel 2023, in media, bastava <strong>un giorno</strong>.</p>
+        <p>Un anno ha circa 365 giorni. Nel 2023, quindi, il mondo aggiungeva in un giorno circa la stessa potenza che nel 2004 aggiungeva in 365 giorni.</p>
+        <figure class="racconto-grafico" aria-labelledby="titolo-grafico">
+        <figcaption id="titolo-grafico">Il tempo per aggiungere un gigawatt di potenza solare nel mondo</figcaption>
+        <ol class="passi" role="list">
+          <li><time datetime="2004">2004</time><strong>Circa un anno</strong></li>
+          <li><time datetime="2010">2010</time><strong>Meno di un mese</strong></li>
+          <li><time datetime="2015">2015</time><strong>Poco più di una settimana</strong></li>
+          <li><time datetime="2023">2023</time><strong>Circa un giorno</strong></li>
+        </ol>
+        </figure>
+        <h2>Perché si installano più pannelli?</h2>
+        <p>Un motivo è che i pannelli costano meno. Se per una certa potenza nel 2001 si spendevano 100 dollari, ai prezzi più recenti citati nell’articolo se ne spendevano circa 5. Sono circa 95 dollari in meno su 100.</p>
+        <p>Un altro dato mostra chi ne ha installati molti. Nel 2023 quasi metà della potenza di tutti i pannelli solari installati nel mondo si trovava in Cina. Immagina di dividere la potenza totale in 100 parti uguali. Di quelle parti, 43 si trovavano in Cina.</p>
+        <section class="domande" aria-labelledby="titolo-domande">
+          <h2 id="titolo-domande">Ora rispondi alle domande</h2>
+          <p id="istruzioni-domande">Per ogni domanda, scegli una sola risposta. Puoi rileggere la storia o guardare il grafico.</p>
+          <form id="domande" aria-describedby="istruzioni-domande">
+            <fieldset>
+              <legend>1. Quanto tempo ci voleva in media nel 2023 per aggiungere un gigawatt di potenza solare nel mondo?</legend>
+              <div class="scelte">
+                <label for="domanda-1-1">
+                  <input type="radio" id="domanda-1-1" name="domanda-1" value="1" required>
+                  <span>Circa un anno</span>
+                </label>
+                <label for="domanda-1-2">
+                  <input type="radio" id="domanda-1-2" name="domanda-1" value="2">
+                  <span>Circa una settimana</span>
+                </label>
+                <label for="domanda-1-3">
+                  <input type="radio" id="domanda-1-3" name="domanda-1" value="3">
+                  <span>Circa un giorno</span>
+                </label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>2. Rispetto al 2004, nel 2010 quanto tempo serviva per aggiungere la stessa potenza?</legend>
+              <div class="scelte">
+                <label for="domanda-2-1">
+                  <input type="radio" id="domanda-2-1" name="domanda-2" value="1" required>
+                  <span>Meno tempo</span>
+                </label>
+                <label for="domanda-2-2">
+                  <input type="radio" id="domanda-2-2" name="domanda-2" value="2">
+                  <span>Più tempo</span>
+                </label>
+                <label for="domanda-2-3">
+                  <input type="radio" id="domanda-2-3" name="domanda-2" value="3">
+                  <span>Lo stesso tempo</span>
+                </label>
+              </div>
+            </fieldset>
+            <button class="azione" type="submit" hidden>Continua</button>
+          </form>
+        </section>
+        <footer class="fonte-storia">
+          <p>Fonte: Charlie Giattino, <a href="https://ourworldindata.org/data-insights/in-2004-it-took-the-world-a-year-to-add-a-gigawatt-of-solar-power-now-it-takes-a-day" hreflang="en">Our World in Data</a>. <a href="https://creativecommons.org/licenses/by/4.0/deed.it" rel="license">CC BY 4.0</a>.</p>
+        </footer>
+      </article>
+    </template>
+    <template id="lettura-5O">
+      <nav class="menu-storia passo-percorso" aria-label="Percorso">
+        <button type="button" class="link-menu" data-menu>Menu</button>
+        <span>Storia 5 di 10 · Lettura 1 di 2 <strong>5O</strong></span>
+      </nav>
+      <article aria-labelledby="titolo">
+        <header>
+          <h1 id="titolo">Il solare supera il gas e diventa la seconda fonte di elettricità in Ungheria</h1>
+        </header>
+        <figure class="chart">
+          <img src="https://ourworldindata.org/cdn-cgi/imagedelivery/qLq-8BTgXU8yG0N6HnOy8g/c7ea1626-f9ab-44bd-c25e-e2b76c8ef700/w=1620" width="1620" height="1620"
+               alt="Il nucleare resta la fonte principale. Nel 2024 il solare supera il gas e arriva a circa un quarto della produzione; il carbone scende a circa il 6%." decoding="async">
+          <figcaption><a href="https://ourworldindata.org/cdn-cgi/imagedelivery/qLq-8BTgXU8yG0N6HnOy8g/c7ea1626-f9ab-44bd-c25e-e2b76c8ef700/w=1620" hreflang="en">Grafico di Our World in Data</a>. Dati: Ember (2025).</figcaption>
+        </figure>
+        <table class="chart-terms">
+          <caption>Testi del grafico</caption>
+          <thead>
+            <tr><th scope="col">Italiano</th><th scope="col">Inglese</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Il solare supera il gas e diventa la seconda fonte di elettricità in Ungheria</td><td lang="en">Solar overtakes gas to become Hungary’s second largest electricity source</td></tr>
+            <tr><td>Quota della produzione elettrica ungherese per fonte. Sono mostrate le quattro fonti principali, che nel 2024 rappresentavano il 92% della produzione elettrica.</td><td lang="en">Share of Hungary’s electricity generation by source. The four largest sources are shown; these made up 92% of electricity production in 2024.</td></tr>
+            <tr><td>Il nucleare è la principale fonte di elettricità in Ungheria</td><td lang="en">Nuclear is Hungary’s largest source</td></tr>
+            <tr><td>Il solare ha superato il gas nel 2024</td><td lang="en">Solar overtook gas in 2024</td></tr>
+            <tr><td>La quota del carbone è scesa al 6%</td><td lang="en">Coal’s share has fallen to 6%</td></tr>
+            <tr><td>Fonte dei dati</td><td lang="en">Data source</td></tr>
+          </tbody>
+        </table>
+        <div class="body">
+          <p>Dieci anni prima, in Ungheria l’energia solare era quasi assente. Generava appena lo 0,2% dell’elettricità del paese. La produzione era dominata da nucleare, carbone e gas.</p>
+          <p>In dieci anni la situazione è cambiata molto. Come mostra il grafico, la produzione solare è cresciuta rapidamente fino a fornire un quarto dell’elettricità ungherese. Nel 2024 il solare ha superato il gas, diventando la seconda fonte di elettricità dopo il nucleare.</p>
+          <p>Il carbone è stato sostituito in gran parte, prima dal gas e poi dal solare. Questo ha contribuito a <a href="https://ourworldindata.org/grapher/co2?accounting=territorial&amp;count=per_country&amp;country=~HUN&amp;fuel=all_fossil&amp;gas=co2&amp;relative_to_world=total&amp;stackMode=relative&amp;time=1990..latest">ridurre le emissioni di CO₂ del paese</a> del 45% dal 1990.</p>
+          <p><a href="https://ourworldindata.org/grapher/share-elec-by-source?country=~USA">Scopri come cambia il mix di fonti elettriche nel tuo paese.</a></p>
+        </div>
+        <section class="domande" aria-labelledby="titolo-domande">
+          <h2 id="titolo-domande">Ora rispondi alle domande</h2>
+          <p id="istruzioni-domande">Per ogni domanda, scegli una sola risposta. Puoi rileggere la storia o guardare il grafico.</p>
+          <form id="domande" aria-describedby="istruzioni-domande">
+            <fieldset>
+              <legend>1. Nel 2024, quale parte dell’elettricità ungherese veniva dai pannelli solari?</legend>
+              <div class="scelte">
+                <label for="domanda-1-1">
+                  <input type="radio" id="domanda-1-1" name="domanda-1" value="1" required>
+                  <span>Circa la metà</span>
+                </label>
+                <label for="domanda-1-2">
+                  <input type="radio" id="domanda-1-2" name="domanda-1" value="2">
+                  <span>Circa un quarto</span>
+                </label>
+                <label for="domanda-1-3">
+                  <input type="radio" id="domanda-1-3" name="domanda-1" value="3">
+                  <span>Circa un centesimo</span>
+                </label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>2. Come è cambiata la parte dell’elettricità prodotta con il carbone tra il 1990 e il 2024?</legend>
+              <div class="scelte">
+                <label for="domanda-2-1">
+                  <input type="radio" id="domanda-2-1" name="domanda-2" value="1" required>
+                  <span>È diminuita</span>
+                </label>
+                <label for="domanda-2-2">
+                  <input type="radio" id="domanda-2-2" name="domanda-2" value="2">
+                  <span>È aumentata</span>
+                </label>
+                <label for="domanda-2-3">
+                  <input type="radio" id="domanda-2-3" name="domanda-2" value="3">
+                  <span>È rimasta uguale</span>
+                </label>
+              </div>
+            </fieldset>
+            <button class="azione" type="submit" hidden>Continua</button>
+          </form>
+        </section>
+        <footer class="fonte-storia">
+          <p>Fonte: Hannah Ritchie e Pablo Rosado, <a href="https://ourworldindata.org/data-insights/solar-overtakes-gas-to-become-hungarys-second-largest-electricity-source" hreflang="en">Our World in Data</a>. <a href="https://creativecommons.org/licenses/by/4.0/deed.it" rel="license">CC BY 4.0</a>.</p>
+        </footer>
+      </article>
+    </template>
+    <template id="lettura-5A">
+      <nav class="menu-storia passo-percorso" aria-label="Percorso">
+        <button type="button" class="link-menu" data-menu>Menu</button>
+        <span>Storia 5 di 10 · Lettura 2 di 2 <strong>5A</strong></span>
+      </nav>
+      <article aria-labelledby="titolo">
+        <h1 id="titolo">In Ungheria il Sole ha superato il gas</h1>
+        <p>In Ungheria, un paese dell’Europa, circa dieci anni prima del 2024 i pannelli solari producevano pochissima elettricità. Se tutta l’elettricità del paese fosse stata divisa in 1.000 parti uguali, soltanto <strong>2 parti</strong> sarebbero arrivate dai pannelli solari.</p>
+        <h2>Il Sole arriva al secondo posto</h2>
+        <p>Nel 2024 il Sole produceva circa <strong>un quarto</strong> dell’elettricità del paese. Nello stesso esempio, sono circa 250 parti su 1.000. Sono circa 248 parti in più rispetto a dieci anni prima. Il Sole ha così superato il gas e ha preso il secondo posto.</p>
+        <p>Al primo posto c’era ancora l’energia nucleare. Le centrali nucleari usano il calore che si libera quando si spezza il centro di alcuni atomi. Gli atomi sono parti piccolissime di cui è fatta la materia. Con quel calore producono elettricità.</p>
+        <figure class="racconto-grafico" aria-labelledby="titolo-grafico">
+        <figcaption id="titolo-grafico">Quanta elettricità producono i pannelli solari in Ungheria?</figcaption>
+        <p class="unita">Immagina che tutta l’elettricità del paese sia divisa in 1.000 parti uguali.</p>
+        <dl class="misure">
+        <div class="misura" data-tono="prima">
+          <dt>Circa dieci anni prima del 2024</dt>
+          <dd><strong>2 parti su 1.000</strong><span class="traccia" aria-hidden="true"><span class="barra" style="--quota:0.200000000%"></span></span></dd>
+        </div>
+        <div class="misura">
+          <dt>Nel 2024</dt>
+          <dd><strong>Circa 250 parti su 1.000</strong><span class="traccia" aria-hidden="true"><span class="barra" style="--quota:25.000000000%"></span></span></dd>
+        </div>
+        </dl>
+        </figure>
+        <h2>Si usa meno carbone</h2>
+        <p>Nel 1990 il carbone produceva circa 30 parti su 100 dell’elettricità ungherese. Nel 2024 ne produceva circa 6 su 100. In altre parole, su 100 parti di elettricità, quelle prodotte dal carbone erano circa 24 in meno.</p>
+        <p>Una parte dell’elettricità che veniva dal carbone è stata prodotta prima con il gas e poi con il Sole. Questi cambiamenti hanno aiutato il paese a produrre meno anidride carbonica, un gas che contribuisce a scaldare il pianeta. Dal 1990 la quantità emessa dall’Ungheria è scesa del 45%. Per ogni 100 chili emessi nel 1990, dopo il calo se ne emettevano 55.</p>
+        <section class="domande" aria-labelledby="titolo-domande">
+          <h2 id="titolo-domande">Ora rispondi alle domande</h2>
+          <p id="istruzioni-domande">Per ogni domanda, scegli una sola risposta. Puoi rileggere la storia o guardare il grafico.</p>
+          <form id="domande" aria-describedby="istruzioni-domande">
+            <fieldset>
+              <legend>1. Nel 2024, quante parti su 100 dell’elettricità ungherese venivano dal carbone?</legend>
+              <div class="scelte">
+                <label for="domanda-1-1">
+                  <input type="radio" id="domanda-1-1" name="domanda-1" value="1" required>
+                  <span>Circa 30</span>
+                </label>
+                <label for="domanda-1-2">
+                  <input type="radio" id="domanda-1-2" name="domanda-1" value="2">
+                  <span>Circa 25</span>
+                </label>
+                <label for="domanda-1-3">
+                  <input type="radio" id="domanda-1-3" name="domanda-1" value="3">
+                  <span>Circa 6</span>
+                </label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>2. Come è cambiata la parte dell’elettricità prodotta dai pannelli solari nei dieci anni fino al 2024?</legend>
+              <div class="scelte">
+                <label for="domanda-2-1">
+                  <input type="radio" id="domanda-2-1" name="domanda-2" value="1" required>
+                  <span>È rimasta uguale</span>
+                </label>
+                <label for="domanda-2-2">
+                  <input type="radio" id="domanda-2-2" name="domanda-2" value="2">
+                  <span>È aumentata</span>
+                </label>
+                <label for="domanda-2-3">
+                  <input type="radio" id="domanda-2-3" name="domanda-2" value="3">
+                  <span>È diminuita</span>
+                </label>
+              </div>
+            </fieldset>
+            <button class="azione" type="submit" hidden>Continua</button>
+          </form>
+        </section>
+        <footer class="fonte-storia">
+          <p>Fonte: Hannah Ritchie e Pablo Rosado, <a href="https://ourworldindata.org/data-insights/solar-overtakes-gas-to-become-hungarys-second-largest-electricity-source" hreflang="en">Our World in Data</a>. <a href="https://creativecommons.org/licenses/by/4.0/deed.it" rel="license">CC BY 4.0</a>.</p>
+        </footer>
+      </article>
+    </template>
+    <template id="lettura-6A">
+      <nav class="menu-storia passo-percorso" aria-label="Percorso">
+        <button type="button" class="link-menu" data-menu>Menu</button>
+        <span>Storia 6 di 10 · Lettura 1 di 2 <strong>6A</strong></span>
+      </nav>
+      <article aria-labelledby="titolo">
+        <h1 id="titolo">Oggi più bambini arrivano al quinto compleanno</h1>
+        <p>Nel 1950, nel mondo, quasi <strong>un bambino su quattro</strong> moriva prima di compiere cinque anni. In Africa era circa uno su tre.</p>
+        <h2>Un grande cambiamento nel mondo</h2>
+        <p>Per vedere com’è cambiata la situazione, immaginiamo due gruppi di 1.000 bambini nati in anni diversi. Con i dati del 1950, circa 230 bambini su 1.000 morivano prima dei cinque anni. Con i dati stimati per il 2025, erano circa 35 su 1.000. Sono <strong>circa 195 morti in meno ogni 1.000 bambini</strong>.</p>
+        <p>Il numero di bambini che muoiono prima dei cinque anni, su uno stesso numero di nati, è sceso in tutte le regioni del mondo. In Asia, per esempio, è passato da circa 250 su 1.000 a circa 25 su 1.000. È sceso a un decimo del valore di partenza.</p>
+        <p>Il calo ha avuto delle pause. Attorno al 1960 in Asia morirono più bambini del solito. In Cina ci fu una grave carestia, cioè mancò il cibo per moltissime persone.</p>
+        <figure class="racconto-grafico" aria-labelledby="titolo-grafico">
+        <figcaption id="titolo-grafico">Bambini morti prima del quinto compleanno nel mondo</figcaption>
+        <p class="unita">Il confronto usa due gruppi di 1.000 bambini nati in anni diversi.</p>
+        <dl class="misure">
+        <div class="misura" data-tono="prima">
+          <dt>1950</dt>
+          <dd><strong>Circa 230 su 1.000</strong><span class="traccia" aria-hidden="true"><span class="barra" style="--quota:23.000000000%"></span></span></dd>
+        </div>
+        <div class="misura">
+          <dt>2025 (stima)</dt>
+          <dd><strong>Circa 35 su 1.000</strong><span class="traccia" aria-hidden="true"><span class="barra" style="--quota:3.500000000%"></span></span></dd>
+        </div>
+        </dl>
+        </figure>
+        <h2>Molti bambini muoiono ancora</h2>
+        <p>Per il 2025 le Nazioni Unite stimano che nel mondo siano morti circa <strong>4,7 milioni</strong> di bambini sotto i cinque anni. In media sono circa 13.000 al giorno. È una stima, cioè un calcolo che cerca di avvicinarsi al numero reale.</p>
+        <section class="domande" aria-labelledby="titolo-domande">
+          <h2 id="titolo-domande">Ora rispondi alle domande</h2>
+          <p id="istruzioni-domande">Per ogni domanda, scegli una sola risposta. Puoi rileggere la storia o guardare il grafico.</p>
+          <form id="domande" aria-describedby="istruzioni-domande">
+            <fieldset>
+              <legend>1. Nel 1950, circa quanti bambini su 1.000 nel mondo morivano prima di compiere cinque anni?</legend>
+              <div class="scelte">
+                <label for="domanda-1-1">
+                  <input type="radio" id="domanda-1-1" name="domanda-1" value="1" required>
+                  <span>35 bambini</span>
+                </label>
+                <label for="domanda-1-2">
+                  <input type="radio" id="domanda-1-2" name="domanda-1" value="2">
+                  <span>195 bambini</span>
+                </label>
+                <label for="domanda-1-3">
+                  <input type="radio" id="domanda-1-3" name="domanda-1" value="3">
+                  <span>230 bambini</span>
+                </label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>2. Immagina due gruppi uguali di bambini nati in Asia, uno nel 1950 e uno nel 2025. Come è cambiato il numero di morti prima dei cinque anni?</legend>
+              <div class="scelte">
+                <label for="domanda-2-1">
+                  <input type="radio" id="domanda-2-1" name="domanda-2" value="1" required>
+                  <span>È diminuito</span>
+                </label>
+                <label for="domanda-2-2">
+                  <input type="radio" id="domanda-2-2" name="domanda-2" value="2">
+                  <span>È rimasto uguale</span>
+                </label>
+                <label for="domanda-2-3">
+                  <input type="radio" id="domanda-2-3" name="domanda-2" value="3">
+                  <span>È aumentato</span>
+                </label>
+              </div>
+            </fieldset>
+            <button class="azione" type="submit" hidden>Continua</button>
+          </form>
+        </section>
+        <footer class="fonte-storia">
+          <p>Fonte: Max Roser, <a href="https://ourworldindata.org/data-insights/child-mortality-has-declined-in-all-world-regions" hreflang="en">Our World in Data</a>. <a href="https://creativecommons.org/licenses/by/4.0/deed.it" rel="license">CC BY 4.0</a>.</p>
+        </footer>
+      </article>
+    </template>
+    <template id="lettura-6O">
+      <nav class="menu-storia passo-percorso" aria-label="Percorso">
+        <button type="button" class="link-menu" data-menu>Menu</button>
+        <span>Storia 6 di 10 · Lettura 2 di 2 <strong>6O</strong></span>
+      </nav>
+      <article aria-labelledby="titolo">
+        <header>
+          <h1 id="titolo">La mortalità sotto i cinque anni è diminuita in tutte le regioni del mondo</h1>
+        </header>
+        <figure class="chart">
+          <img src="https://ourworldindata.org/cdn-cgi/imagedelivery/qLq-8BTgXU8yG0N6HnOy8g/6c09bfd7-b719-4a7a-f433-cd941b2d5900/w=1620" width="1620" height="1620"
+               alt="Tutti i tassi diminuiscono. Nel mondo la mortalità passa dal 23% al 3,5%; in Africa dal 33% al 6,1%. In Asia è visibile un aumento temporaneo attorno al 1960." decoding="async">
+          <figcaption><a href="https://ourworldindata.org/cdn-cgi/imagedelivery/qLq-8BTgXU8yG0N6HnOy8g/6c09bfd7-b719-4a7a-f433-cd941b2d5900/w=1620" hreflang="en">Grafico di Our World in Data</a>. Dati: Nazioni Unite, World Population Prospects (2024).</figcaption>
+        </figure>
+        <table class="chart-terms">
+          <caption>Testi del grafico</caption>
+          <thead>
+            <tr><th scope="col">Italiano</th><th scope="col">Inglese</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>La mortalità sotto i cinque anni è diminuita in tutte le regioni del mondo</td><td lang="en">Child mortality has declined in all world regions</td></tr>
+            <tr><td>Quota di neonati che muoiono prima di compiere cinque anni.</td><td lang="en">Share of newborns who die before reaching their fifth birthday.</td></tr>
+            <tr><td>Africa</td><td lang="en">Africa</td></tr>
+            <tr><td>Asia</td><td lang="en">Asia</td></tr>
+            <tr><td>Media mondiale</td><td lang="en">Global average</td></tr>
+            <tr><td>America Latina</td><td lang="en">Latin America</td></tr>
+            <tr><td>Europa</td><td lang="en">Europe</td></tr>
+            <tr><td>Oceania</td><td lang="en">Oceania</td></tr>
+            <tr><td>America settentrionale</td><td lang="en">Northern America</td></tr>
+            <tr><td>Nota. I dati del 2024 e del 2025 sono proiezioni secondo lo scenario medio delle Nazioni Unite.</td><td lang="en">Note: Data for 2024–2025 are projections (UN medium scenario).</td></tr>
+            <tr><td>L’America Latina comprende i Caraibi.</td><td lang="en">Latin America includes the Caribbean.</td></tr>
+            <tr><td>Fonte dei dati</td><td lang="en">Data source</td></tr>
+          </tbody>
+        </table>
+        <div class="body">
+          <p>Nel 1950, nel mondo, quasi un bambino su quattro moriva prima di compiere cinque anni. In Africa moriva un bambino su tre.</p>
+          <p>Il grafico mostra come è cambiata la situazione da allora. Il tasso di mortalità sotto i cinque anni è diminuito in tutte le regioni del mondo.</p>
+          <p>Il tasso è sceso a un quinto in Africa e in Oceania, a un decimo in Asia e a circa un ventisettesimo in Europa.</p>
+          <p>I progressi hanno conosciuto battute d’arresto. Il brusco aumento in Asia intorno al 1960 fu dovuto alla carestia del «Grande balzo in avanti» nella Cina di Mao, <a href="https://ourworldindata.org/famines">la più letale</a> della storia documentata.</p>
+          <p>C’è ancora molta strada da fare. La media mondiale è scesa al 3,5%. Nel <a href="https://ourworldindata.org/grapher/population-and-demography?age=under_5&amp;country=~OWID_WRL&amp;indicator=child_deaths&amp;sex=all&amp;variant=medium">2025 si stimano circa 4,7 milioni di decessi</a> tra i bambini sotto i cinque anni, pari a circa 13.000 al giorno.</p>
+          <p><a href="https://ourworldindata.org/grapher/population-and-demography?age=under_5&amp;country=UN_ASI~UN_EUR~UN_AFR~UN_OCE~UN_NAM~UN_LAC~OWID_WRL&amp;indicator=child_mortality_rate&amp;sex=all&amp;tab=map&amp;variant=estimates">Esplora i dati sulla mortalità sotto i cinque anni per ogni paese nel nostro strumento interattivo.</a></p>
+        </div>
+        <section class="domande" aria-labelledby="titolo-domande">
+          <h2 id="titolo-domande">Ora rispondi alle domande</h2>
+          <p id="istruzioni-domande">Per ogni domanda, scegli una sola risposta. Puoi rileggere la storia o guardare il grafico.</p>
+          <form id="domande" aria-describedby="istruzioni-domande">
+            <fieldset>
+              <legend>1. Secondo la stima per il 2025, quanti bambini sotto i cinque anni morivano nel mondo in media ogni giorno?</legend>
+              <div class="scelte">
+                <label for="domanda-1-1">
+                  <input type="radio" id="domanda-1-1" name="domanda-1" value="1" required>
+                  <span>Circa 13.000</span>
+                </label>
+                <label for="domanda-1-2">
+                  <input type="radio" id="domanda-1-2" name="domanda-1" value="2">
+                  <span>Circa 4.700</span>
+                </label>
+                <label for="domanda-1-3">
+                  <input type="radio" id="domanda-1-3" name="domanda-1" value="3">
+                  <span>Circa 350</span>
+                </label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>2. Immagina due gruppi uguali di bambini nati nel mondo, uno nel 1950 e uno nel 2025. Come è cambiato il numero di morti prima dei cinque anni?</legend>
+              <div class="scelte">
+                <label for="domanda-2-1">
+                  <input type="radio" id="domanda-2-1" name="domanda-2" value="1" required>
+                  <span>È aumentato</span>
+                </label>
+                <label for="domanda-2-2">
+                  <input type="radio" id="domanda-2-2" name="domanda-2" value="2">
+                  <span>È diminuito</span>
+                </label>
+                <label for="domanda-2-3">
+                  <input type="radio" id="domanda-2-3" name="domanda-2" value="3">
+                  <span>È rimasto uguale</span>
+                </label>
+              </div>
+            </fieldset>
+            <button class="azione" type="submit" hidden>Continua</button>
+          </form>
+        </section>
+        <footer class="fonte-storia">
+          <p>Fonte: Max Roser, <a href="https://ourworldindata.org/data-insights/child-mortality-has-declined-in-all-world-regions" hreflang="en">Our World in Data</a>. <a href="https://creativecommons.org/licenses/by/4.0/deed.it" rel="license">CC BY 4.0</a>.</p>
+        </footer>
+      </article>
+    </template>
+    <template id="lettura-7A">
+      <nav class="menu-storia passo-percorso" aria-label="Percorso">
+        <button type="button" class="link-menu" data-menu>Menu</button>
+        <span>Storia 7 di 10 · Lettura 1 di 2 <strong>7A</strong></span>
+      </nav>
+      <article aria-labelledby="titolo">
+        <h1 id="titolo">Il cancro nel mondo, due numeri da capire</h1>
+        <p>Il cancro è un gruppo di malattie. Comincia quando alcune cellule, le minuscole parti di cui è fatto il corpo, crescono senza controllo. Il cancro è più comune tra le persone anziane.</p>
+        <h2>Perché oggi si contano più morti?</h2>
+        <p>Tra il 1980 e il 2021, il numero di persone morte di cancro ogni anno nel mondo è più che raddoppiato. Per capire che cosa significa, bisogna sapere che dal 1980 la popolazione mondiale è cresciuta di quasi <strong>quattro miliardi di persone</strong>. Nel mondo ci sono anche più persone anziane.</p>
+        <p>Chi studia questi dati ha calcolato quante persone morivano ogni anno su uno stesso numero di abitanti. In questo confronto, le morti per cancro sono aumentate di poco meno del 20%. Se prima se ne contavano 100, dopo se ne contavano poco meno di 120.</p>
+        <h2>Che cosa cambia quando si tiene conto dell’età?</h2>
+        <p>Un gruppo con molte persone anziane può avere più morti per cancro di un gruppo con molte persone giovani. Per fare un confronto più preciso, chi studia i dati immagina due gruppi della stessa grandezza, con la stessa quantità di persone di ogni età.</p>
+        <p>In questo confronto le morti per cancro sono diminuite di oltre il 20%. Se prima, nel nostro esempio, se ne contavano 100, dopo se ne contavano <strong>meno di 80</strong>. In media, a parità di età, la probabilità di morire di cancro in un anno è più bassa rispetto al passato.</p>
+        <figure class="racconto-grafico" aria-labelledby="titolo-grafico">
+        <figcaption id="titolo-grafico">Le morti per cancro viste in tre modi</figcaption>
+        <p class="unita">In ogni riga, parti da 100 morti nel 1980.</p>
+        <dl class="confronti">
+        <div><dt>Tutti i morti per cancro nel mondo</dt><dd>100 <span class="freccia" aria-hidden="true">→</span> <strong>Oltre 200 nel 2021</strong></dd></div>
+        <div><dt>Morti su uno stesso numero di abitanti</dt><dd>100 <span class="freccia" aria-hidden="true">→</span> <strong>Poco meno di 120 nel 2021</strong></dd></div>
+        <div><dt>Morti su uno stesso numero di abitanti, con lo stesso numero di persone per ogni età</dt><dd>100 <span class="freccia" aria-hidden="true">→</span> <strong>Meno di 80 nel 2021</strong></dd></div>
+        </dl>
+        </figure>
+        <section class="domande" aria-labelledby="titolo-domande">
+          <h2 id="titolo-domande">Ora rispondi alle domande</h2>
+          <p id="istruzioni-domande">Per ogni domanda, scegli una sola risposta. Puoi rileggere la storia o guardare il grafico.</p>
+          <form id="domande" aria-describedby="istruzioni-domande">
+            <fieldset>
+              <legend>1. Nel grafico parti da 100 morti nel 1980. Quanti ne conti nel 2021 se confronti gruppi con lo stesso numero di persone per ogni età?</legend>
+              <div class="scelte">
+                <label for="domanda-1-1">
+                  <input type="radio" id="domanda-1-1" name="domanda-1" value="1" required>
+                  <span>Meno di 80</span>
+                </label>
+                <label for="domanda-1-2">
+                  <input type="radio" id="domanda-1-2" name="domanda-1" value="2">
+                  <span>Poco meno di 120</span>
+                </label>
+                <label for="domanda-1-3">
+                  <input type="radio" id="domanda-1-3" name="domanda-1" value="3">
+                  <span>Oltre 200</span>
+                </label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>2. Come è cambiato il numero di morti per cancro se confronti gruppi con lo stesso numero di persone, senza tenere conto dell’età?</legend>
+              <div class="scelte">
+                <label for="domanda-2-1">
+                  <input type="radio" id="domanda-2-1" name="domanda-2" value="1" required>
+                  <span>È diminuito</span>
+                </label>
+                <label for="domanda-2-2">
+                  <input type="radio" id="domanda-2-2" name="domanda-2" value="2">
+                  <span>È rimasto uguale</span>
+                </label>
+                <label for="domanda-2-3">
+                  <input type="radio" id="domanda-2-3" name="domanda-2" value="3">
+                  <span>È aumentato</span>
+                </label>
+              </div>
+            </fieldset>
+            <button class="azione" type="submit" hidden>Continua</button>
+          </form>
+        </section>
+        <footer class="fonte-storia">
+          <p>Fonte: Hannah Ritchie, <a href="https://ourworldindata.org/data-insights/global-deaths-from-cancer-have-increased-but-the-world-has-made-progress-against-it" hreflang="en">Our World in Data</a>. <a href="https://creativecommons.org/licenses/by/4.0/deed.it" rel="license">CC BY 4.0</a>.</p>
+        </footer>
+      </article>
+    </template>
+    <template id="lettura-7O">
+      <nav class="menu-storia passo-percorso" aria-label="Percorso">
+        <button type="button" class="link-menu" data-menu>Menu</button>
+        <span>Storia 7 di 10 · Lettura 2 di 2 <strong>7O</strong></span>
+      </nav>
+      <article aria-labelledby="titolo">
+        <header>
+          <h1 id="titolo">I decessi per cancro sono aumentati, ma nel mondo si sono fatti progressi contro la malattia</h1>
+        </header>
+        <figure class="chart">
+          <img src="https://ourworldindata.org/cdn-cgi/imagedelivery/qLq-8BTgXU8yG0N6HnOy8g/225e5928-53ac-43b8-ca73-dd70481a1300/w=1620" width="1620" height="1620"
+               alt="Dal 1980 al 2021 il numero di morti per cancro è più che raddoppiato; il tasso grezzo è aumentato di meno del 20% e il tasso standardizzato per età è diminuito di oltre il 20%." decoding="async">
+          <figcaption><a href="https://ourworldindata.org/cdn-cgi/imagedelivery/qLq-8BTgXU8yG0N6HnOy8g/225e5928-53ac-43b8-ca73-dd70481a1300/w=1620" hreflang="en">Grafico di Our World in Data</a>. Dati: IHME, Global Burden of Disease (2024).</figcaption>
+        </figure>
+        <table class="chart-terms">
+          <caption>Testi del grafico</caption>
+          <thead>
+            <tr><th scope="col">Italiano</th><th scope="col">Inglese</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Nel mondo i decessi per cancro sono aumentati, mentre i tassi standardizzati per età sono scesi</td><td lang="en">Global cancer deaths have increased, but age-adjusted rates have fallen</td></tr>
+            <tr><td>Variazione del numero stimato di decessi, del tasso grezzo di mortalità e del tasso di mortalità standardizzato per età per tutti i tipi di cancro.</td><td lang="en">Change in estimated number of deaths, crude death rate, and age-standardized death rate from all cancers.</td></tr>
+            <tr><td>Raddoppio</td><td lang="en">Doubled</td></tr>
+            <tr><td>Nessuna variazione</td><td lang="en">No change</td></tr>
+            <tr><td>Il numero di decessi per cancro è più che raddoppiato dal 1980</td><td lang="en">The number of cancer deaths has more than doubled since 1980</td></tr>
+            <tr><td>I tassi di mortalità per cancro sono aumentati di poco meno del 20%</td><td lang="en">Cancer death rates have increased by just under 20%</td></tr>
+            <tr><td>I tassi di mortalità per cancro standardizzati per età sono diminuiti di oltre il 20%</td><td lang="en">Cancer death rates adjusted for age have fallen by more than 20%</td></tr>
+            <tr><td>Fonte dei dati</td><td lang="en">Data source</td></tr>
+          </tbody>
+        </table>
+        <div class="body">
+          <p>Negli ultimi quattro decenni il numero di persone che muoiono di cancro ogni anno nel mondo <a href="https://ourworldindata.org/grapher/global-health?country=~OWID_WRL&amp;health_area=non_communicable_diseases&amp;indicator=cancer&amp;metric=number_of_deaths&amp;source=ihme&amp;tab=line">è raddoppiato</a>. A prima vista potrebbe sembrare che il cancro sia diventato più frequente e che le cure non siano migliorate. Quel dato, da solo, dà un quadro fuorviante.</p>
+          <p>Rispetto al 1980, nel mondo ci sono <a href="https://ourworldindata.org/grapher/population-by-age-group?time=1980..latest">quasi quattro miliardi di persone in più</a>, e molte hanno un’età più avanzata. Questo conta molto, perché i tassi di cancro <a href="https://ourworldindata.org/cancer#cancer-risks-rise-steeply-with-age">aumentano nettamente con l’età</a>.</p>
+          <p>Il grafico mostra tre misure. Il numero totale di decessi per cancro conta tutte le persone morte per la malattia: è il dato che è raddoppiato. Il tasso grezzo di mortalità, in giallo, tiene conto della dimensione della popolazione: l’aumento passa da oltre il 100% a circa il 20%. Il tasso di mortalità standardizzato per età, in blu, tiene conto anche dell’invecchiamento delle popolazioni e risulta diminuito di oltre il 20%.</p>
+          <p>In media, in un dato anno una persona ha oggi una probabilità di morire di cancro inferiore a quella che aveva in passato una persona di età simile. C’è ancora molta strada da fare nella prevenzione e nella cura del cancro, e i dati mostrano che ci sono già stati progressi.</p>
+          <p><a href="https://ourworldindata.org/cancer">Leggi gli approfondimenti e scopri come si evolvono le tendenze per i diversi tipi di tumore.</a></p>
+        </div>
+        <section class="domande" aria-labelledby="titolo-domande">
+          <h2 id="titolo-domande">Ora rispondi alle domande</h2>
+          <p id="istruzioni-domande">Per ogni domanda, scegli una sola risposta. Puoi rileggere la storia o guardare il grafico.</p>
+          <form id="domande" aria-describedby="istruzioni-domande">
+            <fieldset>
+              <legend>1. Rispetto al 1980, com’è cambiato il numero di persone morte di cancro ogni anno nel mondo?</legend>
+              <div class="scelte">
+                <label for="domanda-1-1">
+                  <input type="radio" id="domanda-1-1" name="domanda-1" value="1" required>
+                  <span>È diventato circa la metà</span>
+                </label>
+                <label for="domanda-1-2">
+                  <input type="radio" id="domanda-1-2" name="domanda-1" value="2">
+                  <span>È diventato circa il doppio</span>
+                </label>
+                <label for="domanda-1-3">
+                  <input type="radio" id="domanda-1-3" name="domanda-1" value="3">
+                  <span>È diventato circa il triplo</span>
+                </label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>2. Quando si confrontano persone della stessa età, come è cambiata la probabilità di morire di cancro in un anno?</legend>
+              <div class="scelte">
+                <label for="domanda-2-1">
+                  <input type="radio" id="domanda-2-1" name="domanda-2" value="1" required>
+                  <span>È rimasta uguale</span>
+                </label>
+                <label for="domanda-2-2">
+                  <input type="radio" id="domanda-2-2" name="domanda-2" value="2">
+                  <span>È aumentata</span>
+                </label>
+                <label for="domanda-2-3">
+                  <input type="radio" id="domanda-2-3" name="domanda-2" value="3">
+                  <span>È diminuita</span>
+                </label>
+              </div>
+            </fieldset>
+            <button class="azione" type="submit" hidden>Continua</button>
+          </form>
+        </section>
+        <footer class="fonte-storia">
+          <p>Fonte: Hannah Ritchie, <a href="https://ourworldindata.org/data-insights/global-deaths-from-cancer-have-increased-but-the-world-has-made-progress-against-it" hreflang="en">Our World in Data</a>. <a href="https://creativecommons.org/licenses/by/4.0/deed.it" rel="license">CC BY 4.0</a>.</p>
+        </footer>
+      </article>
+    </template>
+    <template id="lettura-8A">
+      <nav class="menu-storia passo-percorso" aria-label="Percorso">
+        <button type="button" class="link-menu" data-menu>Menu</button>
+        <span>Storia 8 di 10 · Lettura 1 di 2 <strong>8A</strong></span>
+      </nav>
+      <article aria-labelledby="titolo">
+        <h1 id="titolo">Quante persone vivono ancora senza elettricità?</h1>
+        <p>Quando accendi la luce o carichi un telefono, usi l’elettricità. Per molte persone è un gesto di tutti i giorni. Per chi vive senza elettricità, anche accendere una lampadina in casa può essere impossibile.</p>
+        <h2>Nel mondo il numero si è dimezzato</h2>
+        <p>Nel 2000 vivevano senza elettricità <strong>1 miliardo e 350 milioni di persone</strong>. Un miliardo è mille milioni. Nel 2023, 23 anni dopo, erano <strong>675 milioni</strong>. Sono 675 milioni di persone in meno. Il numero si è ridotto alla metà.</p>
+        <h2>Che cosa è successo a sud del Sahara?</h2>
+        <p>Nell’Africa a sud del deserto del Sahara, su 100 persone, nel 2000 solo 26 potevano usare l’elettricità. Nel 2023 erano 53 su 100. Sono <strong>27 persone in più ogni 100</strong>.</p>
+        <p>Nello stesso periodo sono aumentati sia gli abitanti sia le persone che potevano usare l’elettricità. Gli abitanti sono aumentati di più. Per questo, in tutta la regione, le persone senza elettricità sono aumentate.</p>
+        <figure class="racconto-grafico" aria-labelledby="titolo-grafico">
+        <figcaption id="titolo-grafico">Quante persone hanno elettricità?</figcaption>
+        <div class="gruppo-grafico">
+        <p>Nel mondo, persone senza elettricità</p>
+        <dl class="misure">
+        <div class="misura" data-tono="prima">
+          <dt>2000</dt>
+          <dd><strong>1 miliardo e 350 milioni</strong><span class="traccia" aria-hidden="true"><span class="barra" style="--quota:100.000000000%"></span></span></dd>
+        </div>
+        <div class="misura">
+          <dt>2023</dt>
+          <dd><strong>675 milioni</strong><span class="traccia" aria-hidden="true"><span class="barra" style="--quota:50.000000000%"></span></span></dd>
+        </div>
+        </dl>
+        </div>
+        <div class="gruppo-grafico">
+        <p>A sud del Sahara, persone che hanno elettricità</p>
+        <dl class="misure">
+        <div class="misura" data-tono="prima">
+          <dt>2000</dt>
+          <dd><strong>26 su 100</strong><span class="traccia" aria-hidden="true"><span class="barra" style="--quota:26.000000000%"></span></span></dd>
+        </div>
+        <div class="misura">
+          <dt>2023</dt>
+          <dd><strong>53 su 100</strong><span class="traccia" aria-hidden="true"><span class="barra" style="--quota:53.000000000%"></span></span></dd>
+        </div>
+        </dl>
+        </div>
+        </figure>
+        <p>Immagina un paese in cui all’inizio vivono 100 persone. Se 26 possono usare l’elettricità, 74 ne restano senza. Se il paese cresce fino a 200 abitanti e 106 possono usarla, 94 ne restano senza. In questo esempio, l’elettricità arriva a molte più persone e quelle che restano senza aumentano di 20. È quello che può succedere quando la popolazione cresce in fretta.</p>
+        <section class="domande" aria-labelledby="titolo-domande">
+          <h2 id="titolo-domande">Ora rispondi alle domande</h2>
+          <p id="istruzioni-domande">Per ogni domanda, scegli una sola risposta. Puoi rileggere la storia o guardare il grafico.</p>
+          <form id="domande" aria-describedby="istruzioni-domande">
+            <fieldset>
+              <legend>1. Quante persone nel mondo vivevano senza elettricità nel 2000?</legend>
+              <div class="scelte">
+                <label for="domanda-1-1">
+                  <input type="radio" id="domanda-1-1" name="domanda-1" value="1" required>
+                  <span>1 miliardo e 350 milioni</span>
+                </label>
+                <label for="domanda-1-2">
+                  <input type="radio" id="domanda-1-2" name="domanda-1" value="2">
+                  <span>675 milioni</span>
+                </label>
+                <label for="domanda-1-3">
+                  <input type="radio" id="domanda-1-3" name="domanda-1" value="3">
+                  <span>53 milioni</span>
+                </label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>2. A sud del Sahara si è passati da 26 a 53 persone con elettricità ogni 100. Come è cambiata questa parte della popolazione?</legend>
+              <div class="scelte">
+                <label for="domanda-2-1">
+                  <input type="radio" id="domanda-2-1" name="domanda-2" value="1" required>
+                  <span>È diventata poco più del doppio</span>
+                </label>
+                <label for="domanda-2-2">
+                  <input type="radio" id="domanda-2-2" name="domanda-2" value="2">
+                  <span>È rimasta uguale</span>
+                </label>
+                <label for="domanda-2-3">
+                  <input type="radio" id="domanda-2-3" name="domanda-2" value="3">
+                  <span>È diventata circa la metà</span>
+                </label>
+              </div>
+            </fieldset>
+            <button class="azione" type="submit" hidden>Continua</button>
+          </form>
+        </section>
+        <footer class="fonte-storia">
+          <p>Fonte: Hannah Ritchie, <a href="https://ourworldindata.org/data-insights/the-global-number-of-people-without-electricity-has-halved-since-2000-but-it-has-increased-in-sub-saharan-africa" hreflang="en">Our World in Data</a>. <a href="https://creativecommons.org/licenses/by/4.0/deed.it" rel="license">CC BY 4.0</a>.</p>
+        </footer>
+      </article>
+    </template>
+    <template id="lettura-8O">
+      <nav class="menu-storia passo-percorso" aria-label="Percorso">
+        <button type="button" class="link-menu" data-menu>Menu</button>
+        <span>Storia 8 di 10 · Lettura 2 di 2 <strong>8O</strong></span>
+      </nav>
+      <article aria-labelledby="titolo">
+        <header>
+          <h1 id="titolo">Dal 2000 il numero di persone senza elettricità si è dimezzato nel mondo ed è cresciuto nell’Africa subsahariana</h1>
+        </header>
+        <figure class="chart">
+          <img src="https://ourworldindata.org/cdn-cgi/imagedelivery/qLq-8BTgXU8yG0N6HnOy8g/03957f2a-1172-4dbf-ba69-35c1f75e0200/w=1620" width="1620" height="1620"
+               alt="Il totale mondiale cala da 1.350 milioni nel 2000 a 675 milioni nel 2023. L’Africa subsahariana, al contrario, registra un aumento." decoding="async">
+          <figcaption><a href="https://ourworldindata.org/cdn-cgi/imagedelivery/qLq-8BTgXU8yG0N6HnOy8g/03957f2a-1172-4dbf-ba69-35c1f75e0200/w=1620" hreflang="en">Grafico di Our World in Data</a>. Dati: Banca Mondiale, dati raccolti da più fonti.</figcaption>
+        </figure>
+        <table class="chart-terms">
+          <caption>Testi del grafico</caption>
+          <thead>
+            <tr><th scope="col">Italiano</th><th scope="col">Inglese</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Dal 2000 il numero di persone senza elettricità si è dimezzato nel mondo ed è aumentato nell’Africa subsahariana</td><td lang="en">The global number of people without electricity has halved since 2000, but it has increased in Sub-Saharan Africa</td></tr>
+            <tr><td>Per accesso all’elettricità si intende la disponibilità di una fonte elettrica che consenta un’illuminazione di base e permetta di ricaricare un telefono o alimentare una radio per quattro ore al giorno.</td><td lang="en">Access to electricity is defined as having an electricity source that can provide very basic lighting, and charge a phone or power a radio for 4 hours per day.</td></tr>
+            <tr><td>Nel 2000, 1,35 miliardi di persone nel mondo vivevano senza elettricità</td><td lang="en">In 2000, 1.35B in the world lived without electricity</td></tr>
+            <tr><td>Nel 2023 il numero si è dimezzato, scendendo a 675 milioni</td><td lang="en">In 2023, the number halved to 675M</td></tr>
+            <tr><td>Asia meridionale</td><td lang="en">South Asia</td></tr>
+            <tr><td>Africa subsahariana</td><td lang="en">Sub-Saharan Africa</td></tr>
+            <tr><td>Europa e Asia centrale</td><td lang="en">Europe and Central Asia</td></tr>
+            <tr><td>America Latina e Caraibi</td><td lang="en">Latin America and Caribbean</td></tr>
+            <tr><td>Asia orientale e Pacifico</td><td lang="en">East Asia and Pacific</td></tr>
+            <tr><td>Medio Oriente e Nord Africa, Afghanistan e Pakistan</td><td lang="en">MENA, Afghanistan and Pakistan</td></tr>
+            <tr><td>Miliardi e milioni</td><td lang="en">B / M</td></tr>
+            <tr><td>Dati raccolti da più fonti dalla Banca Mondiale</td><td lang="en">Data compiled from multiple sources by the World Bank</td></tr>
+            <tr><td>Fonte dei dati</td><td lang="en">Data source</td></tr>
+          </tbody>
+        </table>
+        <div class="body">
+          <p>Per la maggior parte delle persone al mondo è un gesto automatico accendere la luce, mettere in carica il cellulare o accendere un portatile per leggere queste righe.</p>
+          <p>Per quasi 700 milioni di persone nel mondo che vivono senza accesso all’elettricità, la realtà è molto diversa. È ancora un numero elevato, ma in questo secolo si è dimezzato, passando da 1,35 miliardi a 675 milioni. Il grafico mostra questo calo.</p>
+          <p>I progressi sono stati molto disomogenei. Il numero di persone senza elettricità è diminuito in tutte le regioni tranne nell’Africa subsahariana, dove è aumentato.</p>
+          <p>Anche qui ci sono stati progressi: la quota della popolazione con accesso all’elettricità <a href="https://ourworldindata.org/grapher/share-of-the-population-with-access-to-electricity?country=~WB_SSA&amp;mapSelect=~WB_SSA&amp;tab=line">è raddoppiata</a>, passando dal 26% al 53%. La popolazione è però cresciuta più rapidamente di quanto si sia esteso l’accesso, e il numero di persone senza elettricità è comunque salito.</p>
+          <p><a href="https://ourworldindata.org/four-minutes-of-air-conditioning">In un articolo recente ho raccontato come miliardi di persone dispongano di molta meno elettricità di quanta ne occorra per far funzionare un condizionatore anche solo un’ora al giorno.</a></p>
+        </div>
+        <section class="domande" aria-labelledby="titolo-domande">
+          <h2 id="titolo-domande">Ora rispondi alle domande</h2>
+          <p id="istruzioni-domande">Per ogni domanda, scegli una sola risposta. Puoi rileggere la storia o guardare il grafico.</p>
+          <form id="domande" aria-describedby="istruzioni-domande">
+            <fieldset>
+              <legend>1. Quante persone nel mondo vivevano senza elettricità nel 2023?</legend>
+              <div class="scelte">
+                <label for="domanda-1-1">
+                  <input type="radio" id="domanda-1-1" name="domanda-1" value="1" required>
+                  <span>53 milioni</span>
+                </label>
+                <label for="domanda-1-2">
+                  <input type="radio" id="domanda-1-2" name="domanda-1" value="2">
+                  <span>675 milioni</span>
+                </label>
+                <label for="domanda-1-3">
+                  <input type="radio" id="domanda-1-3" name="domanda-1" value="3">
+                  <span>1 miliardo e 350 milioni</span>
+                </label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>2. Le persone senza elettricità nel mondo sono passate da 1 miliardo e 350 milioni a 675 milioni. Come è cambiato il numero?</legend>
+              <div class="scelte">
+                <label for="domanda-2-1">
+                  <input type="radio" id="domanda-2-1" name="domanda-2" value="1" required>
+                  <span>È diventato il doppio</span>
+                </label>
+                <label for="domanda-2-2">
+                  <input type="radio" id="domanda-2-2" name="domanda-2" value="2">
+                  <span>È rimasto uguale</span>
+                </label>
+                <label for="domanda-2-3">
+                  <input type="radio" id="domanda-2-3" name="domanda-2" value="3">
+                  <span>È diventato la metà</span>
+                </label>
+              </div>
+            </fieldset>
+            <button class="azione" type="submit" hidden>Continua</button>
+          </form>
+        </section>
+        <footer class="fonte-storia">
+          <p>Fonte: Hannah Ritchie, <a href="https://ourworldindata.org/data-insights/the-global-number-of-people-without-electricity-has-halved-since-2000-but-it-has-increased-in-sub-saharan-africa" hreflang="en">Our World in Data</a>. <a href="https://creativecommons.org/licenses/by/4.0/deed.it" rel="license">CC BY 4.0</a>.</p>
+        </footer>
+      </article>
+    </template>
+    <template id="lettura-9A">
+      <nav class="menu-storia passo-percorso" aria-label="Percorso">
+        <button type="button" class="link-menu" data-menu>Menu</button>
+        <span>Storia 9 di 10 · Lettura 1 di 2 <strong>9A</strong></span>
+      </nav>
+      <article aria-labelledby="titolo">
+        <h1 id="titolo">Leggere e scrivere in due regioni del mondo</h1>
+        <p>Saper leggere e scrivere una frase sulla propria giornata è un modo per misurare l’<strong>alfabetizzazione</strong>. Una frase semplice potrebbe essere «Vado a scuola con mia sorella».</p>
+        <p>I dati di questa storia riguardano chi ha tra i 15 e i 24 anni. Confrontano l’Africa a sud del deserto del Sahara con l’Asia meridionale, dove si trova l’India.</p>
+        <h2>In quale regione più giovani sapevano leggere e scrivere?</h2>
+        <p>Nel 1985, nell’Africa a sud del Sahara, 63 giovani su 100 sapevano leggere e scrivere una frase semplice. In Asia meridionale erano 53 su 100. La regione africana aveva quindi <strong>10 giovani in più ogni 100</strong> che sapevano farlo.</p>
+        <p>Nel 2023, 38 anni dopo, i giovani con queste capacità erano 79 su 100 nella regione africana, cioè 16 in più ogni 100. In Asia meridionale erano 93 su 100, cioè 40 in più ogni 100. L’Asia meridionale è migliorata più in fretta e aveva circa <strong>14 giovani in più ogni 100</strong> che sapevano leggere e scrivere.</p>
+        <figure class="racconto-grafico" aria-labelledby="titolo-grafico">
+        <figcaption id="titolo-grafico">Giovani che sanno leggere e scrivere una frase semplice</figcaption>
+        <p class="unita">Ogni confronto riguarda giovani tra i 15 e i 24 anni.</p>
+        <div class="gruppo-grafico">
+        <p>Africa a sud del Sahara</p>
+        <dl class="misure">
+        <div class="misura" data-tono="prima">
+          <dt>1985</dt>
+          <dd><strong>63 su 100</strong><span class="traccia" aria-hidden="true"><span class="barra" style="--quota:63.000000000%"></span></span></dd>
+        </div>
+        <div class="misura">
+          <dt>2023</dt>
+          <dd><strong>79 su 100</strong><span class="traccia" aria-hidden="true"><span class="barra" style="--quota:79.000000000%"></span></span></dd>
+        </div>
+        </dl>
+        </div>
+        <div class="gruppo-grafico">
+        <p>Asia meridionale</p>
+        <dl class="misure">
+        <div class="misura" data-tono="prima">
+          <dt>1985</dt>
+          <dd><strong>53 su 100</strong><span class="traccia" aria-hidden="true"><span class="barra" style="--quota:53.000000000%"></span></span></dd>
+        </div>
+        <div class="misura">
+          <dt>2023</dt>
+          <dd><strong>93 su 100</strong><span class="traccia" aria-hidden="true"><span class="barra" style="--quota:93.000000000%"></span></span></dd>
+        </div>
+        </dl>
+        </div>
+        </figure>
+        <h2>Il cambiamento tra le giovani donne</h2>
+        <p>In Asia meridionale, negli anni Ottanta, circa 40 giovani donne su 100 sapevano leggere una frase semplice. Nel 2023 erano più di 90 su 100. Sono circa 50 in più ogni 100. La differenza tra ragazze e ragazzi è ormai quasi scomparsa.</p>
+        <section class="domande" aria-labelledby="titolo-domande">
+          <h2 id="titolo-domande">Ora rispondi alle domande</h2>
+          <p id="istruzioni-domande">Per ogni domanda, scegli una sola risposta. Puoi rileggere la storia o guardare il grafico.</p>
+          <form id="domande" aria-describedby="istruzioni-domande">
+            <fieldset>
+              <legend>1. Nel 1985, quanti giovani su 100 in Africa a sud del Sahara sapevano leggere e scrivere una frase semplice?</legend>
+              <div class="scelte">
+                <label for="domanda-1-1">
+                  <input type="radio" id="domanda-1-1" name="domanda-1" value="1" required>
+                  <span>79 giovani</span>
+                </label>
+                <label for="domanda-1-2">
+                  <input type="radio" id="domanda-1-2" name="domanda-1" value="2">
+                  <span>63 giovani</span>
+                </label>
+                <label for="domanda-1-3">
+                  <input type="radio" id="domanda-1-3" name="domanda-1" value="3">
+                  <span>53 giovani</span>
+                </label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>2. Nel 2023, in quale regione più giovani su 100 sapevano leggere e scrivere una frase semplice?</legend>
+              <div class="scelte">
+                <label for="domanda-2-1">
+                  <input type="radio" id="domanda-2-1" name="domanda-2" value="1" required>
+                  <span>Nelle due regioni erano altrettanti</span>
+                </label>
+                <label for="domanda-2-2">
+                  <input type="radio" id="domanda-2-2" name="domanda-2" value="2">
+                  <span>In Africa a sud del Sahara</span>
+                </label>
+                <label for="domanda-2-3">
+                  <input type="radio" id="domanda-2-3" name="domanda-2" value="3">
+                  <span>In Asia meridionale</span>
+                </label>
+              </div>
+            </fieldset>
+            <button class="azione" type="submit" hidden>Continua</button>
+          </form>
+        </section>
+        <footer class="fonte-storia">
+          <p>Fonte: Hannah Ritchie, <a href="https://ourworldindata.org/data-insights/in-the-1980s-youth-literacy-was-higher-in-sub-saharan-africa-than-in-south-asia-its-now-the-opposite" hreflang="en">Our World in Data</a>. <a href="https://creativecommons.org/licenses/by/4.0/deed.it" rel="license">CC BY 4.0</a>.</p>
+        </footer>
+      </article>
+    </template>
+    <template id="lettura-9O">
+      <nav class="menu-storia passo-percorso" aria-label="Percorso">
+        <button type="button" class="link-menu" data-menu>Menu</button>
+        <span>Storia 9 di 10 · Lettura 2 di 2 <strong>9O</strong></span>
+      </nav>
+      <article aria-labelledby="titolo">
+        <header>
+          <h1 id="titolo">Negli anni Ottanta l’alfabetizzazione giovanile era più alta nell’Africa subsahariana che in Asia meridionale. Oggi la situazione si è invertita</h1>
+        </header>
+        <figure class="chart">
+          <img src="https://ourworldindata.org/cdn-cgi/imagedelivery/qLq-8BTgXU8yG0N6HnOy8g/419f2f5c-dbed-4318-8b75-31c64c43d300/w=1620" width="1620" height="1620"
+               alt="Nel 1985 il tasso era del 63% in Africa subsahariana e del 53% in Asia meridionale. Nel 2023 le quote erano rispettivamente del 79% e del 93%." decoding="async">
+          <figcaption><a href="https://ourworldindata.org/cdn-cgi/imagedelivery/qLq-8BTgXU8yG0N6HnOy8g/419f2f5c-dbed-4318-8b75-31c64c43d300/w=1620" hreflang="en">Grafico di Our World in Data</a>. Dati: Istituto di statistica dell’UNESCO (2025).</figcaption>
+        </figure>
+        <table class="chart-terms">
+          <caption>Testi del grafico</caption>
+          <thead>
+            <tr><th scope="col">Italiano</th><th scope="col">Inglese</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Negli anni Ottanta l’alfabetizzazione giovanile era più alta nell’Africa subsahariana che in Asia meridionale. La situazione si è poi invertita</td><td lang="en">In the 1980s, youth literacy was higher in Sub-Saharan Africa than South Asia, but that has changed</td></tr>
+            <tr><td>Quota della popolazione tra i 15 e i 24 anni che sa leggere e scrivere una frase semplice sulla propria vita quotidiana.</td><td lang="en">Share of the population aged 15 to 24 years who can read and write a simple sentence about their daily life.</td></tr>
+            <tr><td>Nel 1985 solo circa la metà dei giovani in Asia meridionale aveva competenze di base nella lettura e nella scrittura</td><td lang="en">In 1985, only around half of young people in South Asia had basic literacy skills</td></tr>
+            <tr><td>Oggi quasi tutti i giovani in Asia meridionale possiedono queste competenze</td><td lang="en">Now almost all young people in South Asia do</td></tr>
+            <tr><td>L’alfabetizzazione è migliorata anche nell’Africa subsahariana, ma più lentamente</td><td lang="en">Literacy has also improved in Sub-Saharan Africa, but at a slower pace</td></tr>
+            <tr><td>Fonte dei dati</td><td lang="en">Data source</td></tr>
+          </tbody>
+        </table>
+        <div class="body">
+          <p>Quarant’anni fa, il tasso di alfabetizzazione tra i giovani era più alto nell’Africa subsahariana che in Asia meridionale. Come mostra il grafico, nel 1985 il vantaggio era di 10 punti percentuali.</p>
+          <p>Da allora la situazione è cambiata molto. Oggi l’Africa subsahariana è indietro di oltre 14 punti percentuali.</p>
+          <p>L’alfabetizzazione è migliorata in entrambe le regioni, ma molto più rapidamente in Asia meridionale, dove quasi tutti i giovani hanno competenze di base nella lettura e nella scrittura. Nell’Africa subsahariana le possiede la maggioranza dei giovani, anche se il divario rispetto ad altre regioni del mondo resta ampio.</p>
+          <p>In Asia meridionale, l’aumento del tasso di alfabetizzazione <a href="https://ourworldindata.org/grapher/literacy?age_group=youth&amp;country=WB_SSA~WB_SA&amp;sex=female&amp;tab=line&amp;time=1985..2023">tra le giovani donne</a> è stato particolarmente marcato. A metà degli anni Ottanta, solo il 40% circa possedeva competenze di base nella lettura. La quota è più che raddoppiata, superando il 90%, e il <a href="https://ourworldindata.org/grapher/literacy?age_group=youth&amp;country=~WB_SA&amp;sex=sex_side_by_side&amp;time=1985..2023">divario tra giovani uomini e donne</a> si è praticamente chiuso.</p>
+          <p><a href="https://ourworldindata.org/global-education">Nel nostro lavoro sull’istruzione nel mondo puoi confrontare altri indicatori di istruzione e alfabetizzazione per paese, fascia d’età e genere.</a></p>
+        </div>
+        <section class="domande" aria-labelledby="titolo-domande">
+          <h2 id="titolo-domande">Ora rispondi alle domande</h2>
+          <p id="istruzioni-domande">Per ogni domanda, scegli una sola risposta. Puoi rileggere la storia o guardare il grafico.</p>
+          <form id="domande" aria-describedby="istruzioni-domande">
+            <fieldset>
+              <legend>1. Nel 2023, quanti giovani su 100 in Asia meridionale sapevano leggere e scrivere una frase semplice?</legend>
+              <div class="scelte">
+                <label for="domanda-1-1">
+                  <input type="radio" id="domanda-1-1" name="domanda-1" value="1" required>
+                  <span>53 giovani</span>
+                </label>
+                <label for="domanda-1-2">
+                  <input type="radio" id="domanda-1-2" name="domanda-1" value="2">
+                  <span>79 giovani</span>
+                </label>
+                <label for="domanda-1-3">
+                  <input type="radio" id="domanda-1-3" name="domanda-1" value="3">
+                  <span>93 giovani</span>
+                </label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>2. Nel 1985, in quale regione più giovani su 100 sapevano leggere e scrivere una frase semplice?</legend>
+              <div class="scelte">
+                <label for="domanda-2-1">
+                  <input type="radio" id="domanda-2-1" name="domanda-2" value="1" required>
+                  <span>In Africa a sud del Sahara</span>
+                </label>
+                <label for="domanda-2-2">
+                  <input type="radio" id="domanda-2-2" name="domanda-2" value="2">
+                  <span>In Asia meridionale</span>
+                </label>
+                <label for="domanda-2-3">
+                  <input type="radio" id="domanda-2-3" name="domanda-2" value="3">
+                  <span>Nelle due regioni erano altrettanti</span>
+                </label>
+              </div>
+            </fieldset>
+            <button class="azione" type="submit" hidden>Continua</button>
+          </form>
+        </section>
+        <footer class="fonte-storia">
+          <p>Fonte: Hannah Ritchie, <a href="https://ourworldindata.org/data-insights/in-the-1980s-youth-literacy-was-higher-in-sub-saharan-africa-than-in-south-asia-its-now-the-opposite" hreflang="en">Our World in Data</a>. <a href="https://creativecommons.org/licenses/by/4.0/deed.it" rel="license">CC BY 4.0</a>.</p>
+        </footer>
+      </article>
+    </template>
+    <template id="lettura-10A">
+      <nav class="menu-storia passo-percorso" aria-label="Percorso">
+        <button type="button" class="link-menu" data-menu>Menu</button>
+        <span>Storia 10 di 10 · Lettura 1 di 2 <strong>10A</strong></span>
+      </nav>
+      <article aria-labelledby="titolo">
+        <h1 id="titolo">Quante persone raggiunge il 4G?</h1>
+        <p>Un telefono può collegarsi a Internet grazie al segnale di un’antenna. Il <strong>4G</strong> è un tipo di rete che permette di usare Internet sul telefono. Se il segnale di questa rete arriva nel luogo in cui vivi, quel luogo è coperto dal 4G.</p>
+        <h2>La rete raggiunge molte più persone</h2>
+        <p>Nel 2015 vivevano in un luogo coperto dal 4G <strong>44 persone su 100</strong> nel mondo. Nel 2023, otto anni dopo, erano <strong>90 su 100</strong>, cioè 9 su 10. In altre parole, la rete raggiungeva 46 persone in più ogni 100.</p>
+        <p>In Africa, a sud del deserto del Sahara, si è passati da 11 persone su 100 a 63 su 100. Sono 52 in più ogni 100. Nel 2023, dunque, in questa parte dell’Africa la rete raggiungeva più della metà delle persone. Nel mondo ne raggiungeva 9 su 10.</p>
+        <figure class="racconto-grafico" aria-labelledby="titolo-grafico">
+        <figcaption id="titolo-grafico">Persone che vivono dove arriva il segnale 4G</figcaption>
+        <div class="gruppo-grafico">
+        <p>Nel mondo</p>
+        <dl class="misure">
+        <div class="misura" data-tono="prima">
+          <dt>2015</dt>
+          <dd><strong>44 su 100</strong><span class="traccia" aria-hidden="true"><span class="barra" style="--quota:44.000000000%"></span></span></dd>
+        </div>
+        <div class="misura">
+          <dt>2023</dt>
+          <dd><strong>90 su 100</strong><span class="traccia" aria-hidden="true"><span class="barra" style="--quota:90.000000000%"></span></span></dd>
+        </div>
+        </dl>
+        </div>
+        <div class="gruppo-grafico">
+        <p>In Africa, a sud del Sahara</p>
+        <dl class="misure">
+        <div class="misura" data-tono="prima">
+          <dt>2015</dt>
+          <dd><strong>11 su 100</strong><span class="traccia" aria-hidden="true"><span class="barra" style="--quota:11.000000000%"></span></span></dd>
+        </div>
+        <div class="misura">
+          <dt>2023</dt>
+          <dd><strong>63 su 100</strong><span class="traccia" aria-hidden="true"><span class="barra" style="--quota:63.000000000%"></span></span></dd>
+        </div>
+        </dl>
+        </div>
+        </figure>
+        <h2>Il segnale è una parte della storia</h2>
+        <p>Immagina che il segnale 4G arrivi a casa tua. Per usarlo ti servono anche un apparecchio adatto, come un telefono, e un servizio che ti permetta di collegarti. I dati ci dicono quante persone vivono dove arriva il segnale. Alcune di loro possono ancora essere senza Internet.</p>
+        <section class="domande" aria-labelledby="titolo-domande">
+          <h2 id="titolo-domande">Ora rispondi alle domande</h2>
+          <p id="istruzioni-domande">Per ogni domanda, scegli una sola risposta. Puoi rileggere la storia o guardare il grafico.</p>
+          <form id="domande" aria-describedby="istruzioni-domande">
+            <fieldset>
+              <legend>1. Nel 2023, quante persone su 100 in Africa a sud del Sahara vivevano dove arrivava il segnale 4G?</legend>
+              <div class="scelte">
+                <label for="domanda-1-1">
+                  <input type="radio" id="domanda-1-1" name="domanda-1" value="1" required>
+                  <span>11 persone</span>
+                </label>
+                <label for="domanda-1-2">
+                  <input type="radio" id="domanda-1-2" name="domanda-1" value="2">
+                  <span>52 persone</span>
+                </label>
+                <label for="domanda-1-3">
+                  <input type="radio" id="domanda-1-3" name="domanda-1" value="3">
+                  <span>63 persone</span>
+                </label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>2. In Africa a sud del Sahara si è passati da 11 a 63 persone su 100 raggiunte dal segnale 4G. Quante persone in più su 100?</legend>
+              <div class="scelte">
+                <label for="domanda-2-1">
+                  <input type="radio" id="domanda-2-1" name="domanda-2" value="1" required>
+                  <span>37 persone</span>
+                </label>
+                <label for="domanda-2-2">
+                  <input type="radio" id="domanda-2-2" name="domanda-2" value="2">
+                  <span>52 persone</span>
+                </label>
+                <label for="domanda-2-3">
+                  <input type="radio" id="domanda-2-3" name="domanda-2" value="3">
+                  <span>74 persone</span>
+                </label>
+              </div>
+            </fieldset>
+            <button class="azione" type="submit" hidden>Continua</button>
+          </form>
+        </section>
+        <footer class="fonte-storia">
+          <p>Fonte: Hannah Ritchie, <a href="https://ourworldindata.org/data-insights/nine-in-ten-people-in-the-world-were-in-the-range-of-a-4g-network-in-2023" hreflang="en">Our World in Data</a>. <a href="https://creativecommons.org/licenses/by/4.0/deed.it" rel="license">CC BY 4.0</a>.</p>
+        </footer>
+      </article>
+    </template>
+    <template id="lettura-10O">
+      <nav class="menu-storia passo-percorso" aria-label="Percorso">
+        <button type="button" class="link-menu" data-menu>Menu</button>
+        <span>Storia 10 di 10 · Lettura 2 di 2 <strong>10O</strong></span>
+      </nav>
+      <article aria-labelledby="titolo">
+        <header>
+          <h1 id="titolo">Nel 2023 nove persone su dieci nel mondo vivevano in un’area coperta dal 4G</h1>
+        </header>
+        <figure class="chart">
+          <img src="https://ourworldindata.org/cdn-cgi/imagedelivery/qLq-8BTgXU8yG0N6HnOy8g/9cdd609d-7834-4422-ab5a-548b4545fe00/w=1620" width="1620" height="1620"
+               alt="Quote nel 2015 e nel 2023: America del Nord 99% e 99%, Europa 76% e 99%, America Latina 58% e 91%, mondo 44% e 90%, Asia 40% e 94%, Africa subsahariana 11% e 63%, Nord Africa 7% e 85%." decoding="async">
+          <figcaption><a href="https://ourworldindata.org/cdn-cgi/imagedelivery/qLq-8BTgXU8yG0N6HnOy8g/9cdd609d-7834-4422-ab5a-548b4545fe00/w=1620" hreflang="en">Grafico di Our World in Data</a>. Dati: Unione internazionale delle telecomunicazioni (ITU).</figcaption>
+        </figure>
+        <table class="chart-terms">
+          <caption>Testi del grafico</caption>
+          <thead>
+            <tr><th scope="col">Italiano</th><th scope="col">Inglese</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Quasi nove persone su dieci nel mondo si trovano in un’area coperta da una rete 4G</td><td lang="en">Almost 9-in-10 people in the world are in the range of a 4G network</td></tr>
+            <tr><td>America settentrionale</td><td lang="en">North America</td></tr>
+            <tr><td>Europa</td><td lang="en">Europe</td></tr>
+            <tr><td>America Latina</td><td lang="en">Latin America</td></tr>
+            <tr><td>Mondo</td><td lang="en">World</td></tr>
+            <tr><td>Asia</td><td lang="en">Asia</td></tr>
+            <tr><td>Africa subsahariana</td><td lang="en">Sub-Saharan Africa</td></tr>
+            <tr><td>Nord Africa</td><td lang="en">North Africa</td></tr>
+            <tr><td>America settentrionale ed Europa</td><td lang="en">N. America &amp; Europe</td></tr>
+            <tr><td>Quota della popolazione in un’area coperta nel 2015</td><td lang="en">Share in the range in 2015</td></tr>
+            <tr><td>Quota della popolazione in un’area coperta nel 2023</td><td lang="en">Share in the range in 2023</td></tr>
+            <tr><td>Nota. Trovarsi in un’area coperta da una rete non significa utilizzarla.</td><td lang="en">Note: Being in the range of a network does not mean someone accesses it.</td></tr>
+            <tr><td>Fonte dei dati</td><td lang="en">Data source</td></tr>
+          </tbody>
+        </table>
+        <div class="body">
+          <p>L’accesso a Internet <a href="https://ourworldindata.org/internet">è cresciuto rapidamente</a> negli ultimi decenni. Internet ci permette di comunicare con persone di altri paesi e continenti, aiuta gli studenti a imparare e a candidarsi per un lavoro e, in alcune parti del mondo, è persino il <a href="https://ourworldindata.org/data-insights/mobile-money-accounts-are-surging-globally-especially-in-africa-and-asia">principale canale per le operazioni bancarie</a>.</p>
+          <p>Conta anche poter accedere a una connessione veloce. Anche su questo fronte la situazione cambia rapidamente.</p>
+          <p>Nel 2015 viveva in un’area coperta da una rete 4G meno della metà della popolazione mondiale, il 44%. Nel 2023 la quota è salita al 90%. Il grafico mostra la rapida crescita della copertura in molte regioni. I dati provengono dall’Unione internazionale delle telecomunicazioni.</p>
+          <p>Vivere in un’area coperta dal 4G e usare la rete sono due cose diverse. Chi è senza cellulare, computer o un servizio per connettersi può trovarsi in un’area coperta e restare comunque offline.</p>
+          <p><a href="https://ourworldindata.org/technological-change">Esplora altri grafici sul cambiamento tecnologico nel mondo.</a></p>
+        </div>
+        <section class="domande" aria-labelledby="titolo-domande">
+          <h2 id="titolo-domande">Ora rispondi alle domande</h2>
+          <p id="istruzioni-domande">Per ogni domanda, scegli una sola risposta. Puoi rileggere la storia o guardare il grafico.</p>
+          <form id="domande" aria-describedby="istruzioni-domande">
+            <fieldset>
+              <legend>1. Nel 2015, quante persone su 100 nel mondo vivevano dove arrivava il segnale 4G?</legend>
+              <div class="scelte">
+                <label for="domanda-1-1">
+                  <input type="radio" id="domanda-1-1" name="domanda-1" value="1" required>
+                  <span>46 persone</span>
+                </label>
+                <label for="domanda-1-2">
+                  <input type="radio" id="domanda-1-2" name="domanda-1" value="2">
+                  <span>44 persone</span>
+                </label>
+                <label for="domanda-1-3">
+                  <input type="radio" id="domanda-1-3" name="domanda-1" value="3">
+                  <span>90 persone</span>
+                </label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>2. Nel mondo si è passati da 44 a 90 persone su 100 raggiunte dal segnale 4G. Quante persone in più su 100?</legend>
+              <div class="scelte">
+                <label for="domanda-2-1">
+                  <input type="radio" id="domanda-2-1" name="domanda-2" value="1" required>
+                  <span>46 persone</span>
+                </label>
+                <label for="domanda-2-2">
+                  <input type="radio" id="domanda-2-2" name="domanda-2" value="2">
+                  <span>44 persone</span>
+                </label>
+                <label for="domanda-2-3">
+                  <input type="radio" id="domanda-2-3" name="domanda-2" value="3">
+                  <span>54 persone</span>
+                </label>
+              </div>
+            </fieldset>
+            <button class="azione" type="submit" hidden>Continua</button>
+          </form>
+        </section>
+        <footer class="fonte-storia">
+          <p>Fonte: Hannah Ritchie, <a href="https://ourworldindata.org/data-insights/nine-in-ten-people-in-the-world-were-in-the-range-of-a-4g-network-in-2023" hreflang="en">Our World in Data</a>. <a href="https://creativecommons.org/licenses/by/4.0/deed.it" rel="license">CC BY 4.0</a>.</p>
+        </footer>
+      </article>
+    </template>
+    <template id="modello-gradimento">
+      <nav class="menu-storia passo-percorso" aria-label="Percorso">
+            <button type="button" class="link-menu" data-menu>Menu</button>
+            <span id="tappa-gradimento"></span>
+          </nav>
+          <h1>Le tue preferenze</h1>
+          <section class="letture-gradimento" id="letture-gradimento" aria-label="Titoli e grafici delle due letture" hidden></section>
+          <p id="istruzioni-gradimento">Pensa alle due versioni che hai appena letto. Scegli una faccina per ogni domanda.</p>
+          <form class="gradimento" id="gradimento" aria-describedby="istruzioni-gradimento" hidden>
+            <div id="scale-gradimento"></div>
+            <button class="azione" type="submit">Continua</button>
+          </form>
+    </template>
+    <template id="promemoria-1">
+      <article class="lettura-promemoria" aria-labelledby="titolo-promemoria-1O">
+        <p class="sigla-lettura">Prima lettura <strong>1O</strong></p>
+        <h2 id="titolo-promemoria-1O">Quanta plastica di scarto finisce nell’oceano?</h2>
+        <figure class="promemoria-grafico">
+          <img src="https://ourworldindata.org/cdn-cgi/imagedelivery/qLq-8BTgXU8yG0N6HnOy8g/18bbac20-0aee-407a-2ef0-5400298dff00/w=1620" width="1620" height="1620"
+               alt="Dei 353 milioni di tonnellate prodotti, 82 milioni sono gestiti male o abbandonati, 19 milioni si disperdono nell’ambiente, 6 raggiungono fiumi e coste e 1,7 arrivano nell’oceano." decoding="async">
+          <figcaption><a href="https://ourworldindata.org/cdn-cgi/imagedelivery/qLq-8BTgXU8yG0N6HnOy8g/18bbac20-0aee-407a-2ef0-5400298dff00/w=1620" hreflang="en">Grafico di Our World in Data</a>. Dati: OCSE, Global Plastic Outlook (2022), dati del 2019.</figcaption>
+        </figure>
+      </article>
+      <article class="lettura-promemoria" aria-labelledby="titolo-promemoria-1A">
+        <p class="sigla-lettura">Seconda lettura <strong>1A</strong></p>
+        <h2 id="titolo-promemoria-1A">Dove va a finire la plastica che buttiamo?</h2>
+        <figure class="racconto-grafico" aria-labelledby="promemoria-grafico-1A">
+        <figcaption id="promemoria-grafico-1A">Quanta plastica arriva nell’oceano?</figcaption>
+        <p class="unita">Ogni riquadro rappresenta uno dei 200 sacchi immaginari.</p>
+        <div class="riquadri" aria-hidden="true">
+          <span class="nell-oceano"></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+          <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+          <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+          <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+          <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+          <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+          <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+          <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+          <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+          <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+        </div>
+        <p class="spiegazione-riquadri"><span class="riquadro-evidenziato" aria-hidden="true"></span><span>Il riquadro scuro mostra la parte che arriva nell’oceano. È circa <strong>1 su 200</strong>.</span></p>
+        </figure>
+      </article>
+    </template>
+    <template id="promemoria-2">
+      <article class="lettura-promemoria" aria-labelledby="titolo-promemoria-2O">
+        <p class="sigla-lettura">Prima lettura <strong>2O</strong></p>
+        <h2 id="titolo-promemoria-2O">La deforestazione non è più inevitabile</h2>
+        <figure class="promemoria-grafico">
+          <img src="https://ourworldindata.org/cdn-cgi/imagedelivery/qLq-8BTgXU8yG0N6HnOy8g/6bdd71cd-635d-4d63-04a9-728db7336e00/w=1620" width="1620" height="1620"
+               alt="Mappa mondiale con la superficie forestale per regione nel 1990 e nel 2025. Superficie nel 1990 e nel 2025, in milioni di chilometri quadrati: Nord e Centro America 7,7 e 7,8; Sud America 10,3 e 8,5; Europa 10,0 e 10,4; Africa 7,8 e 6,6; Asia occidentale, centrale e orientale 2,6 e 3,4; Asia meridionale e sud-orientale 3,2 e 2,9; Oceania 1,8 e 1,8." decoding="async">
+          <figcaption><a href="https://ourworldindata.org/cdn-cgi/imagedelivery/qLq-8BTgXU8yG0N6HnOy8g/6bdd71cd-635d-4d63-04a9-728db7336e00/w=1620" hreflang="en">Grafico di Our World in Data</a>. Dati: FAO, Global Forest Resources Assessment (2025).</figcaption>
+        </figure>
+      </article>
+      <article class="lettura-promemoria" aria-labelledby="titolo-promemoria-2A">
+        <p class="sigla-lettura">Seconda lettura <strong>2A</strong></p>
+        <h2 id="titolo-promemoria-2A">Dove stanno tornando le foreste?</h2>
+        <figure class="racconto-grafico" aria-labelledby="promemoria-grafico-2A">
+        <figcaption id="promemoria-grafico-2A">Quanto è cambiata la superficie delle foreste?</figcaption>
+        <p class="unita">Dal 1990 al 2025, in tre regioni del mondo.</p>
+        <dl class="misure">
+        <div class="misura" data-tono="calo">
+          <dt>America del Sud</dt>
+          <dd><strong>1,8 milioni di km² in meno</strong><span class="traccia" aria-hidden="true"><span class="barra" style="--quota:100.000000000%"></span></span></dd>
+        </div>
+        <div class="misura" data-tono="calo">
+          <dt>Africa</dt>
+          <dd><strong>1,2 milioni di km² in meno</strong><span class="traccia" aria-hidden="true"><span class="barra" style="--quota:66.666666667%"></span></span></dd>
+        </div>
+        <div class="misura">
+          <dt>Europa</dt>
+          <dd><strong>Circa 412.000 km² in più</strong><span class="traccia" aria-hidden="true"><span class="barra" style="--quota:22.888888889%"></span></span></dd>
+        </div>
+        </dl>
+        </figure>
+      </article>
+    </template>
+    <template id="promemoria-3">
+      <article class="lettura-promemoria" aria-labelledby="titolo-promemoria-3O">
+        <p class="sigla-lettura">Prima lettura <strong>3O</strong></p>
+        <h2 id="titolo-promemoria-3O">La produzione di carne bovina è stata la principale causa della deforestazione in questo secolo</h2>
+        <figure class="promemoria-grafico">
+          <img src="https://ourworldindata.org/cdn-cgi/imagedelivery/qLq-8BTgXU8yG0N6HnOy8g/928708bd-ac28-4edd-4ae2-7878c11c7700/w=1620" width="1620" height="1620"
+               alt="Carne bovina 41%, colture oleaginose 16%, piantagioni forestali 12%, cereali 12%, radici e tuberi 5%, ortaggi, frutta e frutta a guscio 5%, caffè, cacao e spezie 4%, fibre vegetali 2%, legumi 2%, zucchero 1%." decoding="async">
+          <figcaption><a href="https://ourworldindata.org/cdn-cgi/imagedelivery/qLq-8BTgXU8yG0N6HnOy8g/928708bd-ac28-4edd-4ae2-7878c11c7700/w=1620" hreflang="en">Grafico di Our World in Data</a>. Dati: Singh e Persson (2026).</figcaption>
+        </figure>
+      </article>
+      <article class="lettura-promemoria" aria-labelledby="titolo-promemoria-3A">
+        <p class="sigla-lettura">Seconda lettura <strong>3A</strong></p>
+        <h2 id="titolo-promemoria-3A">Perché si abbattono le foreste per produrre carne?</h2>
+        <figure class="racconto-grafico" aria-labelledby="promemoria-grafico-3A">
+        <figcaption id="promemoria-grafico-3A">Per che cosa si è fatto spazio?</figcaption>
+        <p class="unita">Quattro usi su 100 ettari di foresta abbattuti per campi, allevamenti e piantagioni.</p>
+        <dl class="misure">
+        <div class="misura">
+          <dt>Carne bovina</dt>
+          <dd><strong>41 ettari su 100</strong><span class="traccia" aria-hidden="true"><span class="barra" style="--quota:41.000000000%"></span></span></dd>
+        </div>
+        <div class="misura" data-tono="prima">
+          <dt>Piante da olio</dt>
+          <dd><strong>16 ettari su 100</strong><span class="traccia" aria-hidden="true"><span class="barra" style="--quota:16.000000000%"></span></span></dd>
+        </div>
+        <div class="misura" data-tono="prima">
+          <dt>Alberi per carta e legno</dt>
+          <dd><strong>12 ettari su 100</strong><span class="traccia" aria-hidden="true"><span class="barra" style="--quota:12.000000000%"></span></span></dd>
+        </div>
+        <div class="misura" data-tono="prima">
+          <dt>Cereali</dt>
+          <dd><strong>12 ettari su 100</strong><span class="traccia" aria-hidden="true"><span class="barra" style="--quota:12.000000000%"></span></span></dd>
+        </div>
+        </dl>
+        </figure>
+      </article>
+    </template>
+    <template id="promemoria-4">
+      <article class="lettura-promemoria" aria-labelledby="titolo-promemoria-4O">
+        <p class="sigla-lettura">Prima lettura <strong>4O</strong></p>
+        <h2 id="titolo-promemoria-4O">Nel 2004 serviva un anno per installare un gigawatt di capacità solare. Nel 2023 bastava un giorno</h2>
+        <figure class="promemoria-grafico">
+          <img src="https://ourworldindata.org/cdn-cgi/imagedelivery/qLq-8BTgXU8yG0N6HnOy8g/642fbf54-068e-44e3-196f-9020bc7b9d00/w=2160" width="2160" height="2160"
+               alt="La linea scende da oltre mille giorni nel 2001 a circa un giorno nel 2023." decoding="async">
+          <figcaption><a href="https://ourworldindata.org/cdn-cgi/imagedelivery/qLq-8BTgXU8yG0N6HnOy8g/642fbf54-068e-44e3-196f-9020bc7b9d00/w=2160" hreflang="en">Grafico di Our World in Data</a>. Dati: IRENA (2024), elaborazione di Our World in Data.</figcaption>
+        </figure>
+      </article>
+      <article class="lettura-promemoria" aria-labelledby="titolo-promemoria-4A">
+        <p class="sigla-lettura">Seconda lettura <strong>4A</strong></p>
+        <h2 id="titolo-promemoria-4A">Pannelli solari, da un anno a un giorno</h2>
+        <figure class="racconto-grafico" aria-labelledby="promemoria-grafico-4A">
+        <figcaption id="promemoria-grafico-4A">Il tempo per aggiungere un gigawatt di potenza solare nel mondo</figcaption>
+        <ol class="passi" role="list">
+          <li><time datetime="2004">2004</time><strong>Circa un anno</strong></li>
+          <li><time datetime="2010">2010</time><strong>Meno di un mese</strong></li>
+          <li><time datetime="2015">2015</time><strong>Poco più di una settimana</strong></li>
+          <li><time datetime="2023">2023</time><strong>Circa un giorno</strong></li>
+        </ol>
+        </figure>
+      </article>
+    </template>
+    <template id="promemoria-5">
+      <article class="lettura-promemoria" aria-labelledby="titolo-promemoria-5O">
+        <p class="sigla-lettura">Prima lettura <strong>5O</strong></p>
+        <h2 id="titolo-promemoria-5O">Il solare supera il gas e diventa la seconda fonte di elettricità in Ungheria</h2>
+        <figure class="promemoria-grafico">
+          <img src="https://ourworldindata.org/cdn-cgi/imagedelivery/qLq-8BTgXU8yG0N6HnOy8g/c7ea1626-f9ab-44bd-c25e-e2b76c8ef700/w=1620" width="1620" height="1620"
+               alt="Il nucleare resta la fonte principale. Nel 2024 il solare supera il gas e arriva a circa un quarto della produzione; il carbone scende a circa il 6%." decoding="async">
+          <figcaption><a href="https://ourworldindata.org/cdn-cgi/imagedelivery/qLq-8BTgXU8yG0N6HnOy8g/c7ea1626-f9ab-44bd-c25e-e2b76c8ef700/w=1620" hreflang="en">Grafico di Our World in Data</a>. Dati: Ember (2025).</figcaption>
+        </figure>
+      </article>
+      <article class="lettura-promemoria" aria-labelledby="titolo-promemoria-5A">
+        <p class="sigla-lettura">Seconda lettura <strong>5A</strong></p>
+        <h2 id="titolo-promemoria-5A">In Ungheria il Sole ha superato il gas</h2>
+        <figure class="racconto-grafico" aria-labelledby="promemoria-grafico-5A">
+        <figcaption id="promemoria-grafico-5A">Quanta elettricità producono i pannelli solari in Ungheria?</figcaption>
+        <p class="unita">Immagina che tutta l’elettricità del paese sia divisa in 1.000 parti uguali.</p>
+        <dl class="misure">
+        <div class="misura" data-tono="prima">
+          <dt>Circa dieci anni prima del 2024</dt>
+          <dd><strong>2 parti su 1.000</strong><span class="traccia" aria-hidden="true"><span class="barra" style="--quota:0.200000000%"></span></span></dd>
+        </div>
+        <div class="misura">
+          <dt>Nel 2024</dt>
+          <dd><strong>Circa 250 parti su 1.000</strong><span class="traccia" aria-hidden="true"><span class="barra" style="--quota:25.000000000%"></span></span></dd>
+        </div>
+        </dl>
+        </figure>
+      </article>
+    </template>
+    <template id="promemoria-6">
+      <article class="lettura-promemoria" aria-labelledby="titolo-promemoria-6A">
+        <p class="sigla-lettura">Prima lettura <strong>6A</strong></p>
+        <h2 id="titolo-promemoria-6A">Oggi più bambini arrivano al quinto compleanno</h2>
+        <figure class="racconto-grafico" aria-labelledby="promemoria-grafico-6A">
+        <figcaption id="promemoria-grafico-6A">Bambini morti prima del quinto compleanno nel mondo</figcaption>
+        <p class="unita">Il confronto usa due gruppi di 1.000 bambini nati in anni diversi.</p>
+        <dl class="misure">
+        <div class="misura" data-tono="prima">
+          <dt>1950</dt>
+          <dd><strong>Circa 230 su 1.000</strong><span class="traccia" aria-hidden="true"><span class="barra" style="--quota:23.000000000%"></span></span></dd>
+        </div>
+        <div class="misura">
+          <dt>2025 (stima)</dt>
+          <dd><strong>Circa 35 su 1.000</strong><span class="traccia" aria-hidden="true"><span class="barra" style="--quota:3.500000000%"></span></span></dd>
+        </div>
+        </dl>
+        </figure>
+      </article>
+      <article class="lettura-promemoria" aria-labelledby="titolo-promemoria-6O">
+        <p class="sigla-lettura">Seconda lettura <strong>6O</strong></p>
+        <h2 id="titolo-promemoria-6O">La mortalità sotto i cinque anni è diminuita in tutte le regioni del mondo</h2>
+        <figure class="promemoria-grafico">
+          <img src="https://ourworldindata.org/cdn-cgi/imagedelivery/qLq-8BTgXU8yG0N6HnOy8g/6c09bfd7-b719-4a7a-f433-cd941b2d5900/w=1620" width="1620" height="1620"
+               alt="Tutti i tassi diminuiscono. Nel mondo la mortalità passa dal 23% al 3,5%; in Africa dal 33% al 6,1%. In Asia è visibile un aumento temporaneo attorno al 1960." decoding="async">
+          <figcaption><a href="https://ourworldindata.org/cdn-cgi/imagedelivery/qLq-8BTgXU8yG0N6HnOy8g/6c09bfd7-b719-4a7a-f433-cd941b2d5900/w=1620" hreflang="en">Grafico di Our World in Data</a>. Dati: Nazioni Unite, World Population Prospects (2024).</figcaption>
+        </figure>
+      </article>
+    </template>
+    <template id="promemoria-7">
+      <article class="lettura-promemoria" aria-labelledby="titolo-promemoria-7A">
+        <p class="sigla-lettura">Prima lettura <strong>7A</strong></p>
+        <h2 id="titolo-promemoria-7A">Il cancro nel mondo, due numeri da capire</h2>
+        <figure class="racconto-grafico" aria-labelledby="promemoria-grafico-7A">
+        <figcaption id="promemoria-grafico-7A">Le morti per cancro viste in tre modi</figcaption>
+        <p class="unita">In ogni riga, parti da 100 morti nel 1980.</p>
+        <dl class="confronti">
+        <div><dt>Tutti i morti per cancro nel mondo</dt><dd>100 <span class="freccia" aria-hidden="true">→</span> <strong>Oltre 200 nel 2021</strong></dd></div>
+        <div><dt>Morti su uno stesso numero di abitanti</dt><dd>100 <span class="freccia" aria-hidden="true">→</span> <strong>Poco meno di 120 nel 2021</strong></dd></div>
+        <div><dt>Morti su uno stesso numero di abitanti, con lo stesso numero di persone per ogni età</dt><dd>100 <span class="freccia" aria-hidden="true">→</span> <strong>Meno di 80 nel 2021</strong></dd></div>
+        </dl>
+        </figure>
+      </article>
+      <article class="lettura-promemoria" aria-labelledby="titolo-promemoria-7O">
+        <p class="sigla-lettura">Seconda lettura <strong>7O</strong></p>
+        <h2 id="titolo-promemoria-7O">I decessi per cancro sono aumentati, ma nel mondo si sono fatti progressi contro la malattia</h2>
+        <figure class="promemoria-grafico">
+          <img src="https://ourworldindata.org/cdn-cgi/imagedelivery/qLq-8BTgXU8yG0N6HnOy8g/225e5928-53ac-43b8-ca73-dd70481a1300/w=1620" width="1620" height="1620"
+               alt="Dal 1980 al 2021 il numero di morti per cancro è più che raddoppiato; il tasso grezzo è aumentato di meno del 20% e il tasso standardizzato per età è diminuito di oltre il 20%." decoding="async">
+          <figcaption><a href="https://ourworldindata.org/cdn-cgi/imagedelivery/qLq-8BTgXU8yG0N6HnOy8g/225e5928-53ac-43b8-ca73-dd70481a1300/w=1620" hreflang="en">Grafico di Our World in Data</a>. Dati: IHME, Global Burden of Disease (2024).</figcaption>
+        </figure>
+      </article>
+    </template>
+    <template id="promemoria-8">
+      <article class="lettura-promemoria" aria-labelledby="titolo-promemoria-8A">
+        <p class="sigla-lettura">Prima lettura <strong>8A</strong></p>
+        <h2 id="titolo-promemoria-8A">Quante persone vivono ancora senza elettricità?</h2>
+        <figure class="racconto-grafico" aria-labelledby="promemoria-grafico-8A">
+        <figcaption id="promemoria-grafico-8A">Quante persone hanno elettricità?</figcaption>
+        <div class="gruppo-grafico">
+        <p>Nel mondo, persone senza elettricità</p>
+        <dl class="misure">
+        <div class="misura" data-tono="prima">
+          <dt>2000</dt>
+          <dd><strong>1 miliardo e 350 milioni</strong><span class="traccia" aria-hidden="true"><span class="barra" style="--quota:100.000000000%"></span></span></dd>
+        </div>
+        <div class="misura">
+          <dt>2023</dt>
+          <dd><strong>675 milioni</strong><span class="traccia" aria-hidden="true"><span class="barra" style="--quota:50.000000000%"></span></span></dd>
+        </div>
+        </dl>
+        </div>
+        <div class="gruppo-grafico">
+        <p>A sud del Sahara, persone che hanno elettricità</p>
+        <dl class="misure">
+        <div class="misura" data-tono="prima">
+          <dt>2000</dt>
+          <dd><strong>26 su 100</strong><span class="traccia" aria-hidden="true"><span class="barra" style="--quota:26.000000000%"></span></span></dd>
+        </div>
+        <div class="misura">
+          <dt>2023</dt>
+          <dd><strong>53 su 100</strong><span class="traccia" aria-hidden="true"><span class="barra" style="--quota:53.000000000%"></span></span></dd>
+        </div>
+        </dl>
+        </div>
+        </figure>
+      </article>
+      <article class="lettura-promemoria" aria-labelledby="titolo-promemoria-8O">
+        <p class="sigla-lettura">Seconda lettura <strong>8O</strong></p>
+        <h2 id="titolo-promemoria-8O">Dal 2000 il numero di persone senza elettricità si è dimezzato nel mondo ed è cresciuto nell’Africa subsahariana</h2>
+        <figure class="promemoria-grafico">
+          <img src="https://ourworldindata.org/cdn-cgi/imagedelivery/qLq-8BTgXU8yG0N6HnOy8g/03957f2a-1172-4dbf-ba69-35c1f75e0200/w=1620" width="1620" height="1620"
+               alt="Il totale mondiale cala da 1.350 milioni nel 2000 a 675 milioni nel 2023. L’Africa subsahariana, al contrario, registra un aumento." decoding="async">
+          <figcaption><a href="https://ourworldindata.org/cdn-cgi/imagedelivery/qLq-8BTgXU8yG0N6HnOy8g/03957f2a-1172-4dbf-ba69-35c1f75e0200/w=1620" hreflang="en">Grafico di Our World in Data</a>. Dati: Banca Mondiale, dati raccolti da più fonti.</figcaption>
+        </figure>
+      </article>
+    </template>
+    <template id="promemoria-9">
+      <article class="lettura-promemoria" aria-labelledby="titolo-promemoria-9A">
+        <p class="sigla-lettura">Prima lettura <strong>9A</strong></p>
+        <h2 id="titolo-promemoria-9A">Leggere e scrivere in due regioni del mondo</h2>
+        <figure class="racconto-grafico" aria-labelledby="promemoria-grafico-9A">
+        <figcaption id="promemoria-grafico-9A">Giovani che sanno leggere e scrivere una frase semplice</figcaption>
+        <p class="unita">Ogni confronto riguarda giovani tra i 15 e i 24 anni.</p>
+        <div class="gruppo-grafico">
+        <p>Africa a sud del Sahara</p>
+        <dl class="misure">
+        <div class="misura" data-tono="prima">
+          <dt>1985</dt>
+          <dd><strong>63 su 100</strong><span class="traccia" aria-hidden="true"><span class="barra" style="--quota:63.000000000%"></span></span></dd>
+        </div>
+        <div class="misura">
+          <dt>2023</dt>
+          <dd><strong>79 su 100</strong><span class="traccia" aria-hidden="true"><span class="barra" style="--quota:79.000000000%"></span></span></dd>
+        </div>
+        </dl>
+        </div>
+        <div class="gruppo-grafico">
+        <p>Asia meridionale</p>
+        <dl class="misure">
+        <div class="misura" data-tono="prima">
+          <dt>1985</dt>
+          <dd><strong>53 su 100</strong><span class="traccia" aria-hidden="true"><span class="barra" style="--quota:53.000000000%"></span></span></dd>
+        </div>
+        <div class="misura">
+          <dt>2023</dt>
+          <dd><strong>93 su 100</strong><span class="traccia" aria-hidden="true"><span class="barra" style="--quota:93.000000000%"></span></span></dd>
+        </div>
+        </dl>
+        </div>
+        </figure>
+      </article>
+      <article class="lettura-promemoria" aria-labelledby="titolo-promemoria-9O">
+        <p class="sigla-lettura">Seconda lettura <strong>9O</strong></p>
+        <h2 id="titolo-promemoria-9O">Negli anni Ottanta l’alfabetizzazione giovanile era più alta nell’Africa subsahariana che in Asia meridionale. Oggi la situazione si è invertita</h2>
+        <figure class="promemoria-grafico">
+          <img src="https://ourworldindata.org/cdn-cgi/imagedelivery/qLq-8BTgXU8yG0N6HnOy8g/419f2f5c-dbed-4318-8b75-31c64c43d300/w=1620" width="1620" height="1620"
+               alt="Nel 1985 il tasso era del 63% in Africa subsahariana e del 53% in Asia meridionale. Nel 2023 le quote erano rispettivamente del 79% e del 93%." decoding="async">
+          <figcaption><a href="https://ourworldindata.org/cdn-cgi/imagedelivery/qLq-8BTgXU8yG0N6HnOy8g/419f2f5c-dbed-4318-8b75-31c64c43d300/w=1620" hreflang="en">Grafico di Our World in Data</a>. Dati: Istituto di statistica dell’UNESCO (2025).</figcaption>
+        </figure>
+      </article>
+    </template>
+    <template id="promemoria-10">
+      <article class="lettura-promemoria" aria-labelledby="titolo-promemoria-10A">
+        <p class="sigla-lettura">Prima lettura <strong>10A</strong></p>
+        <h2 id="titolo-promemoria-10A">Quante persone raggiunge il 4G?</h2>
+        <figure class="racconto-grafico" aria-labelledby="promemoria-grafico-10A">
+        <figcaption id="promemoria-grafico-10A">Persone che vivono dove arriva il segnale 4G</figcaption>
+        <div class="gruppo-grafico">
+        <p>Nel mondo</p>
+        <dl class="misure">
+        <div class="misura" data-tono="prima">
+          <dt>2015</dt>
+          <dd><strong>44 su 100</strong><span class="traccia" aria-hidden="true"><span class="barra" style="--quota:44.000000000%"></span></span></dd>
+        </div>
+        <div class="misura">
+          <dt>2023</dt>
+          <dd><strong>90 su 100</strong><span class="traccia" aria-hidden="true"><span class="barra" style="--quota:90.000000000%"></span></span></dd>
+        </div>
+        </dl>
+        </div>
+        <div class="gruppo-grafico">
+        <p>In Africa, a sud del Sahara</p>
+        <dl class="misure">
+        <div class="misura" data-tono="prima">
+          <dt>2015</dt>
+          <dd><strong>11 su 100</strong><span class="traccia" aria-hidden="true"><span class="barra" style="--quota:11.000000000%"></span></span></dd>
+        </div>
+        <div class="misura">
+          <dt>2023</dt>
+          <dd><strong>63 su 100</strong><span class="traccia" aria-hidden="true"><span class="barra" style="--quota:63.000000000%"></span></span></dd>
+        </div>
+        </dl>
+        </div>
+        </figure>
+      </article>
+      <article class="lettura-promemoria" aria-labelledby="titolo-promemoria-10O">
+        <p class="sigla-lettura">Seconda lettura <strong>10O</strong></p>
+        <h2 id="titolo-promemoria-10O">Nel 2023 nove persone su dieci nel mondo vivevano in un’area coperta dal 4G</h2>
+        <figure class="promemoria-grafico">
+          <img src="https://ourworldindata.org/cdn-cgi/imagedelivery/qLq-8BTgXU8yG0N6HnOy8g/9cdd609d-7834-4422-ab5a-548b4545fe00/w=1620" width="1620" height="1620"
+               alt="Quote nel 2015 e nel 2023: America del Nord 99% e 99%, Europa 76% e 99%, America Latina 58% e 91%, mondo 44% e 90%, Asia 40% e 94%, Africa subsahariana 11% e 63%, Nord Africa 7% e 85%." decoding="async">
+          <figcaption><a href="https://ourworldindata.org/cdn-cgi/imagedelivery/qLq-8BTgXU8yG0N6HnOy8g/9cdd609d-7834-4422-ab5a-548b4545fe00/w=1620" hreflang="en">Grafico di Our World in Data</a>. Dati: Unione internazionale delle telecomunicazioni (ITU).</figcaption>
+        </figure>
+      </article>
+    </template>
+    <script type="application/json" id="dati-percorso">{"storie":["La plastica nell’oceano","Le foreste nel mondo","Carne bovina e foreste","La velocità con cui installiamo nuovi pannelli solari","L’energia solare in Ungheria","I bambini sotto i cinque anni","Il cancro nel mondo","L’accesso all’elettricità","Imparare a leggere e scrivere","La copertura della rete 4G"],"letture":{"1O":[{"domanda":"Secondo la stima, quanti milioni di tonnellate di rifiuti di plastica finiscono nell’oceano in un anno?","risposte":["6 milioni","1,7 milioni","19 milioni"],"corretta":"2","rimando":"Il testo stima che nell’oceano arrivino circa 1,7 milioni di tonnellate di plastica all’anno.","punto":"testo"},{"domanda":"Quale quantità è più grande nel grafico?","risposte":["La plastica che arriva a fiumi e coste","La plastica che arriva nell’oceano","Le due quantità sono uguali"],"corretta":"1","rimando":"Il grafico indica 6 milioni di tonnellate per fiumi e coste e 1,7 milioni per l’oceano.","punto":"grafico"}],"1A":[{"domanda":"Quanti milioni di tonnellate di rifiuti di plastica sono stati prodotti nel mondo nel 2019?","risposte":["1,7 milioni","82 milioni","353 milioni"],"corretta":"3","rimando":"I dati del 2019 indicano 353 milioni di tonnellate di rifiuti di plastica prodotti nel mondo.","punto":"testo"},{"domanda":"Nell’esempio dei 200 sacchi, quale gruppo contiene più sacchi?","risposte":["Tra quelli che arrivano nell’oceano","Tra quelli che non arrivano nell’oceano","Ce ne sono tanti da una parte quanti dall’altra"],"corretta":"2","rimando":"Nell’esempio circa un sacco su 200 arriva nell’oceano. Quasi tutti gli altri restano fuori dall’oceano.","punto":"testo"}],"2O":[{"domanda":"Dove sono andati persi circa 1,8 milioni di chilometri quadrati di foresta tra il 1990 e il 2025?","risposte":["In Sud America","In Africa","In Europa"],"corretta":"1","rimando":"La nota sulla mappa indica che il Sud America ha perso circa 1,8 milioni di chilometri quadrati di foreste.","punto":"grafico"},{"domanda":"Tra Europa e Asia occidentale, centrale e orientale, dove sono cresciute di più le foreste?","risposte":["In Europa","Sono cresciute della stessa quantità","In Asia occidentale, centrale e orientale"],"corretta":"3","rimando":"La mappa indica 750.000 chilometri quadrati in più in questa parte dell’Asia e 412.000 in più in Europa.","punto":"grafico"}],"2A":[{"domanda":"Dove sono andati persi circa 1,2 milioni di chilometri quadrati di foresta tra il 1990 e il 2025?","risposte":["In Europa","In Africa","In America del Sud"],"corretta":"2","rimando":"Il testo indica che l’Africa ha perso circa 1,2 milioni di chilometri quadrati di foresta.","punto":"testo"},{"domanda":"Tra Africa e America del Sud, dove si è persa più foresta dal 1990 al 2025?","risposte":["In Africa","Si è persa la stessa quantità","In America del Sud"],"corretta":"3","rimando":"Il confronto mostra una perdita di 1,8 milioni di chilometri quadrati in America del Sud e di 1,2 milioni in Africa.","punto":"testo"}],"3O":[{"domanda":"Quanti ettari di foresta sono stati abbattuti per fare spazio all’agricoltura e alle piantagioni forestali tra il 2001 e il 2023?","risposte":["41 milioni","16 milioni","128 milioni"],"corretta":"3","rimando":"Il testo riporta 128 milioni di ettari abbattuti per l’agricoltura e le piantagioni forestali tra il 2001 e il 2023.","punto":"testo"},{"domanda":"Per la carne bovina si è abbattuta più o meno del doppio della foresta abbattuta per le piante da olio?","risposte":["Meno del doppio","Proprio il doppio","Più del doppio"],"corretta":"3","rimando":"Il grafico indica 41 ettari su 100 per la carne bovina e 16 per le piante da olio. Il doppio di 16 è 32.","punto":"grafico"}],"3A":[{"domanda":"Nel grafico, quanti ettari su 100 sono serviti per le piante da olio?","risposte":["12 ettari","41 ettari","16 ettari"],"corretta":"3","rimando":"La barra delle piante da olio mostra 16 ettari ogni 100 ettari di foresta abbattuti per questi usi.","punto":"grafico"},{"domanda":"Per la carne bovina si è abbattuta più o meno del doppio della foresta abbattuta per piantare alberi da carta e da legno?","risposte":["Più del doppio","Meno del doppio","Proprio il doppio"],"corretta":"1","rimando":"Nel grafico la carne bovina conta 41 ettari e gli alberi per carta e legno 12. Il doppio di 12 è 24.","punto":"grafico"}],"4O":[{"domanda":"Quanto tempo ci voleva nel 2004 per aggiungere un gigawatt di potenza solare nel mondo?","risposte":["Circa un giorno","Circa un anno","Circa una settimana"],"corretta":"2","rimando":"Il racconto dice che nel 2004 serviva circa un anno per aggiungere un gigawatt di potenza solare.","punto":"testo"},{"domanda":"Rispetto al 2010, nel 2015 quanto tempo serviva per aggiungere la stessa potenza?","risposte":["Più tempo","Lo stesso tempo","Meno tempo"],"corretta":"3","rimando":"Il grafico indica meno di un mese nel 2010 e poco più di una settimana nel 2015. Nel 2015 serviva meno tempo.","punto":"grafico"}],"4A":[{"domanda":"Quanto tempo ci voleva in media nel 2023 per aggiungere un gigawatt di potenza solare nel mondo?","risposte":["Circa un anno","Circa una settimana","Circa un giorno"],"corretta":"3","rimando":"La sequenza degli anni mostra che nel 2023 serviva in media circa un giorno.","punto":"grafico"},{"domanda":"Rispetto al 2004, nel 2010 quanto tempo serviva per aggiungere la stessa potenza?","risposte":["Meno tempo","Più tempo","Lo stesso tempo"],"corretta":"1","rimando":"Nel 2004 serviva circa un anno. Nel 2010 bastava meno di un mese.","punto":"testo"}],"5O":[{"domanda":"Nel 2024, quale parte dell’elettricità ungherese veniva dai pannelli solari?","risposte":["Circa la metà","Circa un quarto","Circa un centesimo"],"corretta":"2","rimando":"Il testo dice che nel 2024 i pannelli solari fornivano circa un quarto dell’elettricità ungherese.","punto":"testo"},{"domanda":"Come è cambiata la parte dell’elettricità prodotta con il carbone tra il 1990 e il 2024?","risposte":["È diminuita","È aumentata","È rimasta uguale"],"corretta":"1","rimando":"Nel grafico la parte prodotta con il carbone scende da circa 30 su 100 nel 1990 a 6 su 100 nel 2024.","punto":"grafico"}],"5A":[{"domanda":"Nel 2024, quante parti su 100 dell’elettricità ungherese venivano dal carbone?","risposte":["Circa 30","Circa 25","Circa 6"],"corretta":"3","rimando":"Il paragrafo sul carbone indica circa 6 parti su 100 nel 2024.","punto":"testo"},{"domanda":"Come è cambiata la parte dell’elettricità prodotta dai pannelli solari nei dieci anni fino al 2024?","risposte":["È rimasta uguale","È aumentata","È diminuita"],"corretta":"2","rimando":"La figura passa da 2 parti su 1.000 a circa 250 su 1.000 nel 2024. La parte del solare è aumentata.","punto":"grafico"}],"6A":[{"domanda":"Nel 1950, circa quanti bambini su 1.000 nel mondo morivano prima di compiere cinque anni?","risposte":["35 bambini","195 bambini","230 bambini"],"corretta":"3","rimando":"Il primo gruppo dell’esempio mostra circa 230 morti prima dei cinque anni su 1.000 bambini nati nel 1950.","punto":"testo"},{"domanda":"Immagina due gruppi uguali di bambini nati in Asia, uno nel 1950 e uno nel 2025. Come è cambiato il numero di morti prima dei cinque anni?","risposte":["È diminuito","È rimasto uguale","È aumentato"],"corretta":"1","rimando":"Nell’esempio sull’Asia si passa da circa 250 morti a circa 25 ogni 1.000 bambini nati.","punto":"testo"}],"6O":[{"domanda":"Secondo la stima per il 2025, quanti bambini sotto i cinque anni morivano nel mondo in media ogni giorno?","risposte":["Circa 13.000","Circa 4.700","Circa 350"],"corretta":"1","rimando":"Per il 2025 la storia riporta una stima di circa 13.000 morti al giorno tra i bambini sotto i cinque anni.","punto":"testo"},{"domanda":"Immagina due gruppi uguali di bambini nati nel mondo, uno nel 1950 e uno nel 2025. Come è cambiato il numero di morti prima dei cinque anni?","risposte":["È aumentato","È diminuito","È rimasto uguale"],"corretta":"2","rimando":"La linea mondiale scende da circa 23 bambini su 100 nel 1950 a circa 3,5 su 100 nel 2025.","punto":"grafico"}],"7A":[{"domanda":"Nel grafico parti da 100 morti nel 1980. Quanti ne conti nel 2021 se confronti gruppi con lo stesso numero di persone per ogni età?","risposte":["Meno di 80","Poco meno di 120","Oltre 200"],"corretta":"1","rimando":"Nel confronto che tiene conto dell’età, le morti sono diminuite di oltre il 20%. Da 100 si scende quindi sotto 80.","punto":"testo"},{"domanda":"Come è cambiato il numero di morti per cancro se confronti gruppi con lo stesso numero di persone, senza tenere conto dell’età?","risposte":["È diminuito","È rimasto uguale","È aumentato"],"corretta":"3","rimando":"Nel confronto che usa solo lo stesso numero di abitanti, si passa da 100 a poco meno di 120. Il numero aumenta.","punto":"testo"}],"7O":[{"domanda":"Rispetto al 1980, com’è cambiato il numero di persone morte di cancro ogni anno nel mondo?","risposte":["È diventato circa la metà","È diventato circa il doppio","È diventato circa il triplo"],"corretta":"2","rimando":"Nel grafico il totale annuo mondiale delle morti per cancro è poco più del doppio di quello del 1980.","punto":"grafico"},{"domanda":"Quando si confrontano persone della stessa età, come è cambiata la probabilità di morire di cancro in un anno?","risposte":["È rimasta uguale","È aumentata","È diminuita"],"corretta":"3","rimando":"Il testo dice che, tra persone della stessa età, la probabilità di morire di cancro è scesa.","punto":"testo"}],"8A":[{"domanda":"Quante persone nel mondo vivevano senza elettricità nel 2000?","risposte":["1 miliardo e 350 milioni","675 milioni","53 milioni"],"corretta":"1","rimando":"Il primo dato del racconto dice che nel 2000 vivevano senza elettricità 1 miliardo e 350 milioni di persone.","punto":"testo"},{"domanda":"A sud del Sahara si è passati da 26 a 53 persone con elettricità ogni 100. Come è cambiata questa parte della popolazione?","risposte":["È diventata poco più del doppio","È rimasta uguale","È diventata circa la metà"],"corretta":"1","rimando":"Il doppio di 26 è 52. Il valore finale, 53 persone su 100, è quindi poco più del doppio.","punto":"testo"}],"8O":[{"domanda":"Quante persone nel mondo vivevano senza elettricità nel 2023?","risposte":["53 milioni","675 milioni","1 miliardo e 350 milioni"],"corretta":"2","rimando":"Il grafico mondiale indica 675 milioni di persone senza elettricità nel 2023.","punto":"grafico"},{"domanda":"Le persone senza elettricità nel mondo sono passate da 1 miliardo e 350 milioni a 675 milioni. Come è cambiato il numero?","risposte":["È diventato il doppio","È rimasto uguale","È diventato la metà"],"corretta":"3","rimando":"Un miliardo e 350 milioni sono 1.350 milioni. La metà di 1.350 milioni è 675 milioni.","punto":"testo"}],"9A":[{"domanda":"Nel 1985, quanti giovani su 100 in Africa a sud del Sahara sapevano leggere e scrivere una frase semplice?","risposte":["79 giovani","63 giovani","53 giovani"],"corretta":"2","rimando":"Nel 1985, nell’Africa a sud del Sahara, il racconto indica 63 giovani su 100.","punto":"testo"},{"domanda":"Nel 2023, in quale regione più giovani su 100 sapevano leggere e scrivere una frase semplice?","risposte":["Nelle due regioni erano altrettanti","In Africa a sud del Sahara","In Asia meridionale"],"corretta":"3","rimando":"Nel 2023 il grafico mostra 93 su 100 in Asia meridionale e 79 su 100 nell’Africa a sud del Sahara.","punto":"grafico"}],"9O":[{"domanda":"Nel 2023, quanti giovani su 100 in Asia meridionale sapevano leggere e scrivere una frase semplice?","risposte":["53 giovani","79 giovani","93 giovani"],"corretta":"3","rimando":"Nel grafico, il dato dell’Asia meridionale per il 2023 è 93 giovani su 100.","punto":"grafico"},{"domanda":"Nel 1985, in quale regione più giovani su 100 sapevano leggere e scrivere una frase semplice?","risposte":["In Africa a sud del Sahara","In Asia meridionale","Nelle due regioni erano altrettanti"],"corretta":"1","rimando":"Nel 1985 erano 63 su 100 nell’Africa a sud del Sahara e 53 su 100 in Asia meridionale.","punto":"testo"}],"10A":[{"domanda":"Nel 2023, quante persone su 100 in Africa a sud del Sahara vivevano dove arrivava il segnale 4G?","risposte":["11 persone","52 persone","63 persone"],"corretta":"3","rimando":"Per il 2023 il grafico indica 63 persone su 100 raggiunte dal segnale 4G in Africa a sud del Sahara.","punto":"grafico"},{"domanda":"In Africa a sud del Sahara si è passati da 11 a 63 persone su 100 raggiunte dal segnale 4G. Quante persone in più su 100?","risposte":["37 persone","52 persone","74 persone"],"corretta":"2","rimando":"A sud del Sahara il confronto passa da 11 a 63 persone su 100. La differenza è 52 persone ogni 100.","punto":"testo"}],"10O":[{"domanda":"Nel 2015, quante persone su 100 nel mondo vivevano dove arrivava il segnale 4G?","risposte":["46 persone","44 persone","90 persone"],"corretta":"2","rimando":"Per il 2015 il testo indica 44 persone su 100 nel mondo raggiunte dal segnale 4G.","punto":"testo"},{"domanda":"Nel mondo si è passati da 44 a 90 persone su 100 raggiunte dal segnale 4G. Quante persone in più su 100?","risposte":["46 persone","44 persone","54 persone"],"corretta":"1","rimando":"Il confronto passa da 44 a 90 persone su 100. La differenza è 46 persone ogni 100.","punto":"testo"}]},"stili":{"O":"    :root {\n      color-scheme: light;\n      --paper: #f9f8f3;\n      --ink: #1d2724;\n      --muted: #46534c;\n      --accent: #165747;\n      --rule: #a9bbb0;\n    }\n    * { box-sizing: border-box; }\n    body {\n      margin: 0;\n      background: var(--paper);\n      color: var(--ink);\n      font-family: Georgia, \"Times New Roman\", serif;\n    }\n    main {\n      width: min(100% - 2.5rem, 45rem);\n      margin: clamp(2rem, 7vw, 5rem) auto;\n    }\n    header {\n      border-top: 4px solid var(--accent);\n      padding-top: 1.2rem;\n    }\n    .reference, .attribution, .edition, footer {\n      color: var(--muted);\n      font: 0.94rem/1.6 system-ui, sans-serif;\n    }\n    .reference {\n      margin: 0;\n      color: var(--accent);\n      font-weight: 650;\n      letter-spacing: 0.06em;\n    }\n    h1 {\n      margin: 0.6em 0 0.55em;\n      font-size: clamp(2rem, 5vw, 3.35rem);\n      font-weight: normal;\n      line-height: 1.12;\n      overflow-wrap: break-word;\n      hyphens: auto;\n    }\n    .attribution, .edition { margin: 0.35rem 0; }\n    .original { margin: 1.1rem 0 0; font: 600 0.98rem/1.5 system-ui, sans-serif; }\n    .chart { margin: 1.8rem 0 0; break-inside: avoid; }\n    .chart img {\n      display: block;\n      width: 100%;\n      height: auto;\n      background: white;\n      border: 1px solid var(--rule);\n    }\n    .chart figcaption {\n      margin-top: 0.6rem;\n      color: var(--muted);\n      font: 0.9rem/1.5 system-ui, sans-serif;\n    }\n    .chart-terms {\n      width: 100%;\n      table-layout: fixed;\n      border-collapse: collapse;\n      margin-top: 1.4rem;\n      font: 0.94rem/1.45 system-ui, sans-serif;\n    }\n    .chart-terms caption {\n      text-align: left;\n      margin-bottom: 0.4rem;\n      color: var(--ink);\n      font: 600 1.2rem/1.3 Georgia, \"Times New Roman\", serif;\n    }\n    .chart-terms th, .chart-terms td {\n      text-align: left;\n      vertical-align: top;\n      border-bottom: 1px solid var(--rule);\n      padding: 0.45rem 0.55rem;\n      overflow-wrap: break-word;\n      hyphens: auto;\n    }\n    .chart-terms thead th { color: var(--accent); background: #e6eee8; }\n    .chart-terms td[lang=\"en\"] { color: var(--muted); }\n    .chart-terms tr { break-inside: avoid; }\n    .body {\n      margin: 1.8rem 0 0;\n      padding-top: 1.25rem;\n      border-top: 1px solid var(--rule);\n      font-size: clamp(1.12rem, 2.4vw, 1.25rem);\n      line-height: 1.65;\n    }\n    .body p, .body ol { margin: 0 0 1em; }\n    .body ol { padding-inline-start: 2rem; }\n    a {\n      color: var(--accent);\n      text-underline-offset: 0.16em;\n      text-decoration-thickness: 1px;\n    }\n    a:hover { text-decoration-thickness: 2px; }\n    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }\n    footer { border-top: 1px solid var(--rule); padding-top: 1rem; margin-top: 1.8rem; }\n    footer p { margin: 0; }\n    @media print {\n      body { background: white; }\n      main { width: auto; margin: 0; }\n      h1 { font-size: 24pt; }\n      .body { font-size: 11pt; }\n      header { break-after: avoid; }\n    }\n","A":"    :root {\n      color-scheme: light;\n      background: #f9f8f2;\n      color: #172620;\n      font-family: \"Atkinson Hyperlegible Next\", system-ui, sans-serif;\n    }\n    body { margin: 0; }\n    main {\n      max-width: 57ch;\n      margin-inline: auto;\n      padding: clamp(2rem, 6vw, 4.5rem) 1.15rem;\n      font-size: clamp(1.12rem, 2.2vw, 1.3rem);\n      line-height: 1.65;\n    }\n    h1, h2 {\n      color: #145447;\n      line-height: 1.2;\n      text-wrap: balance;\n    }\n    h1 {\n      margin: 0 0 1.4rem;\n      border-top: 4px solid #145447;\n      padding-top: 0.75rem;\n      font-size: clamp(2rem, 6vw, 3.15rem);\n    }\n    h2 {\n      margin: 1.65em 0 0.55em;\n      font-size: 1.25em;\n    }\n    p { margin: 0 0 1em; }\n    @media print {\n      :root { background: white; }\n      main { max-width: none; padding: 0; }\n      h1, h2 { break-after: avoid; }\n    }\n"}}</script>
   </main>
 </body>
 </html>

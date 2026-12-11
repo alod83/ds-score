@@ -117,18 +117,15 @@
 </head>
 <body class="pagina-storia">
   <main>
-    <nav class="menu-storia" aria-label="Menu della storia">
-      <a href="index.html">Tutte le storie</a>
-      <div class="versioni">
-          <a class="versione" href="3O.html" aria-label="Carne bovina e foreste, 3O" aria-current="page">3O</a>
-          <a class="versione" href="3A.html" aria-label="Carne bovina e foreste, 3A">3A</a>
-      </div>
+    <nav class="menu-storia passo-percorso" aria-label="Percorso">
+      <a href="index.html">Menu</a>
+      <span>Storia 3 di 10 · Lettura 1 di 2 <strong>3O</strong></span>
     </nav>
     <article aria-labelledby="titolo">
       <header>
         <h1 id="titolo">La produzione di carne bovina è stata la principale causa della deforestazione in questo secolo</h1>
       </header>
-      <figure class="chart">
+      <figure class="chart" id="grafico">
         <img src="https://ourworldindata.org/cdn-cgi/imagedelivery/qLq-8BTgXU8yG0N6HnOy8g/928708bd-ac28-4edd-4ae2-7878c11c7700/w=1620" width="1620" height="1620"
              alt="Carne bovina 41%, colture oleaginose 16%, piantagioni forestali 12%, cereali 12%, radici e tuberi 5%, ortaggi, frutta e frutta a guscio 5%, caffè, cacao e spezie 4%, fibre vegetali 2%, legumi 2%, zucchero 1%." decoding="async">
         <figcaption><a href="https://ourworldindata.org/cdn-cgi/imagedelivery/qLq-8BTgXU8yG0N6HnOy8g/928708bd-ac28-4edd-4ae2-7878c11c7700/w=1620" hreflang="en">Grafico di Our World in Data</a>. Dati: Singh e Persson (2026).</figcaption>
@@ -155,7 +152,7 @@
           <tr><td>Fonte dei dati</td><td lang="en">Data source</td></tr>
         </tbody>
       </table>
-      <div class="body">
+      <div class="body" id="testo">
         <p>Negli ultimi due decenni sono stati disboscati circa 128 milioni di ettari per fare spazio all’agricoltura e alle piantagioni forestali. È una superficie pari a cinque volte quella del Regno Unito.</p>
         <p>Che cosa ha determinato questa deforestazione?</p>
         <p>Uno <a href="https://www.nature.com/articles/s43016-026-01305-4">studio recente</a> ha stimato il contributo di diversi prodotti agricoli negli ultimi decenni. Il grafico mostra la ripartizione.</p>
@@ -164,14 +161,52 @@
         <p>Le piantagioni forestali sono state una causa importante di deforestazione in Nord America e in Asia orientale. Per la maggior parte degli altri prodotti, fra cui cereali, radici e tuberi e colture commerciali come cacao e caffè, la deforestazione si è concentrata in Africa, dove le rese non sono cresciute abbastanza rapidamente da compensare l’aumento della domanda.</p>
         <p><a href="https://ourworldindata.org/what-has-driven-deforestation-in-the-21st-century">Leggi il mio articolo recente sull’argomento, con i dati suddivisi per regione.</a></p>
       </div>
+      <section class="domande" aria-labelledby="titolo-domande">
+        <h2 id="titolo-domande">Ora rispondi alle domande</h2>
+        <p id="istruzioni-domande">Per ogni domanda, scegli una sola risposta. Puoi rileggere la storia o guardare il grafico.</p>
+        <form id="domande" data-scheda="comprensione-3O" data-prossimo="3A.html" aria-describedby="istruzioni-domande">
+          <fieldset>
+            <legend>1. Quanti ettari di foresta sono stati abbattuti per fare spazio all’agricoltura e alle piantagioni forestali tra il 2001 e il 2023?</legend>
+            <div class="scelte">
+              <label for="domanda-1-1">
+                <input type="radio" id="domanda-1-1" name="domanda-1" value="1" required>
+                <span>41 milioni</span>
+              </label>
+              <label for="domanda-1-2">
+                <input type="radio" id="domanda-1-2" name="domanda-1" value="2">
+                <span>16 milioni</span>
+              </label>
+              <label for="domanda-1-3">
+                <input type="radio" id="domanda-1-3" name="domanda-1" value="3">
+                <span>128 milioni</span>
+              </label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>2. Per la carne bovina si è abbattuta più o meno del doppio della foresta abbattuta per le piante da olio?</legend>
+            <div class="scelte">
+              <label for="domanda-2-1">
+                <input type="radio" id="domanda-2-1" name="domanda-2" value="1" required>
+                <span>Meno del doppio</span>
+              </label>
+              <label for="domanda-2-2">
+                <input type="radio" id="domanda-2-2" name="domanda-2" value="2">
+                <span>Proprio il doppio</span>
+              </label>
+              <label for="domanda-2-3">
+                <input type="radio" id="domanda-2-3" name="domanda-2" value="3">
+                <span>Più del doppio</span>
+              </label>
+            </div>
+          </fieldset>
+          <button class="azione" type="submit" hidden>Continua</button>
+        </form>
+      </section>
       <footer class="fonte-storia">
         <p>Fonte: Hannah Ritchie, <a href="https://ourworldindata.org/data-insights/beef-production-has-been-the-largest-driver-of-deforestation-this-century" hreflang="en">Our World in Data</a>. <a href="https://creativecommons.org/licenses/by/4.0/deed.it" rel="license">CC BY 4.0</a>.</p>
       </footer>
     </article>
-    <nav class="passaggio-storie" aria-label="Ordine di lettura">
-      <a href="2A.html">Precedente <span>2A</span></a>
-      <a href="3A.html">Successiva <span>3A</span></a>
-    </nav>
   </main>
+  <script src="percorso.js"></script>
 </body>
 </html>

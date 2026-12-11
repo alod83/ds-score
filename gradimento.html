@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Le tue preferenze</title>
+  <link rel="stylesheet" href="stile.css">
+  <script src="percorso.js" defer></script>
+</head>
+<body class="pagina-menu pagina-gradimento">
+  <main>
+    <nav class="menu-storia passo-percorso" aria-label="Percorso">
+      <a href="index.html">Menu</a>
+      <span id="tappa-gradimento"></span>
+    </nav>
+    <h1>Le tue preferenze</h1>
+    <section class="letture-gradimento" id="letture-gradimento" aria-label="Titoli e grafici delle due letture" hidden></section>
+    <p id="istruzioni-gradimento">Pensa alle due versioni che hai appena letto. Scegli una faccina per ogni domanda.</p>
+    <form class="gradimento" id="gradimento" aria-describedby="istruzioni-gradimento" hidden>
+      <div id="scale-gradimento"></div>
+      <button class="azione" type="submit">Continua</button>
+    </form>
+    <template id="promemoria-1">
+      <article class="lettura-promemoria" aria-labelledby="titolo-promemoria-1O">
+        <p class="sigla-lettura">Prima lettura <strong>1O</strong></p>
+        <h2 id="titolo-promemoria-1O">Quanta plastica di scarto finisce nell’oceano?</h2>
+        <figure class="promemoria-grafico">
+          <img src="https://ourworldindata.org/cdn-cgi/imagedelivery/qLq-8BTgXU8yG0N6HnOy8g/18bbac20-0aee-407a-2ef0-5400298dff00/w=1620" width="1620" height="1620"
+               alt="Dei 353 milioni di tonnellate prodotti, 82 milioni sono gestiti male o abbandonati, 19 milioni si disperdono nell’ambiente, 6 raggiungono fiumi e coste e 1,7 arrivano nell’oceano." decoding="async">
+          <figcaption><a href="https://ourworldindata.org/cdn-cgi/imagedelivery/qLq-8BTgXU8yG0N6HnOy8g/18bbac20-0aee-407a-2ef0-5400298dff00/w=1620" hreflang="en">Grafico di Our World in Data</a>. Dati: OCSE, Global Plastic Outlook (2022), dati del 2019.</figcaption>
+        </figure>
+      </article>
+      <article class="lettura-promemoria" aria-labelledby="titolo-promemoria-1A">
+        <p class="sigla-lettura">Seconda lettura <strong>1A</strong></p>
+        <h2 id="titolo-promemoria-1A">Dove va a finire la plastica che buttiamo?</h2>
+        <figure class="racconto-grafico" aria-labelledby="promemoria-grafico-1A">
+        <figcaption id="promemoria-grafico-1A">Quanta plastica arriva nell’oceano?</figcaption>
+        <p class="unita">Ogni riquadro rappresenta uno dei 200 sacchi immaginari.</p>
+        <div class="riquadri" aria-hidden="true">
+          <span class="nell-oceano"></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+          <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+          <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+          <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+          <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+          <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+          <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+          <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+          <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+          <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+        </div>
+        <p class="spiegazione-riquadri"><span class="riquadro-evidenziato" aria-hidden="true"></span><span>Il riquadro scuro mostra la parte che arriva nell’oceano. È circa <strong>1 su 200</strong>.</span></p>
+        </figure>
+      </article>
+    </template>
+    <template id="promemoria-2">
+      <article class="lettura-promemoria" aria-labelledby="titolo-promemoria-2O">
+        <p class="sigla-lettura">Prima lettura <strong>2O</strong></p>
+        <h2 id="titolo-promemoria-2O">La deforestazione non è più inevitabile</h2>
+        <figure class="promemoria-grafico">
+          <img src="https://ourworldindata.org/cdn-cgi/imagedelivery/qLq-8BTgXU8yG0N6HnOy8g/6bdd71cd-635d-4d63-04a9-728db7336e00/w=1620" width="1620" height="1620"
+               alt="Mappa mondiale con la superficie forestale per regione nel 1990 e nel 2025. Superficie nel 1990 e nel 2025, in milioni di chilometri quadrati: Nord e Centro America 7,7 e 7,8; Sud America 10,3 e 8,5; Europa 10,0 e 10,4; Africa 7,8 e 6,6; Asia occidentale, centrale e orientale 2,6 e 3,4; Asia meridionale e sud-orientale 3,2 e 2,9; Oceania 1,8 e 1,8." decoding="async">
+          <figcaption><a href="https://ourworldindata.org/cdn-cgi/imagedelivery/qLq-8BTgXU8yG0N6HnOy8g/6bdd71cd-635d-4d63-04a9-728db7336e00/w=1620" hreflang="en">Grafico di Our World in Data</a>. Dati: FAO, Global Forest Resources Assessment (2025).</figcaption>
+        </figure>
+      </article>
+      <article class="lettura-promemoria" aria-labelledby="titolo-promemoria-2A">
+        <p class="sigla-lettura">Seconda lettura <strong>2A</strong></p>
+        <h2 id="titolo-promemoria-2A">Dove stanno tornando le foreste?</h2>
+        <figure class="racconto-grafico" aria-labelledby="promemoria-grafico-2A">
+        <figcaption id="promemoria-grafico-2A">Quanto è cambiata la superficie delle foreste?</figcaption>
+        <p class="unita">Dal 1990 al 2025, in tre regioni del mondo.</p>
+        <dl class="misure">
+        <div class="misura" data-tono="calo">
+          <dt>America del Sud</dt>
+          <dd><strong>1,8 milioni di km² in meno</strong><span class="traccia" aria-hidden="true"><span class="barra" style="--quota:100.000000000%"></span></span></dd>
+        </div>
+        <div class="misura" data-tono="calo">
+          <dt>Africa</dt>
+          <dd><strong>1,2 milioni di km² in meno</strong><span class="traccia" aria-hidden="true"><span class="barra" style="--quota:66.666666667%"></span></span></dd>
+        </div>
+        <div class="misura">
+          <dt>Europa</dt>
+          <dd><strong>Circa 412.000 km² in più</strong><span class="traccia" aria-hidden="true"><span class="barra" style="--quota:22.888888889%"></span></span></dd>
+        </div>
+        </dl>
+        </figure>
+      </article>
+    </template>
+    <template id="promemoria-3">
+      <article class="lettura-promemoria" aria-labelledby="titolo-promemoria-3O">
+        <p class="sigla-lettura">Prima lettura <strong>3O</strong></p>
+        <h2 id="titolo-promemoria-3O">La produzione di carne bovina è stata la principale causa della deforestazione in questo secolo</h2>
+        <figure class="promemoria-grafico">
+          <img src="https://ourworldindata.org/cdn-cgi/imagedelivery/qLq-8BTgXU8yG0N6HnOy8g/928708bd-ac28-4edd-4ae2-7878c11c7700/w=1620" width="1620" height="1620"
+               alt="Carne bovina 41%, colture oleaginose 16%, piantagioni forestali 12%, cereali 12%, radici e tuberi 5%, ortaggi, frutta e frutta a guscio 5%, caffè, cacao e spezie 4%, fibre vegetali 2%, legumi 2%, zucchero 1%." decoding="async">
+          <figcaption><a href="https://ourworldindata.org/cdn-cgi/imagedelivery/qLq-8BTgXU8yG0N6HnOy8g/928708bd-ac28-4edd-4ae2-7878c11c7700/w=1620" hreflang="en">Grafico di Our World in Data</a>. Dati: Singh e Persson (2026).</figcaption>
+        </figure>
+      </article>
+      <article class="lettura-promemoria" aria-labelledby="titolo-promemoria-3A">
+        <p class="sigla-lettura">Seconda lettura <strong>3A</strong></p>
+        <h2 id="titolo-promemoria-3A">Perché si abbattono le foreste per produrre carne?</h2>
+        <figure class="racconto-grafico" aria-labelledby="promemoria-grafico-3A">
+        <figcaption id="promemoria-grafico-3A">Per che cosa si è fatto spazio?</figcaption>
+        <p class="unita">Quattro usi su 100 ettari di foresta abbattuti per campi, allevamenti e piantagioni.</p>
+        <dl class="misure">
+        <div class="misura">
+          <dt>Carne bovina</dt>
+          <dd><strong>41 ettari su 100</strong><span class="traccia" aria-hidden="true"><span class="barra" style="--quota:41.000000000%"></span></span></dd>
+        </div>
+        <div class="misura" data-tono="prima">
+          <dt>Piante da olio</dt>
+          <dd><strong>16 ettari su 100</strong><span class="traccia" aria-hidden="true"><span class="barra" style="--quota:16.000000000%"></span></span></dd>
+        </div>
+        <div class="misura" data-tono="prima">
+          <dt>Alberi per carta e legno</dt>
+          <dd><strong>12 ettari su 100</strong><span class="traccia" aria-hidden="true"><span class="barra" style="--quota:12.000000000%"></span></span></dd>
+        </div>
+        <div class="misura" data-tono="prima">
+          <dt>Cereali</dt>
+          <dd><strong>12 ettari su 100</strong><span class="traccia" aria-hidden="true"><span class="barra" style="--quota:12.000000000%"></span></span></dd>
+        </div>
+        </dl>
+        </figure>
+      </article>
+    </template>
+    <template id="promemoria-4">
+      <article class="lettura-promemoria" aria-labelledby="titolo-promemoria-4O">
+        <p class="sigla-lettura">Prima lettura <strong>4O</strong></p>
+        <h2 id="titolo-promemoria-4O">Nel 2004 serviva un anno per installare un gigawatt di capacità solare. Nel 2023 bastava un giorno</h2>
+        <figure class="promemoria-grafico">
+          <img src="https://ourworldindata.org/cdn-cgi/imagedelivery/qLq-8BTgXU8yG0N6HnOy8g/642fbf54-068e-44e3-196f-9020bc7b9d00/w=2160" width="2160" height="2160"
+               alt="La linea scende da oltre mille giorni nel 2001 a circa un giorno nel 2023." decoding="async">
+          <figcaption><a href="https://ourworldindata.org/cdn-cgi/imagedelivery/qLq-8BTgXU8yG0N6HnOy8g/642fbf54-068e-44e3-196f-9020bc7b9d00/w=2160" hreflang="en">Grafico di Our World in Data</a>. Dati: IRENA (2024), elaborazione di Our World in Data.</figcaption>
+        </figure>
+      </article>
+      <article class="lettura-promemoria" aria-labelledby="titolo-promemoria-4A">
+        <p class="sigla-lettura">Seconda lettura <strong>4A</strong></p>
+        <h2 id="titolo-promemoria-4A">Pannelli solari, da un anno a un giorno</h2>
+        <figure class="racconto-grafico" aria-labelledby="promemoria-grafico-4A">
+        <figcaption id="promemoria-grafico-4A">Il tempo per aggiungere un gigawatt di potenza solare nel mondo</figcaption>
+        <ol class="passi" role="list">
+          <li><time datetime="2004">2004</time><strong>Circa un anno</strong></li>
+          <li><time datetime="2010">2010</time><strong>Meno di un mese</strong></li>
+          <li><time datetime="2015">2015</time><strong>Poco più di una settimana</strong></li>
+          <li><time datetime="2023">2023</time><strong>Circa un giorno</strong></li>
+        </ol>
+        </figure>
+      </article>
+    </template>
+    <template id="promemoria-5">
+      <article class="lettura-promemoria" aria-labelledby="titolo-promemoria-5O">
+        <p class="sigla-lettura">Prima lettura <strong>5O</strong></p>
+        <h2 id="titolo-promemoria-5O">Il solare supera il gas e diventa la seconda fonte di elettricità in Ungheria</h2>
+        <figure class="promemoria-grafico">
+          <img src="https://ourworldindata.org/cdn-cgi/imagedelivery/qLq-8BTgXU8yG0N6HnOy8g/c7ea1626-f9ab-44bd-c25e-e2b76c8ef700/w=1620" width="1620" height="1620"
+               alt="Il nucleare resta la fonte principale. Nel 2024 il solare supera il gas e arriva a circa un quarto della produzione; il carbone scende a circa il 6%." decoding="async">
+          <figcaption><a href="https://ourworldindata.org/cdn-cgi/imagedelivery/qLq-8BTgXU8yG0N6HnOy8g/c7ea1626-f9ab-44bd-c25e-e2b76c8ef700/w=1620" hreflang="en">Grafico di Our World in Data</a>. Dati: Ember (2025).</figcaption>
+        </figure>
+      </article>
+      <article class="lettura-promemoria" aria-labelledby="titolo-promemoria-5A">
+        <p class="sigla-lettura">Seconda lettura <strong>5A</strong></p>
+        <h2 id="titolo-promemoria-5A">In Ungheria il Sole ha superato il gas</h2>
+        <figure class="racconto-grafico" aria-labelledby="promemoria-grafico-5A">
+        <figcaption id="promemoria-grafico-5A">Quanta elettricità producono i pannelli solari in Ungheria?</figcaption>
+        <p class="unita">Immagina che tutta l’elettricità del paese sia divisa in 1.000 parti uguali.</p>
+        <dl class="misure">
+        <div class="misura" data-tono="prima">
+          <dt>Circa dieci anni prima del 2024</dt>
+          <dd><strong>2 parti su 1.000</strong><span class="traccia" aria-hidden="true"><span class="barra" style="--quota:0.200000000%"></span></span></dd>
+        </div>
+        <div class="misura">
+          <dt>Nel 2024</dt>
+          <dd><strong>Circa 250 parti su 1.000</strong><span class="traccia" aria-hidden="true"><span class="barra" style="--quota:25.000000000%"></span></span></dd>
+        </div>
+        </dl>
+        </figure>
+      </article>
+    </template>
+    <template id="promemoria-6">
+      <article class="lettura-promemoria" aria-labelledby="titolo-promemoria-6A">
+        <p class="sigla-lettura">Prima lettura <strong>6A</strong></p>
+        <h2 id="titolo-promemoria-6A">Oggi più bambini arrivano al quinto compleanno</h2>
+        <figure class="racconto-grafico" aria-labelledby="promemoria-grafico-6A">
+        <figcaption id="promemoria-grafico-6A">Bambini morti prima del quinto compleanno nel mondo</figcaption>
+        <p class="unita">Il confronto usa due gruppi di 1.000 bambini nati in anni diversi.</p>
+        <dl class="misure">
+        <div class="misura" data-tono="prima">
+          <dt>1950</dt>
+          <dd><strong>Circa 230 su 1.000</strong><span class="traccia" aria-hidden="true"><span class="barra" style="--quota:23.000000000%"></span></span></dd>
+        </div>
+        <div class="misura">
+          <dt>2025 (stima)</dt>
+          <dd><strong>Circa 35 su 1.000</strong><span class="traccia" aria-hidden="true"><span class="barra" style="--quota:3.500000000%"></span></span></dd>
+        </div>
+        </dl>
+        </figure>
+      </article>
+      <article class="lettura-promemoria" aria-labelledby="titolo-promemoria-6O">
+        <p class="sigla-lettura">Seconda lettura <strong>6O</strong></p>
+        <h2 id="titolo-promemoria-6O">La mortalità sotto i cinque anni è diminuita in tutte le regioni del mondo</h2>
+        <figure class="promemoria-grafico">
+          <img src="https://ourworldindata.org/cdn-cgi/imagedelivery/qLq-8BTgXU8yG0N6HnOy8g/6c09bfd7-b719-4a7a-f433-cd941b2d5900/w=1620" width="1620" height="1620"
+               alt="Tutti i tassi diminuiscono. Nel mondo la mortalità passa dal 23% al 3,5%; in Africa dal 33% al 6,1%. In Asia è visibile un aumento temporaneo attorno al 1960." decoding="async">
+          <figcaption><a href="https://ourworldindata.org/cdn-cgi/imagedelivery/qLq-8BTgXU8yG0N6HnOy8g/6c09bfd7-b719-4a7a-f433-cd941b2d5900/w=1620" hreflang="en">Grafico di Our World in Data</a>. Dati: Nazioni Unite, World Population Prospects (2024).</figcaption>
+        </figure>
+      </article>
+    </template>
+    <template id="promemoria-7">
+      <article class="lettura-promemoria" aria-labelledby="titolo-promemoria-7A">
+        <p class="sigla-lettura">Prima lettura <strong>7A</strong></p>
+        <h2 id="titolo-promemoria-7A">Il cancro nel mondo, due numeri da capire</h2>
+        <figure class="racconto-grafico" aria-labelledby="promemoria-grafico-7A">
+        <figcaption id="promemoria-grafico-7A">Le morti per cancro viste in tre modi</figcaption>
+        <p class="unita">In ogni riga, parti da 100 morti nel 1980.</p>
+        <dl class="confronti">
+        <div><dt>Tutti i morti per cancro nel mondo</dt><dd>100 <span class="freccia" aria-hidden="true">→</span> <strong>Oltre 200 nel 2021</strong></dd></div>
+        <div><dt>Morti su uno stesso numero di abitanti</dt><dd>100 <span class="freccia" aria-hidden="true">→</span> <strong>Poco meno di 120 nel 2021</strong></dd></div>
+        <div><dt>Morti su uno stesso numero di abitanti, con lo stesso numero di persone per ogni età</dt><dd>100 <span class="freccia" aria-hidden="true">→</span> <strong>Meno di 80 nel 2021</strong></dd></div>
+        </dl>
+        </figure>
+      </article>
+      <article class="lettura-promemoria" aria-labelledby="titolo-promemoria-7O">
+        <p class="sigla-lettura">Seconda lettura <strong>7O</strong></p>
+        <h2 id="titolo-promemoria-7O">I decessi per cancro sono aumentati, ma nel mondo si sono fatti progressi contro la malattia</h2>
+        <figure class="promemoria-grafico">
+          <img src="https://ourworldindata.org/cdn-cgi/imagedelivery/qLq-8BTgXU8yG0N6HnOy8g/225e5928-53ac-43b8-ca73-dd70481a1300/w=1620" width="1620" height="1620"
+               alt="Dal 1980 al 2021 il numero di morti per cancro è più che raddoppiato; il tasso grezzo è aumentato di meno del 20% e il tasso standardizzato per età è diminuito di oltre il 20%." decoding="async">
+          <figcaption><a href="https://ourworldindata.org/cdn-cgi/imagedelivery/qLq-8BTgXU8yG0N6HnOy8g/225e5928-53ac-43b8-ca73-dd70481a1300/w=1620" hreflang="en">Grafico di Our World in Data</a>. Dati: IHME, Global Burden of Disease (2024).</figcaption>
+        </figure>
+      </article>
+    </template>
+    <template id="promemoria-8">
+      <article class="lettura-promemoria" aria-labelledby="titolo-promemoria-8A">
+        <p class="sigla-lettura">Prima lettura <strong>8A</strong></p>
+        <h2 id="titolo-promemoria-8A">Quante persone vivono ancora senza elettricità?</h2>
+        <figure class="racconto-grafico" aria-labelledby="promemoria-grafico-8A">
+        <figcaption id="promemoria-grafico-8A">Quante persone hanno elettricità?</figcaption>
+        <div class="gruppo-grafico">
+        <p>Nel mondo, persone senza elettricità</p>
+        <dl class="misure">
+        <div class="misura" data-tono="prima">
+          <dt>2000</dt>
+          <dd><strong>1 miliardo e 350 milioni</strong><span class="traccia" aria-hidden="true"><span class="barra" style="--quota:100.000000000%"></span></span></dd>
+        </div>
+        <div class="misura">
+          <dt>2023</dt>
+          <dd><strong>675 milioni</strong><span class="traccia" aria-hidden="true"><span class="barra" style="--quota:50.000000000%"></span></span></dd>
+        </div>
+        </dl>
+        </div>
+        <div class="gruppo-grafico">
+        <p>A sud del Sahara, persone che hanno elettricità</p>
+        <dl class="misure">
+        <div class="misura" data-tono="prima">
+          <dt>2000</dt>
+          <dd><strong>26 su 100</strong><span class="traccia" aria-hidden="true"><span class="barra" style="--quota:26.000000000%"></span></span></dd>
+        </div>
+        <div class="misura">
+          <dt>2023</dt>
+          <dd><strong>53 su 100</strong><span class="traccia" aria-hidden="true"><span class="barra" style="--quota:53.000000000%"></span></span></dd>
+        </div>
+        </dl>
+        </div>
+        </figure>
+      </article>
+      <article class="lettura-promemoria" aria-labelledby="titolo-promemoria-8O">
+        <p class="sigla-lettura">Seconda lettura <strong>8O</strong></p>
+        <h2 id="titolo-promemoria-8O">Dal 2000 il numero di persone senza elettricità si è dimezzato nel mondo ed è cresciuto nell’Africa subsahariana</h2>
+        <figure class="promemoria-grafico">
+          <img src="https://ourworldindata.org/cdn-cgi/imagedelivery/qLq-8BTgXU8yG0N6HnOy8g/03957f2a-1172-4dbf-ba69-35c1f75e0200/w=1620" width="1620" height="1620"
+               alt="Il totale mondiale cala da 1.350 milioni nel 2000 a 675 milioni nel 2023. L’Africa subsahariana, al contrario, registra un aumento." decoding="async">
+          <figcaption><a href="https://ourworldindata.org/cdn-cgi/imagedelivery/qLq-8BTgXU8yG0N6HnOy8g/03957f2a-1172-4dbf-ba69-35c1f75e0200/w=1620" hreflang="en">Grafico di Our World in Data</a>. Dati: Banca Mondiale, dati raccolti da più fonti.</figcaption>
+        </figure>
+      </article>
+    </template>
+    <template id="promemoria-9">
+      <article class="lettura-promemoria" aria-labelledby="titolo-promemoria-9A">
+        <p class="sigla-lettura">Prima lettura <strong>9A</strong></p>
+        <h2 id="titolo-promemoria-9A">Leggere e scrivere in due regioni del mondo</h2>
+        <figure class="racconto-grafico" aria-labelledby="promemoria-grafico-9A">
+        <figcaption id="promemoria-grafico-9A">Giovani che sanno leggere e scrivere una frase semplice</figcaption>
+        <p class="unita">Ogni confronto riguarda giovani tra i 15 e i 24 anni.</p>
+        <div class="gruppo-grafico">
+        <p>Africa a sud del Sahara</p>
+        <dl class="misure">
+        <div class="misura" data-tono="prima">
+          <dt>1985</dt>
+          <dd><strong>63 su 100</strong><span class="traccia" aria-hidden="true"><span class="barra" style="--quota:63.000000000%"></span></span></dd>
+        </div>
+        <div class="misura">
+          <dt>2023</dt>
+          <dd><strong>79 su 100</strong><span class="traccia" aria-hidden="true"><span class="barra" style="--quota:79.000000000%"></span></span></dd>
+        </div>
+        </dl>
+        </div>
+        <div class="gruppo-grafico">
+        <p>Asia meridionale</p>
+        <dl class="misure">
+        <div class="misura" data-tono="prima">
+          <dt>1985</dt>
+          <dd><strong>53 su 100</strong><span class="traccia" aria-hidden="true"><span class="barra" style="--quota:53.000000000%"></span></span></dd>
+        </div>
+        <div class="misura">
+          <dt>2023</dt>
+          <dd><strong>93 su 100</strong><span class="traccia" aria-hidden="true"><span class="barra" style="--quota:93.000000000%"></span></span></dd>
+        </div>
+        </dl>
+        </div>
+        </figure>
+      </article>
+      <article class="lettura-promemoria" aria-labelledby="titolo-promemoria-9O">
+        <p class="sigla-lettura">Seconda lettura <strong>9O</strong></p>
+        <h2 id="titolo-promemoria-9O">Negli anni Ottanta l’alfabetizzazione giovanile era più alta nell’Africa subsahariana che in Asia meridionale. Oggi la situazione si è invertita</h2>
+        <figure class="promemoria-grafico">
+          <img src="https://ourworldindata.org/cdn-cgi/imagedelivery/qLq-8BTgXU8yG0N6HnOy8g/419f2f5c-dbed-4318-8b75-31c64c43d300/w=1620" width="1620" height="1620"
+               alt="Nel 1985 il tasso era del 63% in Africa subsahariana e del 53% in Asia meridionale. Nel 2023 le quote erano rispettivamente del 79% e del 93%." decoding="async">
+          <figcaption><a href="https://ourworldindata.org/cdn-cgi/imagedelivery/qLq-8BTgXU8yG0N6HnOy8g/419f2f5c-dbed-4318-8b75-31c64c43d300/w=1620" hreflang="en">Grafico di Our World in Data</a>. Dati: Istituto di statistica dell’UNESCO (2025).</figcaption>
+        </figure>
+      </article>
+    </template>
+    <template id="promemoria-10">
+      <article class="lettura-promemoria" aria-labelledby="titolo-promemoria-10A">
+        <p class="sigla-lettura">Prima lettura <strong>10A</strong></p>
+        <h2 id="titolo-promemoria-10A">Quante persone raggiunge il 4G?</h2>
+        <figure class="racconto-grafico" aria-labelledby="promemoria-grafico-10A">
+        <figcaption id="promemoria-grafico-10A">Persone che vivono dove arriva il segnale 4G</figcaption>
+        <div class="gruppo-grafico">
+        <p>Nel mondo</p>
+        <dl class="misure">
+        <div class="misura" data-tono="prima">
+          <dt>2015</dt>
+          <dd><strong>44 su 100</strong><span class="traccia" aria-hidden="true"><span class="barra" style="--quota:44.000000000%"></span></span></dd>
+        </div>
+        <div class="misura">
+          <dt>2023</dt>
+          <dd><strong>90 su 100</strong><span class="traccia" aria-hidden="true"><span class="barra" style="--quota:90.000000000%"></span></span></dd>
+        </div>
+        </dl>
+        </div>
+        <div class="gruppo-grafico">
+        <p>In Africa, a sud del Sahara</p>
+        <dl class="misure">
+        <div class="misura" data-tono="prima">
+          <dt>2015</dt>
+          <dd><strong>11 su 100</strong><span class="traccia" aria-hidden="true"><span class="barra" style="--quota:11.000000000%"></span></span></dd>
+        </div>
+        <div class="misura">
+          <dt>2023</dt>
+          <dd><strong>63 su 100</strong><span class="traccia" aria-hidden="true"><span class="barra" style="--quota:63.000000000%"></span></span></dd>
+        </div>
+        </dl>
+        </div>
+        </figure>
+      </article>
+      <article class="lettura-promemoria" aria-labelledby="titolo-promemoria-10O">
+        <p class="sigla-lettura">Seconda lettura <strong>10O</strong></p>
+        <h2 id="titolo-promemoria-10O">Nel 2023 nove persone su dieci nel mondo vivevano in un’area coperta dal 4G</h2>
+        <figure class="promemoria-grafico">
+          <img src="https://ourworldindata.org/cdn-cgi/imagedelivery/qLq-8BTgXU8yG0N6HnOy8g/9cdd609d-7834-4422-ab5a-548b4545fe00/w=1620" width="1620" height="1620"
+               alt="Quote nel 2015 e nel 2023: America del Nord 99% e 99%, Europa 76% e 99%, America Latina 58% e 91%, mondo 44% e 90%, Asia 40% e 94%, Africa subsahariana 11% e 63%, Nord Africa 7% e 85%." decoding="async">
+          <figcaption><a href="https://ourworldindata.org/cdn-cgi/imagedelivery/qLq-8BTgXU8yG0N6HnOy8g/9cdd609d-7834-4422-ab5a-548b4545fe00/w=1620" hreflang="en">Grafico di Our World in Data</a>. Dati: Unione internazionale delle telecomunicazioni (ITU).</figcaption>
+        </figure>
+      </article>
+    </template>
+  </main>
+</body>
+</html>

@@ -117,18 +117,15 @@
 </head>
 <body class="pagina-storia">
   <main>
-    <nav class="menu-storia" aria-label="Menu della storia">
-      <a href="index.html">Tutte le storie</a>
-      <div class="versioni">
-          <a class="versione" href="5O.html" aria-label="L’energia solare in Ungheria, 5O" aria-current="page">5O</a>
-          <a class="versione" href="5A.html" aria-label="L’energia solare in Ungheria, 5A">5A</a>
-      </div>
+    <nav class="menu-storia passo-percorso" aria-label="Percorso">
+      <a href="index.html">Menu</a>
+      <span>Storia 5 di 10 · Lettura 1 di 2 <strong>5O</strong></span>
     </nav>
     <article aria-labelledby="titolo">
       <header>
         <h1 id="titolo">Il solare supera il gas e diventa la seconda fonte di elettricità in Ungheria</h1>
       </header>
-      <figure class="chart">
+      <figure class="chart" id="grafico">
         <img src="https://ourworldindata.org/cdn-cgi/imagedelivery/qLq-8BTgXU8yG0N6HnOy8g/c7ea1626-f9ab-44bd-c25e-e2b76c8ef700/w=1620" width="1620" height="1620"
              alt="Il nucleare resta la fonte principale. Nel 2024 il solare supera il gas e arriva a circa un quarto della produzione; il carbone scende a circa il 6%." decoding="async">
         <figcaption><a href="https://ourworldindata.org/cdn-cgi/imagedelivery/qLq-8BTgXU8yG0N6HnOy8g/c7ea1626-f9ab-44bd-c25e-e2b76c8ef700/w=1620" hreflang="en">Grafico di Our World in Data</a>. Dati: Ember (2025).</figcaption>
@@ -147,20 +144,58 @@
           <tr><td>Fonte dei dati</td><td lang="en">Data source</td></tr>
         </tbody>
       </table>
-      <div class="body">
+      <div class="body" id="testo">
         <p>Dieci anni prima, in Ungheria l’energia solare era quasi assente. Generava appena lo 0,2% dell’elettricità del paese. La produzione era dominata da nucleare, carbone e gas.</p>
         <p>In dieci anni la situazione è cambiata molto. Come mostra il grafico, la produzione solare è cresciuta rapidamente fino a fornire un quarto dell’elettricità ungherese. Nel 2024 il solare ha superato il gas, diventando la seconda fonte di elettricità dopo il nucleare.</p>
         <p>Il carbone è stato sostituito in gran parte, prima dal gas e poi dal solare. Questo ha contribuito a <a href="https://ourworldindata.org/grapher/co2?accounting=territorial&amp;count=per_country&amp;country=~HUN&amp;fuel=all_fossil&amp;gas=co2&amp;relative_to_world=total&amp;stackMode=relative&amp;time=1990..latest">ridurre le emissioni di CO₂ del paese</a> del 45% dal 1990.</p>
         <p><a href="https://ourworldindata.org/grapher/share-elec-by-source?country=~USA">Scopri come cambia il mix di fonti elettriche nel tuo paese.</a></p>
       </div>
+      <section class="domande" aria-labelledby="titolo-domande">
+        <h2 id="titolo-domande">Ora rispondi alle domande</h2>
+        <p id="istruzioni-domande">Per ogni domanda, scegli una sola risposta. Puoi rileggere la storia o guardare il grafico.</p>
+        <form id="domande" data-scheda="comprensione-5O" data-prossimo="5A.html" aria-describedby="istruzioni-domande">
+          <fieldset>
+            <legend>1. Nel 2024, quale parte dell’elettricità ungherese veniva dai pannelli solari?</legend>
+            <div class="scelte">
+              <label for="domanda-1-1">
+                <input type="radio" id="domanda-1-1" name="domanda-1" value="1" required>
+                <span>Circa la metà</span>
+              </label>
+              <label for="domanda-1-2">
+                <input type="radio" id="domanda-1-2" name="domanda-1" value="2">
+                <span>Circa un quarto</span>
+              </label>
+              <label for="domanda-1-3">
+                <input type="radio" id="domanda-1-3" name="domanda-1" value="3">
+                <span>Circa un centesimo</span>
+              </label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>2. Come è cambiata la parte dell’elettricità prodotta con il carbone tra il 1990 e il 2024?</legend>
+            <div class="scelte">
+              <label for="domanda-2-1">
+                <input type="radio" id="domanda-2-1" name="domanda-2" value="1" required>
+                <span>È diminuita</span>
+              </label>
+              <label for="domanda-2-2">
+                <input type="radio" id="domanda-2-2" name="domanda-2" value="2">
+                <span>È aumentata</span>
+              </label>
+              <label for="domanda-2-3">
+                <input type="radio" id="domanda-2-3" name="domanda-2" value="3">
+                <span>È rimasta uguale</span>
+              </label>
+            </div>
+          </fieldset>
+          <button class="azione" type="submit" hidden>Continua</button>
+        </form>
+      </section>
       <footer class="fonte-storia">
         <p>Fonte: Hannah Ritchie e Pablo Rosado, <a href="https://ourworldindata.org/data-insights/solar-overtakes-gas-to-become-hungarys-second-largest-electricity-source" hreflang="en">Our World in Data</a>. <a href="https://creativecommons.org/licenses/by/4.0/deed.it" rel="license">CC BY 4.0</a>.</p>
       </footer>
     </article>
-    <nav class="passaggio-storie" aria-label="Ordine di lettura">
-      <a href="4A.html">Precedente <span>4A</span></a>
-      <a href="5A.html">Successiva <span>5A</span></a>
-    </nav>
   </main>
+  <script src="percorso.js"></script>
 </body>
 </html>

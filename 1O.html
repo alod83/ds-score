@@ -117,18 +117,15 @@
 </head>
 <body class="pagina-storia">
   <main>
-    <nav class="menu-storia" aria-label="Menu della storia">
-      <a href="index.html">Tutte le storie</a>
-      <div class="versioni">
-          <a class="versione" href="1O.html" aria-label="La plastica nell’oceano, 1O" aria-current="page">1O</a>
-          <a class="versione" href="1A.html" aria-label="La plastica nell’oceano, 1A">1A</a>
-      </div>
+    <nav class="menu-storia passo-percorso" aria-label="Percorso">
+      <a href="index.html">Menu</a>
+      <span>Storia 1 di 10 · Lettura 1 di 2 <strong>1O</strong></span>
     </nav>
     <article aria-labelledby="titolo">
       <header>
         <h1 id="titolo">Quanta plastica di scarto finisce nell’oceano?</h1>
       </header>
-      <figure class="chart">
+      <figure class="chart" id="grafico">
         <img src="https://ourworldindata.org/cdn-cgi/imagedelivery/qLq-8BTgXU8yG0N6HnOy8g/18bbac20-0aee-407a-2ef0-5400298dff00/w=1620" width="1620" height="1620"
              alt="Dei 353 milioni di tonnellate prodotti, 82 milioni sono gestiti male o abbandonati, 19 milioni si disperdono nell’ambiente, 6 raggiungono fiumi e coste e 1,7 arrivano nell’oceano." decoding="async">
         <figcaption><a href="https://ourworldindata.org/cdn-cgi/imagedelivery/qLq-8BTgXU8yG0N6HnOy8g/18bbac20-0aee-407a-2ef0-5400298dff00/w=1620" hreflang="en">Grafico di Our World in Data</a>. Dati: OCSE, Global Plastic Outlook (2022), dati del 2019.</figcaption>
@@ -151,7 +148,7 @@
           <tr><td>Fonte dei dati</td><td lang="en">Data source</td></tr>
         </tbody>
       </table>
-      <div class="body">
+      <div class="body" id="testo">
         <p>Molti di noi avranno visto le immagini impressionanti della plastica nell’oceano: bottiglie e involucri ammassati, o rifiuti accumulati lungo la costa. Ma quanta della plastica che buttiamo nel mondo finisce nell’oceano?</p>
         <p>Nel 2020 Gapminder ha <a href="https://www.gapminder.org/upgrader/q14/">posto questa domanda</a> a persone in Svezia, Norvegia, Finlandia, Danimarca e Regno Unito. Potevano scegliere fra tre risposte:</p>
         <ol type="A"><li>Meno dell’1%</li><li>Meno del 36%</li><li>Meno del 66%</li></ol>
@@ -162,14 +159,52 @@
         <p>Si tende a pensare che la maggior parte della nostra plastica finisca nell’oceano, quando in realtà ci arriva solo una minima parte. Questo dovrebbe rendere più facile affrontare l’inquinamento da plastica: sappiamo già come gestirne bene la maggior parte. La sfida è fare in modo che tutta la plastica venga gestita così.</p>
         <p><a href="https://ourworldindata.org/how-much-plastic-waste-ends-up-in-the-ocean">Leggi il mio articolo, in cui approfondisco la questione.</a></p>
       </div>
+      <section class="domande" aria-labelledby="titolo-domande">
+        <h2 id="titolo-domande">Ora rispondi alle domande</h2>
+        <p id="istruzioni-domande">Per ogni domanda, scegli una sola risposta. Puoi rileggere la storia o guardare il grafico.</p>
+        <form id="domande" data-scheda="comprensione-1O" data-prossimo="1A.html" aria-describedby="istruzioni-domande">
+          <fieldset>
+            <legend>1. Secondo la stima, quanti milioni di tonnellate di rifiuti di plastica finiscono nell’oceano in un anno?</legend>
+            <div class="scelte">
+              <label for="domanda-1-1">
+                <input type="radio" id="domanda-1-1" name="domanda-1" value="1" required>
+                <span>6 milioni</span>
+              </label>
+              <label for="domanda-1-2">
+                <input type="radio" id="domanda-1-2" name="domanda-1" value="2">
+                <span>1,7 milioni</span>
+              </label>
+              <label for="domanda-1-3">
+                <input type="radio" id="domanda-1-3" name="domanda-1" value="3">
+                <span>19 milioni</span>
+              </label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>2. Quale quantità è più grande nel grafico?</legend>
+            <div class="scelte">
+              <label for="domanda-2-1">
+                <input type="radio" id="domanda-2-1" name="domanda-2" value="1" required>
+                <span>La plastica che arriva a fiumi e coste</span>
+              </label>
+              <label for="domanda-2-2">
+                <input type="radio" id="domanda-2-2" name="domanda-2" value="2">
+                <span>La plastica che arriva nell’oceano</span>
+              </label>
+              <label for="domanda-2-3">
+                <input type="radio" id="domanda-2-3" name="domanda-2" value="3">
+                <span>Le due quantità sono uguali</span>
+              </label>
+            </div>
+          </fieldset>
+          <button class="azione" type="submit" hidden>Continua</button>
+        </form>
+      </section>
       <footer class="fonte-storia">
         <p>Fonte: Hannah Ritchie, <a href="https://ourworldindata.org/data-insights/what-share-of-plastic-waste-ends-up-in-the-ocean" hreflang="en">Our World in Data</a>. <a href="https://creativecommons.org/licenses/by/4.0/deed.it" rel="license">CC BY 4.0</a>.</p>
       </footer>
     </article>
-    <nav class="passaggio-storie" aria-label="Ordine di lettura">
-      <span></span>
-      <a href="1A.html">Successiva <span>1A</span></a>
-    </nav>
   </main>
+  <script src="percorso.js"></script>
 </body>
 </html>

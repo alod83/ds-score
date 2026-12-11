@@ -117,18 +117,15 @@
 </head>
 <body class="pagina-storia">
   <main>
-    <nav class="menu-storia" aria-label="Menu della storia">
-      <a href="index.html">Tutte le storie</a>
-      <div class="versioni">
-          <a class="versione" href="9A.html" aria-label="Imparare a leggere e scrivere, 9A">9A</a>
-          <a class="versione" href="9O.html" aria-label="Imparare a leggere e scrivere, 9O" aria-current="page">9O</a>
-      </div>
+    <nav class="menu-storia passo-percorso" aria-label="Percorso">
+      <a href="index.html">Menu</a>
+      <span>Storia 9 di 10 · Lettura 2 di 2 <strong>9O</strong></span>
     </nav>
     <article aria-labelledby="titolo">
       <header>
         <h1 id="titolo">Negli anni Ottanta l’alfabetizzazione giovanile era più alta nell’Africa subsahariana che in Asia meridionale. Oggi la situazione si è invertita</h1>
       </header>
-      <figure class="chart">
+      <figure class="chart" id="grafico">
         <img src="https://ourworldindata.org/cdn-cgi/imagedelivery/qLq-8BTgXU8yG0N6HnOy8g/419f2f5c-dbed-4318-8b75-31c64c43d300/w=1620" width="1620" height="1620"
              alt="Nel 1985 il tasso era del 63% in Africa subsahariana e del 53% in Asia meridionale. Nel 2023 le quote erano rispettivamente del 79% e del 93%." decoding="async">
         <figcaption><a href="https://ourworldindata.org/cdn-cgi/imagedelivery/qLq-8BTgXU8yG0N6HnOy8g/419f2f5c-dbed-4318-8b75-31c64c43d300/w=1620" hreflang="en">Grafico di Our World in Data</a>. Dati: Istituto di statistica dell’UNESCO (2025).</figcaption>
@@ -147,21 +144,59 @@
           <tr><td>Fonte dei dati</td><td lang="en">Data source</td></tr>
         </tbody>
       </table>
-      <div class="body">
+      <div class="body" id="testo">
         <p>Quarant’anni fa, il tasso di alfabetizzazione tra i giovani era più alto nell’Africa subsahariana che in Asia meridionale. Come mostra il grafico, nel 1985 il vantaggio era di 10 punti percentuali.</p>
         <p>Da allora la situazione è cambiata molto. Oggi l’Africa subsahariana è indietro di oltre 14 punti percentuali.</p>
         <p>L’alfabetizzazione è migliorata in entrambe le regioni, ma molto più rapidamente in Asia meridionale, dove quasi tutti i giovani hanno competenze di base nella lettura e nella scrittura. Nell’Africa subsahariana le possiede la maggioranza dei giovani, anche se il divario rispetto ad altre regioni del mondo resta ampio.</p>
         <p>In Asia meridionale, l’aumento del tasso di alfabetizzazione <a href="https://ourworldindata.org/grapher/literacy?age_group=youth&amp;country=WB_SSA~WB_SA&amp;sex=female&amp;tab=line&amp;time=1985..2023">tra le giovani donne</a> è stato particolarmente marcato. A metà degli anni Ottanta, solo il 40% circa possedeva competenze di base nella lettura. La quota è più che raddoppiata, superando il 90%, e il <a href="https://ourworldindata.org/grapher/literacy?age_group=youth&amp;country=~WB_SA&amp;sex=sex_side_by_side&amp;time=1985..2023">divario tra giovani uomini e donne</a> si è praticamente chiuso.</p>
         <p><a href="https://ourworldindata.org/global-education">Nel nostro lavoro sull’istruzione nel mondo puoi confrontare altri indicatori di istruzione e alfabetizzazione per paese, fascia d’età e genere.</a></p>
       </div>
+      <section class="domande" aria-labelledby="titolo-domande">
+        <h2 id="titolo-domande">Ora rispondi alle domande</h2>
+        <p id="istruzioni-domande">Per ogni domanda, scegli una sola risposta. Puoi rileggere la storia o guardare il grafico.</p>
+        <form id="domande" data-scheda="comprensione-9O" data-prossimo="gradimento.html?storia=9" aria-describedby="istruzioni-domande">
+          <fieldset>
+            <legend>1. Nel 2023, quanti giovani su 100 in Asia meridionale sapevano leggere e scrivere una frase semplice?</legend>
+            <div class="scelte">
+              <label for="domanda-1-1">
+                <input type="radio" id="domanda-1-1" name="domanda-1" value="1" required>
+                <span>53 giovani</span>
+              </label>
+              <label for="domanda-1-2">
+                <input type="radio" id="domanda-1-2" name="domanda-1" value="2">
+                <span>79 giovani</span>
+              </label>
+              <label for="domanda-1-3">
+                <input type="radio" id="domanda-1-3" name="domanda-1" value="3">
+                <span>93 giovani</span>
+              </label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>2. Nel 1985, in quale regione più giovani su 100 sapevano leggere e scrivere una frase semplice?</legend>
+            <div class="scelte">
+              <label for="domanda-2-1">
+                <input type="radio" id="domanda-2-1" name="domanda-2" value="1" required>
+                <span>In Africa a sud del Sahara</span>
+              </label>
+              <label for="domanda-2-2">
+                <input type="radio" id="domanda-2-2" name="domanda-2" value="2">
+                <span>In Asia meridionale</span>
+              </label>
+              <label for="domanda-2-3">
+                <input type="radio" id="domanda-2-3" name="domanda-2" value="3">
+                <span>Nelle due regioni erano altrettanti</span>
+              </label>
+            </div>
+          </fieldset>
+          <button class="azione" type="submit" hidden>Continua</button>
+        </form>
+      </section>
       <footer class="fonte-storia">
         <p>Fonte: Hannah Ritchie, <a href="https://ourworldindata.org/data-insights/in-the-1980s-youth-literacy-was-higher-in-sub-saharan-africa-than-in-south-asia-its-now-the-opposite" hreflang="en">Our World in Data</a>. <a href="https://creativecommons.org/licenses/by/4.0/deed.it" rel="license">CC BY 4.0</a>.</p>
       </footer>
     </article>
-    <nav class="passaggio-storie" aria-label="Ordine di lettura">
-      <a href="9A.html">Precedente <span>9A</span></a>
-      <a href="10A.html">Successiva <span>10A</span></a>
-    </nav>
   </main>
+  <script src="percorso.js"></script>
 </body>
 </html>

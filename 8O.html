@@ -117,18 +117,15 @@
 </head>
 <body class="pagina-storia">
   <main>
-    <nav class="menu-storia" aria-label="Menu della storia">
-      <a href="index.html">Tutte le storie</a>
-      <div class="versioni">
-          <a class="versione" href="8A.html" aria-label="L’accesso all’elettricità, 8A">8A</a>
-          <a class="versione" href="8O.html" aria-label="L’accesso all’elettricità, 8O" aria-current="page">8O</a>
-      </div>
+    <nav class="menu-storia passo-percorso" aria-label="Percorso">
+      <a href="index.html">Menu</a>
+      <span>Storia 8 di 10 · Lettura 2 di 2 <strong>8O</strong></span>
     </nav>
     <article aria-labelledby="titolo">
       <header>
         <h1 id="titolo">Dal 2000 il numero di persone senza elettricità si è dimezzato nel mondo ed è cresciuto nell’Africa subsahariana</h1>
       </header>
-      <figure class="chart">
+      <figure class="chart" id="grafico">
         <img src="https://ourworldindata.org/cdn-cgi/imagedelivery/qLq-8BTgXU8yG0N6HnOy8g/03957f2a-1172-4dbf-ba69-35c1f75e0200/w=1620" width="1620" height="1620"
              alt="Il totale mondiale cala da 1.350 milioni nel 2000 a 675 milioni nel 2023. L’Africa subsahariana, al contrario, registra un aumento." decoding="async">
         <figcaption><a href="https://ourworldindata.org/cdn-cgi/imagedelivery/qLq-8BTgXU8yG0N6HnOy8g/03957f2a-1172-4dbf-ba69-35c1f75e0200/w=1620" hreflang="en">Grafico di Our World in Data</a>. Dati: Banca Mondiale, dati raccolti da più fonti.</figcaption>
@@ -154,21 +151,59 @@
           <tr><td>Fonte dei dati</td><td lang="en">Data source</td></tr>
         </tbody>
       </table>
-      <div class="body">
+      <div class="body" id="testo">
         <p>Per la maggior parte delle persone al mondo è un gesto automatico accendere la luce, mettere in carica il cellulare o accendere un portatile per leggere queste righe.</p>
         <p>Per quasi 700 milioni di persone nel mondo che vivono senza accesso all’elettricità, la realtà è molto diversa. È ancora un numero elevato, ma in questo secolo si è dimezzato, passando da 1,35 miliardi a 675 milioni. Il grafico mostra questo calo.</p>
         <p>I progressi sono stati molto disomogenei. Il numero di persone senza elettricità è diminuito in tutte le regioni tranne nell’Africa subsahariana, dove è aumentato.</p>
         <p>Anche qui ci sono stati progressi: la quota della popolazione con accesso all’elettricità <a href="https://ourworldindata.org/grapher/share-of-the-population-with-access-to-electricity?country=~WB_SSA&amp;mapSelect=~WB_SSA&amp;tab=line">è raddoppiata</a>, passando dal 26% al 53%. La popolazione è però cresciuta più rapidamente di quanto si sia esteso l’accesso, e il numero di persone senza elettricità è comunque salito.</p>
         <p><a href="https://ourworldindata.org/four-minutes-of-air-conditioning">In un articolo recente ho raccontato come miliardi di persone dispongano di molta meno elettricità di quanta ne occorra per far funzionare un condizionatore anche solo un’ora al giorno.</a></p>
       </div>
+      <section class="domande" aria-labelledby="titolo-domande">
+        <h2 id="titolo-domande">Ora rispondi alle domande</h2>
+        <p id="istruzioni-domande">Per ogni domanda, scegli una sola risposta. Puoi rileggere la storia o guardare il grafico.</p>
+        <form id="domande" data-scheda="comprensione-8O" data-prossimo="gradimento.html?storia=8" aria-describedby="istruzioni-domande">
+          <fieldset>
+            <legend>1. Quante persone nel mondo vivevano senza elettricità nel 2023?</legend>
+            <div class="scelte">
+              <label for="domanda-1-1">
+                <input type="radio" id="domanda-1-1" name="domanda-1" value="1" required>
+                <span>53 milioni</span>
+              </label>
+              <label for="domanda-1-2">
+                <input type="radio" id="domanda-1-2" name="domanda-1" value="2">
+                <span>675 milioni</span>
+              </label>
+              <label for="domanda-1-3">
+                <input type="radio" id="domanda-1-3" name="domanda-1" value="3">
+                <span>1 miliardo e 350 milioni</span>
+              </label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>2. Le persone senza elettricità nel mondo sono passate da 1 miliardo e 350 milioni a 675 milioni. Come è cambiato il numero?</legend>
+            <div class="scelte">
+              <label for="domanda-2-1">
+                <input type="radio" id="domanda-2-1" name="domanda-2" value="1" required>
+                <span>È diventato il doppio</span>
+              </label>
+              <label for="domanda-2-2">
+                <input type="radio" id="domanda-2-2" name="domanda-2" value="2">
+                <span>È rimasto uguale</span>
+              </label>
+              <label for="domanda-2-3">
+                <input type="radio" id="domanda-2-3" name="domanda-2" value="3">
+                <span>È diventato la metà</span>
+              </label>
+            </div>
+          </fieldset>
+          <button class="azione" type="submit" hidden>Continua</button>
+        </form>
+      </section>
       <footer class="fonte-storia">
         <p>Fonte: Hannah Ritchie, <a href="https://ourworldindata.org/data-insights/the-global-number-of-people-without-electricity-has-halved-since-2000-but-it-has-increased-in-sub-saharan-africa" hreflang="en">Our World in Data</a>. <a href="https://creativecommons.org/licenses/by/4.0/deed.it" rel="license">CC BY 4.0</a>.</p>
       </footer>
     </article>
-    <nav class="passaggio-storie" aria-label="Ordine di lettura">
-      <a href="8A.html">Precedente <span>8A</span></a>
-      <a href="9A.html">Successiva <span>9A</span></a>
-    </nav>
   </main>
+  <script src="percorso.js"></script>
 </body>
 </html>

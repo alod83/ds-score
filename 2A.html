@@ -42,110 +42,14 @@
       main { max-width: none; padding: 0; }
       h1, h2 { break-after: avoid; }
     }
-    .racconto-grafico {
-      margin: 1.35rem 0 1.55rem;
-      padding: clamp(0.75rem, 3.2vw, 1.25rem);
-      border: 1px solid #aebfb4;
-      border-radius: 0.75rem;
-      background: #fff;
-      font-size: 0.94em;
-      line-height: 1.42;
-      break-inside: avoid;
-    }
-    .racconto-grafico figcaption {
-      margin: 0 0 0.75rem;
-      color: #145447;
-      font-weight: 750;
-      font-size: 1.1em;
-    }
-    .racconto-grafico .unita {
-      margin: -0.3rem 0 0.85rem;
-      color: #344840;
-      font-size: 0.88em;
-    }
-    .misure, .passi, .confronti { margin: 0; padding: 0; }
-    .misura { margin: 0.65rem 0 0; }
-    .misura dt { font-weight: 600; }
-    .misura dd { margin: 0.1rem 0 0; }
-    .misura strong { font-variant-numeric: tabular-nums; }
-    .traccia {
-      display: block;
-      height: 0.68rem;
-      margin-top: 0.32rem;
-      border-radius: 0.25rem;
-      background: #e6eee9;
-    }
-    .barra {
-      display: block;
-      width: var(--quota);
-      height: 100%;
-      border-radius: inherit;
-      background: #146852;
-    }
-    .misura[data-tono="prima"] .barra { background: #375982; }
-    .misura[data-tono="calo"] .barra { background: #9c4a26; }
-    .gruppo-grafico + .gruppo-grafico {
-      margin-top: 0.85rem;
-      padding-top: 0.65rem;
-      border-top: 1px solid #b7c8be;
-    }
-    .gruppo-grafico p { margin: 0; font-weight: 750; }
-    .riquadri {
-      display: grid;
-      grid-template-columns: repeat(20, minmax(0, 1fr));
-      gap: min(0.23rem, 0.9vw);
-      max-width: 22rem;
-      margin: 0.8rem 0;
-    }
-    .riquadri span, .riquadro-evidenziato {
-      aspect-ratio: 1;
-      border-radius: 0.15rem;
-      background: #d7e5df;
-    }
-    .riquadri .nell-oceano, .riquadro-evidenziato { background: #145447; }
-    .spiegazione-riquadri {
-      display: flex;
-      gap: 0.5rem;
-      align-items: baseline;
-      margin: 0 !important;
-    }
-    .riquadro-evidenziato { width: 0.75em; flex: 0 0 0.75em; }
-    .passi { margin-left: 0.37rem; border-left: 2px solid #88a69a; list-style: none; }
-    .passi li {
-      position: relative;
-      display: grid;
-      grid-template-columns: 3.4em minmax(0, 1fr);
-      gap: 0.45rem;
-      padding: 0.23rem 0 0.45rem 0.75rem;
-    }
-    .passi li::before {
-      content: '';
-      position: absolute;
-      left: -0.36rem;
-      top: 0.65em;
-      width: 0.6rem;
-      height: 0.6rem;
-      border-radius: 50%;
-      background: #145447;
-    }
-    .confronti div { border-top: 1px solid #b7c8be; padding-top: 0.45rem; margin-top: 0.45rem; }
-    .confronti dt { font-weight: 600; }
-    .confronti dd { margin: 0.1rem 0 0; }
-    .freccia { color: #145447; font-weight: 800; padding-inline: 0.18em; }
-    @media print {
-      .barra, .traccia, .riquadri span, .riquadro-evidenziato { print-color-adjust: exact; }
-    }
   </style>
   <link rel="stylesheet" href="stile.css">
 </head>
 <body class="pagina-storia">
   <main>
-    <nav class="menu-storia" aria-label="Menu della storia">
-      <a href="index.html">Tutte le storie</a>
-      <div class="versioni">
-          <a class="versione" href="2O.html" aria-label="Le foreste nel mondo, 2O">2O</a>
-          <a class="versione" href="2A.html" aria-label="Le foreste nel mondo, 2A" aria-current="page">2A</a>
-      </div>
+    <nav class="menu-storia passo-percorso" aria-label="Percorso">
+      <a href="index.html">Menu</a>
+      <span>Storia 2 di 10 · Lettura 2 di 2 <strong>2A</strong></span>
     </nav>
     <article aria-labelledby="titolo">
       <h1 id="titolo">Dove stanno tornando le foreste?</h1>
@@ -174,14 +78,52 @@
       </div>
       </dl>
       </figure>
+      <section class="domande" aria-labelledby="titolo-domande">
+        <h2 id="titolo-domande">Ora rispondi alle domande</h2>
+        <p id="istruzioni-domande">Per ogni domanda, scegli una sola risposta. Puoi rileggere la storia o guardare il grafico.</p>
+        <form id="domande" data-scheda="comprensione-2A" data-prossimo="gradimento.html?storia=2" aria-describedby="istruzioni-domande">
+          <fieldset>
+            <legend>1. Dove sono andati persi circa 1,2 milioni di chilometri quadrati di foresta tra il 1990 e il 2025?</legend>
+            <div class="scelte">
+              <label for="domanda-1-1">
+                <input type="radio" id="domanda-1-1" name="domanda-1" value="1" required>
+                <span>In Europa</span>
+              </label>
+              <label for="domanda-1-2">
+                <input type="radio" id="domanda-1-2" name="domanda-1" value="2">
+                <span>In Africa</span>
+              </label>
+              <label for="domanda-1-3">
+                <input type="radio" id="domanda-1-3" name="domanda-1" value="3">
+                <span>In America del Sud</span>
+              </label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>2. Tra Africa e America del Sud, dove si è persa più foresta dal 1990 al 2025?</legend>
+            <div class="scelte">
+              <label for="domanda-2-1">
+                <input type="radio" id="domanda-2-1" name="domanda-2" value="1" required>
+                <span>In Africa</span>
+              </label>
+              <label for="domanda-2-2">
+                <input type="radio" id="domanda-2-2" name="domanda-2" value="2">
+                <span>Si è persa la stessa quantità</span>
+              </label>
+              <label for="domanda-2-3">
+                <input type="radio" id="domanda-2-3" name="domanda-2" value="3">
+                <span>In America del Sud</span>
+              </label>
+            </div>
+          </fieldset>
+          <button class="azione" type="submit" hidden>Continua</button>
+        </form>
+      </section>
       <footer class="fonte-storia">
         <p>Fonte: Max Roser, <a href="https://ourworldindata.org/data-insights/deforestation-is-no-longer-inevitable" hreflang="en">Our World in Data</a>. <a href="https://creativecommons.org/licenses/by/4.0/deed.it" rel="license">CC BY 4.0</a>.</p>
       </footer>
     </article>
-    <nav class="passaggio-storie" aria-label="Ordine di lettura">
-      <a href="2O.html">Precedente <span>2O</span></a>
-      <a href="3O.html">Successiva <span>3O</span></a>
-    </nav>
   </main>
+  <script src="percorso.js"></script>
 </body>
 </html>

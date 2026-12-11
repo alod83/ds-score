@@ -117,18 +117,15 @@
 </head>
 <body class="pagina-storia">
   <main>
-    <nav class="menu-storia" aria-label="Menu della storia">
-      <a href="index.html">Tutte le storie</a>
-      <div class="versioni">
-          <a class="versione" href="10A.html" aria-label="La copertura della rete 4G, 10A">10A</a>
-          <a class="versione" href="10O.html" aria-label="La copertura della rete 4G, 10O" aria-current="page">10O</a>
-      </div>
+    <nav class="menu-storia passo-percorso" aria-label="Percorso">
+      <a href="index.html">Menu</a>
+      <span>Storia 10 di 10 · Lettura 2 di 2 <strong>10O</strong></span>
     </nav>
     <article aria-labelledby="titolo">
       <header>
         <h1 id="titolo">Nel 2023 nove persone su dieci nel mondo vivevano in un’area coperta dal 4G</h1>
       </header>
-      <figure class="chart">
+      <figure class="chart" id="grafico">
         <img src="https://ourworldindata.org/cdn-cgi/imagedelivery/qLq-8BTgXU8yG0N6HnOy8g/9cdd609d-7834-4422-ab5a-548b4545fe00/w=1620" width="1620" height="1620"
              alt="Quote nel 2015 e nel 2023: America del Nord 99% e 99%, Europa 76% e 99%, America Latina 58% e 91%, mondo 44% e 90%, Asia 40% e 94%, Africa subsahariana 11% e 63%, Nord Africa 7% e 85%." decoding="async">
         <figcaption><a href="https://ourworldindata.org/cdn-cgi/imagedelivery/qLq-8BTgXU8yG0N6HnOy8g/9cdd609d-7834-4422-ab5a-548b4545fe00/w=1620" hreflang="en">Grafico di Our World in Data</a>. Dati: Unione internazionale delle telecomunicazioni (ITU).</figcaption>
@@ -154,21 +151,59 @@
           <tr><td>Fonte dei dati</td><td lang="en">Data source</td></tr>
         </tbody>
       </table>
-      <div class="body">
+      <div class="body" id="testo">
         <p>L’accesso a Internet <a href="https://ourworldindata.org/internet">è cresciuto rapidamente</a> negli ultimi decenni. Internet ci permette di comunicare con persone di altri paesi e continenti, aiuta gli studenti a imparare e a candidarsi per un lavoro e, in alcune parti del mondo, è persino il <a href="https://ourworldindata.org/data-insights/mobile-money-accounts-are-surging-globally-especially-in-africa-and-asia">principale canale per le operazioni bancarie</a>.</p>
         <p>Conta anche poter accedere a una connessione veloce. Anche su questo fronte la situazione cambia rapidamente.</p>
         <p>Nel 2015 viveva in un’area coperta da una rete 4G meno della metà della popolazione mondiale, il 44%. Nel 2023 la quota è salita al 90%. Il grafico mostra la rapida crescita della copertura in molte regioni. I dati provengono dall’Unione internazionale delle telecomunicazioni.</p>
         <p>Vivere in un’area coperta dal 4G e usare la rete sono due cose diverse. Chi è senza cellulare, computer o un servizio per connettersi può trovarsi in un’area coperta e restare comunque offline.</p>
         <p><a href="https://ourworldindata.org/technological-change">Esplora altri grafici sul cambiamento tecnologico nel mondo.</a></p>
       </div>
+      <section class="domande" aria-labelledby="titolo-domande">
+        <h2 id="titolo-domande">Ora rispondi alle domande</h2>
+        <p id="istruzioni-domande">Per ogni domanda, scegli una sola risposta. Puoi rileggere la storia o guardare il grafico.</p>
+        <form id="domande" data-scheda="comprensione-10O" data-prossimo="gradimento.html?storia=10" aria-describedby="istruzioni-domande">
+          <fieldset>
+            <legend>1. Nel 2015, quante persone su 100 nel mondo vivevano dove arrivava il segnale 4G?</legend>
+            <div class="scelte">
+              <label for="domanda-1-1">
+                <input type="radio" id="domanda-1-1" name="domanda-1" value="1" required>
+                <span>46 persone</span>
+              </label>
+              <label for="domanda-1-2">
+                <input type="radio" id="domanda-1-2" name="domanda-1" value="2">
+                <span>44 persone</span>
+              </label>
+              <label for="domanda-1-3">
+                <input type="radio" id="domanda-1-3" name="domanda-1" value="3">
+                <span>90 persone</span>
+              </label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>2. Nel mondo si è passati da 44 a 90 persone su 100 raggiunte dal segnale 4G. Quante persone in più su 100?</legend>
+            <div class="scelte">
+              <label for="domanda-2-1">
+                <input type="radio" id="domanda-2-1" name="domanda-2" value="1" required>
+                <span>46 persone</span>
+              </label>
+              <label for="domanda-2-2">
+                <input type="radio" id="domanda-2-2" name="domanda-2" value="2">
+                <span>44 persone</span>
+              </label>
+              <label for="domanda-2-3">
+                <input type="radio" id="domanda-2-3" name="domanda-2" value="3">
+                <span>54 persone</span>
+              </label>
+            </div>
+          </fieldset>
+          <button class="azione" type="submit" hidden>Continua</button>
+        </form>
+      </section>
       <footer class="fonte-storia">
         <p>Fonte: Hannah Ritchie, <a href="https://ourworldindata.org/data-insights/nine-in-ten-people-in-the-world-were-in-the-range-of-a-4g-network-in-2023" hreflang="en">Our World in Data</a>. <a href="https://creativecommons.org/licenses/by/4.0/deed.it" rel="license">CC BY 4.0</a>.</p>
       </footer>
     </article>
-    <nav class="passaggio-storie" aria-label="Ordine di lettura">
-      <a href="10A.html">Precedente <span>10A</span></a>
-      
-    </nav>
   </main>
+  <script src="percorso.js"></script>
 </body>
 </html>
