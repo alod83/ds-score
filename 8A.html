@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="dcterms.source" content="https://ourworldindata.org/data-insights/the-global-number-of-people-without-electricity-has-halved-since-2000-but-it-has-increased-in-sub-saharan-africa">
+  <link rel="license" href="https://creativecommons.org/licenses/by/4.0/deed.it">
+  <title>8A · Quante persone vivono ancora senza elettricità?</title>
+  <style>
+    :root {
+      color-scheme: light;
+      background: #f9f8f2;
+      color: #172620;
+      font-family: "Atkinson Hyperlegible Next", system-ui, sans-serif;
+    }
+    body { margin: 0; }
+    main {
+      max-width: 57ch;
+      margin-inline: auto;
+      padding: clamp(2rem, 6vw, 4.5rem) 1.15rem;
+      font-size: clamp(1.12rem, 2.2vw, 1.3rem);
+      line-height: 1.65;
+    }
+    h1, h2 {
+      color: #145447;
+      line-height: 1.2;
+      text-wrap: balance;
+    }
+    h1 {
+      margin: 0 0 1.4rem;
+      border-top: 4px solid #145447;
+      padding-top: 0.75rem;
+      font-size: clamp(2rem, 6vw, 3.15rem);
+    }
+    h2 {
+      margin: 1.65em 0 0.55em;
+      font-size: 1.25em;
+    }
+    p { margin: 0 0 1em; }
+    @media print {
+      :root { background: white; }
+      main { max-width: none; padding: 0; }
+      h1, h2 { break-after: avoid; }
+    }
+    .racconto-grafico {
+      margin: 1.35rem 0 1.55rem;
+      padding: clamp(0.75rem, 3.2vw, 1.25rem);
+      border: 1px solid #aebfb4;
+      border-radius: 0.75rem;
+      background: #fff;
+      font-size: 0.94em;
+      line-height: 1.42;
+      break-inside: avoid;
+    }
+    .racconto-grafico figcaption {
+      margin: 0 0 0.75rem;
+      color: #145447;
+      font-weight: 750;
+      font-size: 1.1em;
+    }
+    .racconto-grafico .unita {
+      margin: -0.3rem 0 0.85rem;
+      color: #344840;
+      font-size: 0.88em;
+    }
+    .misure, .passi, .confronti { margin: 0; padding: 0; }
+    .misura { margin: 0.65rem 0 0; }
+    .misura dt { font-weight: 600; }
+    .misura dd { margin: 0.1rem 0 0; }
+    .misura strong { font-variant-numeric: tabular-nums; }
+    .traccia {
+      display: block;
+      height: 0.68rem;
+      margin-top: 0.32rem;
+      border-radius: 0.25rem;
+      background: #e6eee9;
+    }
+    .barra {
+      display: block;
+      width: var(--quota);
+      height: 100%;
+      border-radius: inherit;
+      background: #146852;
+    }
+    .misura[data-tono="prima"] .barra { background: #375982; }
+    .misura[data-tono="calo"] .barra { background: #9c4a26; }
+    .gruppo-grafico + .gruppo-grafico {
+      margin-top: 0.85rem;
+      padding-top: 0.65rem;
+      border-top: 1px solid #b7c8be;
+    }
+    .gruppo-grafico p { margin: 0; font-weight: 750; }
+    .riquadri {
+      display: grid;
+      grid-template-columns: repeat(20, minmax(0, 1fr));
+      gap: min(0.23rem, 0.9vw);
+      max-width: 22rem;
+      margin: 0.8rem 0;
+    }
+    .riquadri span, .riquadro-evidenziato {
+      aspect-ratio: 1;
+      border-radius: 0.15rem;
+      background: #d7e5df;
+    }
+    .riquadri .nell-oceano, .riquadro-evidenziato { background: #145447; }
+    .spiegazione-riquadri {
+      display: flex;
+      gap: 0.5rem;
+      align-items: baseline;
+      margin: 0 !important;
+    }
+    .riquadro-evidenziato { width: 0.75em; flex: 0 0 0.75em; }
+    .passi { margin-left: 0.37rem; border-left: 2px solid #88a69a; list-style: none; }
+    .passi li {
+      position: relative;
+      display: grid;
+      grid-template-columns: 3.4em minmax(0, 1fr);
+      gap: 0.45rem;
+      padding: 0.23rem 0 0.45rem 0.75rem;
+    }
+    .passi li::before {
+      content: '';
+      position: absolute;
+      left: -0.36rem;
+      top: 0.65em;
+      width: 0.6rem;
+      height: 0.6rem;
+      border-radius: 50%;
+      background: #145447;
+    }
+    .confronti div { border-top: 1px solid #b7c8be; padding-top: 0.45rem; margin-top: 0.45rem; }
+    .confronti dt { font-weight: 600; }
+    .confronti dd { margin: 0.1rem 0 0; }
+    .freccia { color: #145447; font-weight: 800; padding-inline: 0.18em; }
+    @media print {
+      .barra, .traccia, .riquadri span, .riquadro-evidenziato { print-color-adjust: exact; }
+    }
+  </style>
+  <link rel="stylesheet" href="stile.css">
+</head>
+<body class="pagina-storia">
+  <main>
+    <nav class="menu-storia" aria-label="Menu della storia">
+      <a href="index.html">Tutte le storie</a>
+      <div class="versioni">
+          <a class="versione" href="8A.html" aria-label="L’accesso all’elettricità, 8A" aria-current="page">8A</a>
+          <a class="versione" href="8O.html" aria-label="L’accesso all’elettricità, 8O">8O</a>
+      </div>
+    </nav>
+    <article aria-labelledby="titolo">
+      <h1 id="titolo">Quante persone vivono ancora senza elettricità?</h1>
+      <p>Quando accendi la luce o carichi un telefono, usi l’elettricità. Per molte persone è un gesto di tutti i giorni. Per chi vive senza elettricità, anche accendere una lampadina in casa può essere impossibile.</p>
+      <h2>Nel mondo il numero si è dimezzato</h2>
+      <p>Nel 2000 vivevano senza elettricità <strong>1 miliardo e 350 milioni di persone</strong>. Un miliardo è mille milioni. Nel 2023, 23 anni dopo, erano <strong>675 milioni</strong>. Sono 675 milioni di persone in meno. Il numero si è ridotto alla metà.</p>
+      <h2>Che cosa è successo a sud del Sahara?</h2>
+      <p>Nell’Africa a sud del deserto del Sahara, su 100 persone, nel 2000 solo 26 potevano usare l’elettricità. Nel 2023 erano 53 su 100. Sono <strong>27 persone in più ogni 100</strong>.</p>
+      <p>Nello stesso periodo sono aumentati sia gli abitanti sia le persone che potevano usare l’elettricità. Gli abitanti sono aumentati di più. Per questo, in tutta la regione, le persone senza elettricità sono aumentate.</p>
+      <figure class="racconto-grafico" aria-labelledby="titolo-grafico">
+      <figcaption id="titolo-grafico">Quante persone hanno elettricità?</figcaption>
+      <div class="gruppo-grafico">
+      <p>Nel mondo, persone senza elettricità</p>
+      <dl class="misure">
+      <div class="misura" data-tono="prima">
+        <dt>2000</dt>
+        <dd><strong>1 miliardo e 350 milioni</strong><span class="traccia" aria-hidden="true"><span class="barra" style="--quota:100.000000000%"></span></span></dd>
+      </div>
+      <div class="misura">
+        <dt>2023</dt>
+        <dd><strong>675 milioni</strong><span class="traccia" aria-hidden="true"><span class="barra" style="--quota:50.000000000%"></span></span></dd>
+      </div>
+      </dl>
+      </div>
+      <div class="gruppo-grafico">
+      <p>A sud del Sahara, persone che hanno elettricità</p>
+      <dl class="misure">
+      <div class="misura" data-tono="prima">
+        <dt>2000</dt>
+        <dd><strong>26 su 100</strong><span class="traccia" aria-hidden="true"><span class="barra" style="--quota:26.000000000%"></span></span></dd>
+      </div>
+      <div class="misura">
+        <dt>2023</dt>
+        <dd><strong>53 su 100</strong><span class="traccia" aria-hidden="true"><span class="barra" style="--quota:53.000000000%"></span></span></dd>
+      </div>
+      </dl>
+      </div>
+      </figure>
+      <p>Immagina un paese in cui all’inizio vivono 100 persone. Se 26 possono usare l’elettricità, 74 ne restano senza. Se il paese cresce fino a 200 abitanti e 106 possono usarla, 94 ne restano senza. In questo esempio, l’elettricità arriva a molte più persone e quelle che restano senza aumentano di 20. È quello che può succedere quando la popolazione cresce in fretta.</p>
+      <footer class="fonte-storia">
+        <p>Fonte: Hannah Ritchie, <a href="https://ourworldindata.org/data-insights/the-global-number-of-people-without-electricity-has-halved-since-2000-but-it-has-increased-in-sub-saharan-africa" hreflang="en">Our World in Data</a>. <a href="https://creativecommons.org/licenses/by/4.0/deed.it" rel="license">CC BY 4.0</a>.</p>
+      </footer>
+    </article>
+    <nav class="passaggio-storie" aria-label="Ordine di lettura">
+      <a href="7O.html">Precedente <span>7O</span></a>
+      <a href="8O.html">Successiva <span>8O</span></a>
+    </nav>
+  </main>
+</body>
+</html>

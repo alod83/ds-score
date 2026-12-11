@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="dcterms.source" content="https://ourworldindata.org/data-insights/what-share-of-plastic-waste-ends-up-in-the-ocean">
+  <link rel="license" href="https://creativecommons.org/licenses/by/4.0/deed.it">
+  <title>1A · Dove va a finire la plastica che buttiamo?</title>
+  <style>
+    :root {
+      color-scheme: light;
+      background: #f9f8f2;
+      color: #172620;
+      font-family: "Atkinson Hyperlegible Next", system-ui, sans-serif;
+    }
+    body { margin: 0; }
+    main {
+      max-width: 57ch;
+      margin-inline: auto;
+      padding: clamp(2rem, 6vw, 4.5rem) 1.15rem;
+      font-size: clamp(1.12rem, 2.2vw, 1.3rem);
+      line-height: 1.65;
+    }
+    h1, h2 {
+      color: #145447;
+      line-height: 1.2;
+      text-wrap: balance;
+    }
+    h1 {
+      margin: 0 0 1.4rem;
+      border-top: 4px solid #145447;
+      padding-top: 0.75rem;
+      font-size: clamp(2rem, 6vw, 3.15rem);
+    }
+    h2 {
+      margin: 1.65em 0 0.55em;
+      font-size: 1.25em;
+    }
+    p { margin: 0 0 1em; }
+    @media print {
+      :root { background: white; }
+      main { max-width: none; padding: 0; }
+      h1, h2 { break-after: avoid; }
+    }
+    .racconto-grafico {
+      margin: 1.35rem 0 1.55rem;
+      padding: clamp(0.75rem, 3.2vw, 1.25rem);
+      border: 1px solid #aebfb4;
+      border-radius: 0.75rem;
+      background: #fff;
+      font-size: 0.94em;
+      line-height: 1.42;
+      break-inside: avoid;
+    }
+    .racconto-grafico figcaption {
+      margin: 0 0 0.75rem;
+      color: #145447;
+      font-weight: 750;
+      font-size: 1.1em;
+    }
+    .racconto-grafico .unita {
+      margin: -0.3rem 0 0.85rem;
+      color: #344840;
+      font-size: 0.88em;
+    }
+    .misure, .passi, .confronti { margin: 0; padding: 0; }
+    .misura { margin: 0.65rem 0 0; }
+    .misura dt { font-weight: 600; }
+    .misura dd { margin: 0.1rem 0 0; }
+    .misura strong { font-variant-numeric: tabular-nums; }
+    .traccia {
+      display: block;
+      height: 0.68rem;
+      margin-top: 0.32rem;
+      border-radius: 0.25rem;
+      background: #e6eee9;
+    }
+    .barra {
+      display: block;
+      width: var(--quota);
+      height: 100%;
+      border-radius: inherit;
+      background: #146852;
+    }
+    .misura[data-tono="prima"] .barra { background: #375982; }
+    .misura[data-tono="calo"] .barra { background: #9c4a26; }
+    .gruppo-grafico + .gruppo-grafico {
+      margin-top: 0.85rem;
+      padding-top: 0.65rem;
+      border-top: 1px solid #b7c8be;
+    }
+    .gruppo-grafico p { margin: 0; font-weight: 750; }
+    .riquadri {
+      display: grid;
+      grid-template-columns: repeat(20, minmax(0, 1fr));
+      gap: min(0.23rem, 0.9vw);
+      max-width: 22rem;
+      margin: 0.8rem 0;
+    }
+    .riquadri span, .riquadro-evidenziato {
+      aspect-ratio: 1;
+      border-radius: 0.15rem;
+      background: #d7e5df;
+    }
+    .riquadri .nell-oceano, .riquadro-evidenziato { background: #145447; }
+    .spiegazione-riquadri {
+      display: flex;
+      gap: 0.5rem;
+      align-items: baseline;
+      margin: 0 !important;
+    }
+    .riquadro-evidenziato { width: 0.75em; flex: 0 0 0.75em; }
+    .passi { margin-left: 0.37rem; border-left: 2px solid #88a69a; list-style: none; }
+    .passi li {
+      position: relative;
+      display: grid;
+      grid-template-columns: 3.4em minmax(0, 1fr);
+      gap: 0.45rem;
+      padding: 0.23rem 0 0.45rem 0.75rem;
+    }
+    .passi li::before {
+      content: '';
+      position: absolute;
+      left: -0.36rem;
+      top: 0.65em;
+      width: 0.6rem;
+      height: 0.6rem;
+      border-radius: 50%;
+      background: #145447;
+    }
+    .confronti div { border-top: 1px solid #b7c8be; padding-top: 0.45rem; margin-top: 0.45rem; }
+    .confronti dt { font-weight: 600; }
+    .confronti dd { margin: 0.1rem 0 0; }
+    .freccia { color: #145447; font-weight: 800; padding-inline: 0.18em; }
+    @media print {
+      .barra, .traccia, .riquadri span, .riquadro-evidenziato { print-color-adjust: exact; }
+    }
+  </style>
+  <link rel="stylesheet" href="stile.css">
+</head>
+<body class="pagina-storia">
+  <main>
+    <nav class="menu-storia" aria-label="Menu della storia">
+      <a href="index.html">Tutte le storie</a>
+      <div class="versioni">
+          <a class="versione" href="1O.html" aria-label="La plastica nell’oceano, 1O">1O</a>
+          <a class="versione" href="1A.html" aria-label="La plastica nell’oceano, 1A" aria-current="page">1A</a>
+      </div>
+    </nav>
+    <article aria-labelledby="titolo">
+      <h1 id="titolo">Dove va a finire la plastica che buttiamo?</h1>
+      <p>Una bottiglia vuota è un rifiuto di plastica. Lo sono anche le confezioni che buttiamo via. A volte vediamo bottiglie e confezioni galleggiare in mare. Quanta della plastica che buttiamo arriva fin lì?</p>
+      <p>Nel 2020 un gruppo di ricerca ha fatto questa domanda in cinque paesi europei. Quasi <strong>9 persone su 10</strong> hanno scelto una risposta che indicava una quantità molto più alta di quella stimata dai ricercatori.</p>
+      <h2>Circa un sacco su 200</h2>
+      <p>Immagina tutti i rifiuti di plastica del mondo divisi in 200 sacchi uguali. La quantità che arriva nell’oceano riempirebbe <strong>circa un sacco</strong>. È quello che significa lo 0,5%.</p>
+      <p>Nel 2019 il mondo ha prodotto 353 milioni di tonnellate di rifiuti di plastica. Una tonnellata è mille chili. Nell’oceano ne sono finite circa 1,7 milioni di tonnellate. Anche una piccola parte può pesare tantissimo.</p>
+      <figure class="racconto-grafico" aria-labelledby="titolo-grafico">
+      <figcaption id="titolo-grafico">Quanta plastica arriva nell’oceano?</figcaption>
+      <p class="unita">Ogni riquadro rappresenta uno dei 200 sacchi immaginari.</p>
+      <div class="riquadri" aria-hidden="true">
+        <span class="nell-oceano"></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+      </div>
+      <p class="spiegazione-riquadri"><span class="riquadro-evidenziato" aria-hidden="true"></span><span>Il riquadro scuro mostra la parte che arriva nell’oceano. È circa <strong>1 su 200</strong>.</span></p>
+      </figure>
+      <h2>Come ci arriva?</h2>
+      <p>Quasi un quarto della plastica buttata era stato abbandonato o raccolto e trattato male. Una parte è finita a terra o in acqua. Una quantità più piccola ha raggiunto i fiumi e le coste. Da lì, solo una parte è arrivata nell’oceano.</p>
+      <p>La maggior parte dei rifiuti di plastica viene trattata in luoghi sicuri. Alcuni rifiuti vengono bruciati in impianti fatti apposta. Altri vengono riciclati, cioè usati per fare nuovi oggetti. Altri ancora vengono raccolti e conservati in luoghi appositi. Sappiamo già come trattarne gran parte. La sfida è farlo anche con il resto.</p>
+      <footer class="fonte-storia">
+        <p>Fonte: Hannah Ritchie, <a href="https://ourworldindata.org/data-insights/what-share-of-plastic-waste-ends-up-in-the-ocean" hreflang="en">Our World in Data</a>. <a href="https://creativecommons.org/licenses/by/4.0/deed.it" rel="license">CC BY 4.0</a>.</p>
+      </footer>
+    </article>
+    <nav class="passaggio-storie" aria-label="Ordine di lettura">
+      <a href="1O.html">Precedente <span>1O</span></a>
+      <a href="2O.html">Successiva <span>2O</span></a>
+    </nav>
+  </main>
+</body>
+</html>

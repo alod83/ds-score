@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="dcterms.source" content="https://ourworldindata.org/data-insights/global-deaths-from-cancer-have-increased-but-the-world-has-made-progress-against-it">
+  <link rel="license" href="https://creativecommons.org/licenses/by/4.0/deed.it">
+  <title>7A · Il cancro nel mondo, due numeri da capire</title>
+  <style>
+    :root {
+      color-scheme: light;
+      background: #f9f8f2;
+      color: #172620;
+      font-family: "Atkinson Hyperlegible Next", system-ui, sans-serif;
+    }
+    body { margin: 0; }
+    main {
+      max-width: 57ch;
+      margin-inline: auto;
+      padding: clamp(2rem, 6vw, 4.5rem) 1.15rem;
+      font-size: clamp(1.12rem, 2.2vw, 1.3rem);
+      line-height: 1.65;
+    }
+    h1, h2 {
+      color: #145447;
+      line-height: 1.2;
+      text-wrap: balance;
+    }
+    h1 {
+      margin: 0 0 1.4rem;
+      border-top: 4px solid #145447;
+      padding-top: 0.75rem;
+      font-size: clamp(2rem, 6vw, 3.15rem);
+    }
+    h2 {
+      margin: 1.65em 0 0.55em;
+      font-size: 1.25em;
+    }
+    p { margin: 0 0 1em; }
+    @media print {
+      :root { background: white; }
+      main { max-width: none; padding: 0; }
+      h1, h2 { break-after: avoid; }
+    }
+    .racconto-grafico {
+      margin: 1.35rem 0 1.55rem;
+      padding: clamp(0.75rem, 3.2vw, 1.25rem);
+      border: 1px solid #aebfb4;
+      border-radius: 0.75rem;
+      background: #fff;
+      font-size: 0.94em;
+      line-height: 1.42;
+      break-inside: avoid;
+    }
+    .racconto-grafico figcaption {
+      margin: 0 0 0.75rem;
+      color: #145447;
+      font-weight: 750;
+      font-size: 1.1em;
+    }
+    .racconto-grafico .unita {
+      margin: -0.3rem 0 0.85rem;
+      color: #344840;
+      font-size: 0.88em;
+    }
+    .misure, .passi, .confronti { margin: 0; padding: 0; }
+    .misura { margin: 0.65rem 0 0; }
+    .misura dt { font-weight: 600; }
+    .misura dd { margin: 0.1rem 0 0; }
+    .misura strong { font-variant-numeric: tabular-nums; }
+    .traccia {
+      display: block;
+      height: 0.68rem;
+      margin-top: 0.32rem;
+      border-radius: 0.25rem;
+      background: #e6eee9;
+    }
+    .barra {
+      display: block;
+      width: var(--quota);
+      height: 100%;
+      border-radius: inherit;
+      background: #146852;
+    }
+    .misura[data-tono="prima"] .barra { background: #375982; }
+    .misura[data-tono="calo"] .barra { background: #9c4a26; }
+    .gruppo-grafico + .gruppo-grafico {
+      margin-top: 0.85rem;
+      padding-top: 0.65rem;
+      border-top: 1px solid #b7c8be;
+    }
+    .gruppo-grafico p { margin: 0; font-weight: 750; }
+    .riquadri {
+      display: grid;
+      grid-template-columns: repeat(20, minmax(0, 1fr));
+      gap: min(0.23rem, 0.9vw);
+      max-width: 22rem;
+      margin: 0.8rem 0;
+    }
+    .riquadri span, .riquadro-evidenziato {
+      aspect-ratio: 1;
+      border-radius: 0.15rem;
+      background: #d7e5df;
+    }
+    .riquadri .nell-oceano, .riquadro-evidenziato { background: #145447; }
+    .spiegazione-riquadri {
+      display: flex;
+      gap: 0.5rem;
+      align-items: baseline;
+      margin: 0 !important;
+    }
+    .riquadro-evidenziato { width: 0.75em; flex: 0 0 0.75em; }
+    .passi { margin-left: 0.37rem; border-left: 2px solid #88a69a; list-style: none; }
+    .passi li {
+      position: relative;
+      display: grid;
+      grid-template-columns: 3.4em minmax(0, 1fr);
+      gap: 0.45rem;
+      padding: 0.23rem 0 0.45rem 0.75rem;
+    }
+    .passi li::before {
+      content: '';
+      position: absolute;
+      left: -0.36rem;
+      top: 0.65em;
+      width: 0.6rem;
+      height: 0.6rem;
+      border-radius: 50%;
+      background: #145447;
+    }
+    .confronti div { border-top: 1px solid #b7c8be; padding-top: 0.45rem; margin-top: 0.45rem; }
+    .confronti dt { font-weight: 600; }
+    .confronti dd { margin: 0.1rem 0 0; }
+    .freccia { color: #145447; font-weight: 800; padding-inline: 0.18em; }
+    @media print {
+      .barra, .traccia, .riquadri span, .riquadro-evidenziato { print-color-adjust: exact; }
+    }
+  </style>
+  <link rel="stylesheet" href="stile.css">
+</head>
+<body class="pagina-storia">
+  <main>
+    <nav class="menu-storia" aria-label="Menu della storia">
+      <a href="index.html">Tutte le storie</a>
+      <div class="versioni">
+          <a class="versione" href="7A.html" aria-label="Il cancro nel mondo, 7A" aria-current="page">7A</a>
+          <a class="versione" href="7O.html" aria-label="Il cancro nel mondo, 7O">7O</a>
+      </div>
+    </nav>
+    <article aria-labelledby="titolo">
+      <h1 id="titolo">Il cancro nel mondo, due numeri da capire</h1>
+      <p>Il cancro è un gruppo di malattie. Comincia quando alcune cellule, le minuscole parti di cui è fatto il corpo, crescono senza controllo. Il cancro è più comune tra le persone anziane.</p>
+      <h2>Perché oggi si contano più morti?</h2>
+      <p>Tra il 1980 e il 2021, il numero di persone morte di cancro ogni anno nel mondo è più che raddoppiato. Per capire che cosa significa, bisogna sapere che dal 1980 la popolazione mondiale è cresciuta di quasi <strong>quattro miliardi di persone</strong>. Nel mondo ci sono anche più persone anziane.</p>
+      <p>Chi studia questi dati ha calcolato quante persone morivano ogni anno su uno stesso numero di abitanti. In questo confronto, le morti per cancro sono aumentate di poco meno del 20%. Se prima se ne contavano 100, dopo se ne contavano poco meno di 120.</p>
+      <h2>Che cosa cambia quando si tiene conto dell’età?</h2>
+      <p>Un gruppo con molte persone anziane può avere più morti per cancro di un gruppo con molte persone giovani. Per fare un confronto più preciso, chi studia i dati immagina due gruppi della stessa grandezza, con la stessa quantità di persone di ogni età.</p>
+      <p>In questo confronto le morti per cancro sono diminuite di oltre il 20%. Se prima, nel nostro esempio, se ne contavano 100, dopo se ne contavano <strong>meno di 80</strong>. In media, a parità di età, la probabilità di morire di cancro in un anno è più bassa rispetto al passato.</p>
+      <figure class="racconto-grafico" aria-labelledby="titolo-grafico">
+      <figcaption id="titolo-grafico">Le morti per cancro viste in tre modi</figcaption>
+      <p class="unita">In ogni riga, parti da 100 morti nel 1980.</p>
+      <dl class="confronti">
+      <div><dt>Tutti i morti per cancro nel mondo</dt><dd>100 <span class="freccia" aria-hidden="true">→</span> <strong>Oltre 200 nel 2021</strong></dd></div>
+      <div><dt>Morti su uno stesso numero di abitanti</dt><dd>100 <span class="freccia" aria-hidden="true">→</span> <strong>Poco meno di 120 nel 2021</strong></dd></div>
+      <div><dt>Morti su uno stesso numero di abitanti, con lo stesso numero di persone per ogni età</dt><dd>100 <span class="freccia" aria-hidden="true">→</span> <strong>Meno di 80 nel 2021</strong></dd></div>
+      </dl>
+      </figure>
+      <footer class="fonte-storia">
+        <p>Fonte: Hannah Ritchie, <a href="https://ourworldindata.org/data-insights/global-deaths-from-cancer-have-increased-but-the-world-has-made-progress-against-it" hreflang="en">Our World in Data</a>. <a href="https://creativecommons.org/licenses/by/4.0/deed.it" rel="license">CC BY 4.0</a>.</p>
+      </footer>
+    </article>
+    <nav class="passaggio-storie" aria-label="Ordine di lettura">
+      <a href="6O.html">Precedente <span>6O</span></a>
+      <a href="7O.html">Successiva <span>7O</span></a>
+    </nav>
+  </main>
+</body>
+</html>

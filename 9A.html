@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="dcterms.source" content="https://ourworldindata.org/data-insights/in-the-1980s-youth-literacy-was-higher-in-sub-saharan-africa-than-in-south-asia-its-now-the-opposite">
+  <link rel="license" href="https://creativecommons.org/licenses/by/4.0/deed.it">
+  <title>9A · Leggere e scrivere in due regioni del mondo</title>
+  <style>
+    :root {
+      color-scheme: light;
+      background: #f9f8f2;
+      color: #172620;
+      font-family: "Atkinson Hyperlegible Next", system-ui, sans-serif;
+    }
+    body { margin: 0; }
+    main {
+      max-width: 57ch;
+      margin-inline: auto;
+      padding: clamp(2rem, 6vw, 4.5rem) 1.15rem;
+      font-size: clamp(1.12rem, 2.2vw, 1.3rem);
+      line-height: 1.65;
+    }
+    h1, h2 {
+      color: #145447;
+      line-height: 1.2;
+      text-wrap: balance;
+    }
+    h1 {
+      margin: 0 0 1.4rem;
+      border-top: 4px solid #145447;
+      padding-top: 0.75rem;
+      font-size: clamp(2rem, 6vw, 3.15rem);
+    }
+    h2 {
+      margin: 1.65em 0 0.55em;
+      font-size: 1.25em;
+    }
+    p { margin: 0 0 1em; }
+    @media print {
+      :root { background: white; }
+      main { max-width: none; padding: 0; }
+      h1, h2 { break-after: avoid; }
+    }
+    .racconto-grafico {
+      margin: 1.35rem 0 1.55rem;
+      padding: clamp(0.75rem, 3.2vw, 1.25rem);
+      border: 1px solid #aebfb4;
+      border-radius: 0.75rem;
+      background: #fff;
+      font-size: 0.94em;
+      line-height: 1.42;
+      break-inside: avoid;
+    }
+    .racconto-grafico figcaption {
+      margin: 0 0 0.75rem;
+      color: #145447;
+      font-weight: 750;
+      font-size: 1.1em;
+    }
+    .racconto-grafico .unita {
+      margin: -0.3rem 0 0.85rem;
+      color: #344840;
+      font-size: 0.88em;
+    }
+    .misure, .passi, .confronti { margin: 0; padding: 0; }
+    .misura { margin: 0.65rem 0 0; }
+    .misura dt { font-weight: 600; }
+    .misura dd { margin: 0.1rem 0 0; }
+    .misura strong { font-variant-numeric: tabular-nums; }
+    .traccia {
+      display: block;
+      height: 0.68rem;
+      margin-top: 0.32rem;
+      border-radius: 0.25rem;
+      background: #e6eee9;
+    }
+    .barra {
+      display: block;
+      width: var(--quota);
+      height: 100%;
+      border-radius: inherit;
+      background: #146852;
+    }
+    .misura[data-tono="prima"] .barra { background: #375982; }
+    .misura[data-tono="calo"] .barra { background: #9c4a26; }
+    .gruppo-grafico + .gruppo-grafico {
+      margin-top: 0.85rem;
+      padding-top: 0.65rem;
+      border-top: 1px solid #b7c8be;
+    }
+    .gruppo-grafico p { margin: 0; font-weight: 750; }
+    .riquadri {
+      display: grid;
+      grid-template-columns: repeat(20, minmax(0, 1fr));
+      gap: min(0.23rem, 0.9vw);
+      max-width: 22rem;
+      margin: 0.8rem 0;
+    }
+    .riquadri span, .riquadro-evidenziato {
+      aspect-ratio: 1;
+      border-radius: 0.15rem;
+      background: #d7e5df;
+    }
+    .riquadri .nell-oceano, .riquadro-evidenziato { background: #145447; }
+    .spiegazione-riquadri {
+      display: flex;
+      gap: 0.5rem;
+      align-items: baseline;
+      margin: 0 !important;
+    }
+    .riquadro-evidenziato { width: 0.75em; flex: 0 0 0.75em; }
+    .passi { margin-left: 0.37rem; border-left: 2px solid #88a69a; list-style: none; }
+    .passi li {
+      position: relative;
+      display: grid;
+      grid-template-columns: 3.4em minmax(0, 1fr);
+      gap: 0.45rem;
+      padding: 0.23rem 0 0.45rem 0.75rem;
+    }
+    .passi li::before {
+      content: '';
+      position: absolute;
+      left: -0.36rem;
+      top: 0.65em;
+      width: 0.6rem;
+      height: 0.6rem;
+      border-radius: 50%;
+      background: #145447;
+    }
+    .confronti div { border-top: 1px solid #b7c8be; padding-top: 0.45rem; margin-top: 0.45rem; }
+    .confronti dt { font-weight: 600; }
+    .confronti dd { margin: 0.1rem 0 0; }
+    .freccia { color: #145447; font-weight: 800; padding-inline: 0.18em; }
+    @media print {
+      .barra, .traccia, .riquadri span, .riquadro-evidenziato { print-color-adjust: exact; }
+    }
+  </style>
+  <link rel="stylesheet" href="stile.css">
+</head>
+<body class="pagina-storia">
+  <main>
+    <nav class="menu-storia" aria-label="Menu della storia">
+      <a href="index.html">Tutte le storie</a>
+      <div class="versioni">
+          <a class="versione" href="9A.html" aria-label="Imparare a leggere e scrivere, 9A" aria-current="page">9A</a>
+          <a class="versione" href="9O.html" aria-label="Imparare a leggere e scrivere, 9O">9O</a>
+      </div>
+    </nav>
+    <article aria-labelledby="titolo">
+      <h1 id="titolo">Leggere e scrivere in due regioni del mondo</h1>
+      <p>Saper leggere e scrivere una frase sulla propria giornata è un modo per misurare l’<strong>alfabetizzazione</strong>. Una frase semplice potrebbe essere «Vado a scuola con mia sorella».</p>
+      <p>I dati di questa storia riguardano chi ha tra i 15 e i 24 anni. Confrontano l’Africa a sud del deserto del Sahara con l’Asia meridionale, dove si trova l’India.</p>
+      <h2>In quale regione più giovani sapevano leggere e scrivere?</h2>
+      <p>Nel 1985, nell’Africa a sud del Sahara, 63 giovani su 100 sapevano leggere e scrivere una frase semplice. In Asia meridionale erano 53 su 100. La regione africana aveva quindi <strong>10 giovani in più ogni 100</strong> che sapevano farlo.</p>
+      <p>Nel 2023, 38 anni dopo, i giovani con queste capacità erano 79 su 100 nella regione africana, cioè 16 in più ogni 100. In Asia meridionale erano 93 su 100, cioè 40 in più ogni 100. L’Asia meridionale è migliorata più in fretta e aveva circa <strong>14 giovani in più ogni 100</strong> che sapevano leggere e scrivere.</p>
+      <figure class="racconto-grafico" aria-labelledby="titolo-grafico">
+      <figcaption id="titolo-grafico">Giovani che sanno leggere e scrivere una frase semplice</figcaption>
+      <p class="unita">Ogni confronto riguarda giovani tra i 15 e i 24 anni.</p>
+      <div class="gruppo-grafico">
+      <p>Africa a sud del Sahara</p>
+      <dl class="misure">
+      <div class="misura" data-tono="prima">
+        <dt>1985</dt>
+        <dd><strong>63 su 100</strong><span class="traccia" aria-hidden="true"><span class="barra" style="--quota:63.000000000%"></span></span></dd>
+      </div>
+      <div class="misura">
+        <dt>2023</dt>
+        <dd><strong>79 su 100</strong><span class="traccia" aria-hidden="true"><span class="barra" style="--quota:79.000000000%"></span></span></dd>
+      </div>
+      </dl>
+      </div>
+      <div class="gruppo-grafico">
+      <p>Asia meridionale</p>
+      <dl class="misure">
+      <div class="misura" data-tono="prima">
+        <dt>1985</dt>
+        <dd><strong>53 su 100</strong><span class="traccia" aria-hidden="true"><span class="barra" style="--quota:53.000000000%"></span></span></dd>
+      </div>
+      <div class="misura">
+        <dt>2023</dt>
+        <dd><strong>93 su 100</strong><span class="traccia" aria-hidden="true"><span class="barra" style="--quota:93.000000000%"></span></span></dd>
+      </div>
+      </dl>
+      </div>
+      </figure>
+      <h2>Il cambiamento tra le giovani donne</h2>
+      <p>In Asia meridionale, negli anni Ottanta, circa 40 giovani donne su 100 sapevano leggere una frase semplice. Nel 2023 erano più di 90 su 100. Sono circa 50 in più ogni 100. La differenza tra ragazze e ragazzi è ormai quasi scomparsa.</p>
+      <footer class="fonte-storia">
+        <p>Fonte: Hannah Ritchie, <a href="https://ourworldindata.org/data-insights/in-the-1980s-youth-literacy-was-higher-in-sub-saharan-africa-than-in-south-asia-its-now-the-opposite" hreflang="en">Our World in Data</a>. <a href="https://creativecommons.org/licenses/by/4.0/deed.it" rel="license">CC BY 4.0</a>.</p>
+      </footer>
+    </article>
+    <nav class="passaggio-storie" aria-label="Ordine di lettura">
+      <a href="8O.html">Precedente <span>8O</span></a>
+      <a href="9O.html">Successiva <span>9O</span></a>
+    </nav>
+  </main>
+</body>
+</html>

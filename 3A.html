@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="dcterms.source" content="https://ourworldindata.org/data-insights/beef-production-has-been-the-largest-driver-of-deforestation-this-century">
+  <link rel="license" href="https://creativecommons.org/licenses/by/4.0/deed.it">
+  <title>3A · Perché si abbattono le foreste per produrre carne?</title>
+  <style>
+    :root {
+      color-scheme: light;
+      background: #f9f8f2;
+      color: #172620;
+      font-family: "Atkinson Hyperlegible Next", system-ui, sans-serif;
+    }
+    body { margin: 0; }
+    main {
+      max-width: 57ch;
+      margin-inline: auto;
+      padding: clamp(2rem, 6vw, 4.5rem) 1.15rem;
+      font-size: clamp(1.12rem, 2.2vw, 1.3rem);
+      line-height: 1.65;
+    }
+    h1, h2 {
+      color: #145447;
+      line-height: 1.2;
+      text-wrap: balance;
+    }
+    h1 {
+      margin: 0 0 1.4rem;
+      border-top: 4px solid #145447;
+      padding-top: 0.75rem;
+      font-size: clamp(2rem, 6vw, 3.15rem);
+    }
+    h2 {
+      margin: 1.65em 0 0.55em;
+      font-size: 1.25em;
+    }
+    p { margin: 0 0 1em; }
+    @media print {
+      :root { background: white; }
+      main { max-width: none; padding: 0; }
+      h1, h2 { break-after: avoid; }
+    }
+    .racconto-grafico {
+      margin: 1.35rem 0 1.55rem;
+      padding: clamp(0.75rem, 3.2vw, 1.25rem);
+      border: 1px solid #aebfb4;
+      border-radius: 0.75rem;
+      background: #fff;
+      font-size: 0.94em;
+      line-height: 1.42;
+      break-inside: avoid;
+    }
+    .racconto-grafico figcaption {
+      margin: 0 0 0.75rem;
+      color: #145447;
+      font-weight: 750;
+      font-size: 1.1em;
+    }
+    .racconto-grafico .unita {
+      margin: -0.3rem 0 0.85rem;
+      color: #344840;
+      font-size: 0.88em;
+    }
+    .misure, .passi, .confronti { margin: 0; padding: 0; }
+    .misura { margin: 0.65rem 0 0; }
+    .misura dt { font-weight: 600; }
+    .misura dd { margin: 0.1rem 0 0; }
+    .misura strong { font-variant-numeric: tabular-nums; }
+    .traccia {
+      display: block;
+      height: 0.68rem;
+      margin-top: 0.32rem;
+      border-radius: 0.25rem;
+      background: #e6eee9;
+    }
+    .barra {
+      display: block;
+      width: var(--quota);
+      height: 100%;
+      border-radius: inherit;
+      background: #146852;
+    }
+    .misura[data-tono="prima"] .barra { background: #375982; }
+    .misura[data-tono="calo"] .barra { background: #9c4a26; }
+    .gruppo-grafico + .gruppo-grafico {
+      margin-top: 0.85rem;
+      padding-top: 0.65rem;
+      border-top: 1px solid #b7c8be;
+    }
+    .gruppo-grafico p { margin: 0; font-weight: 750; }
+    .riquadri {
+      display: grid;
+      grid-template-columns: repeat(20, minmax(0, 1fr));
+      gap: min(0.23rem, 0.9vw);
+      max-width: 22rem;
+      margin: 0.8rem 0;
+    }
+    .riquadri span, .riquadro-evidenziato {
+      aspect-ratio: 1;
+      border-radius: 0.15rem;
+      background: #d7e5df;
+    }
+    .riquadri .nell-oceano, .riquadro-evidenziato { background: #145447; }
+    .spiegazione-riquadri {
+      display: flex;
+      gap: 0.5rem;
+      align-items: baseline;
+      margin: 0 !important;
+    }
+    .riquadro-evidenziato { width: 0.75em; flex: 0 0 0.75em; }
+    .passi { margin-left: 0.37rem; border-left: 2px solid #88a69a; list-style: none; }
+    .passi li {
+      position: relative;
+      display: grid;
+      grid-template-columns: 3.4em minmax(0, 1fr);
+      gap: 0.45rem;
+      padding: 0.23rem 0 0.45rem 0.75rem;
+    }
+    .passi li::before {
+      content: '';
+      position: absolute;
+      left: -0.36rem;
+      top: 0.65em;
+      width: 0.6rem;
+      height: 0.6rem;
+      border-radius: 50%;
+      background: #145447;
+    }
+    .confronti div { border-top: 1px solid #b7c8be; padding-top: 0.45rem; margin-top: 0.45rem; }
+    .confronti dt { font-weight: 600; }
+    .confronti dd { margin: 0.1rem 0 0; }
+    .freccia { color: #145447; font-weight: 800; padding-inline: 0.18em; }
+    @media print {
+      .barra, .traccia, .riquadri span, .riquadro-evidenziato { print-color-adjust: exact; }
+    }
+  </style>
+  <link rel="stylesheet" href="stile.css">
+</head>
+<body class="pagina-storia">
+  <main>
+    <nav class="menu-storia" aria-label="Menu della storia">
+      <a href="index.html">Tutte le storie</a>
+      <div class="versioni">
+          <a class="versione" href="3O.html" aria-label="Carne bovina e foreste, 3O">3O</a>
+          <a class="versione" href="3A.html" aria-label="Carne bovina e foreste, 3A" aria-current="page">3A</a>
+      </div>
+    </nav>
+    <article aria-labelledby="titolo">
+      <h1 id="titolo">Perché si abbattono le foreste per produrre carne?</h1>
+      <p>Per coltivare o allevare animali serve terreno. A volte, per fare spazio, si abbatte una foresta. Per esempio, un terreno che prima era coperto di alberi può diventare un pascolo, cioè un campo dove gli animali mangiano l’erba.</p>
+      <h2>Quanto terreno ha perso la sua foresta?</h2>
+      <p>Dal 2001 al 2023, nel mondo sono stati abbattuti circa <strong>128 milioni di ettari</strong> di foresta per fare spazio a coltivazioni, allevamenti o piantagioni di alberi. Un ettaro è grande come un quadrato di 100 metri per lato. Tutta la superficie abbattuta equivale a circa cinque volte quella del Regno Unito.</p>
+      <h2>La carne bovina al primo posto</h2>
+      <p>Su 100 ettari di foresta abbattuti per questi usi, <strong>41</strong> sono serviti per produrre carne bovina, cioè carne di animali come mucche e manzi. Nella maggior parte dei casi si sono creati pascoli, soprattutto in Brasile e in altri paesi dell’America Latina.</p>
+      <p>Al secondo posto ci sono piante coltivate per ricavarne olio, come la soia e la palma da olio. Hanno occupato 16 ettari ogni 100. Per produrre carne bovina sono stati quindi abbattuti <strong>25 ettari in più ogni 100</strong>, più del doppio della superficie disboscata per queste piante.</p>
+      <p>In alcune zone si sono abbattute foreste anche per coltivare alberi da legno, cereali, cacao o caffè. In Indonesia e Malaysia, negli ultimi anni del periodo studiato, si sono abbattute meno foreste per produrre olio di palma.</p>
+      <figure class="racconto-grafico" aria-labelledby="titolo-grafico">
+      <figcaption id="titolo-grafico">Per che cosa si è fatto spazio?</figcaption>
+      <p class="unita">Quattro usi su 100 ettari di foresta abbattuti per campi, allevamenti e piantagioni.</p>
+      <dl class="misure">
+      <div class="misura">
+        <dt>Carne bovina</dt>
+        <dd><strong>41 ettari su 100</strong><span class="traccia" aria-hidden="true"><span class="barra" style="--quota:41.000000000%"></span></span></dd>
+      </div>
+      <div class="misura" data-tono="prima">
+        <dt>Piante da olio</dt>
+        <dd><strong>16 ettari su 100</strong><span class="traccia" aria-hidden="true"><span class="barra" style="--quota:16.000000000%"></span></span></dd>
+      </div>
+      <div class="misura" data-tono="prima">
+        <dt>Alberi per carta e legno</dt>
+        <dd><strong>12 ettari su 100</strong><span class="traccia" aria-hidden="true"><span class="barra" style="--quota:12.000000000%"></span></span></dd>
+      </div>
+      <div class="misura" data-tono="prima">
+        <dt>Cereali</dt>
+        <dd><strong>12 ettari su 100</strong><span class="traccia" aria-hidden="true"><span class="barra" style="--quota:12.000000000%"></span></span></dd>
+      </div>
+      </dl>
+      </figure>
+      <footer class="fonte-storia">
+        <p>Fonte: Hannah Ritchie, <a href="https://ourworldindata.org/data-insights/beef-production-has-been-the-largest-driver-of-deforestation-this-century" hreflang="en">Our World in Data</a>. <a href="https://creativecommons.org/licenses/by/4.0/deed.it" rel="license">CC BY 4.0</a>.</p>
+      </footer>
+    </article>
+    <nav class="passaggio-storie" aria-label="Ordine di lettura">
+      <a href="3O.html">Precedente <span>3O</span></a>
+      <a href="4O.html">Successiva <span>4O</span></a>
+    </nav>
+  </main>
+</body>
+</html>

@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="dcterms.source" content="https://ourworldindata.org/data-insights/nine-in-ten-people-in-the-world-were-in-the-range-of-a-4g-network-in-2023">
+  <link rel="license" href="https://creativecommons.org/licenses/by/4.0/deed.it">
+  <title>10A · Quante persone raggiunge il 4G?</title>
+  <style>
+    :root {
+      color-scheme: light;
+      background: #f9f8f2;
+      color: #172620;
+      font-family: "Atkinson Hyperlegible Next", system-ui, sans-serif;
+    }
+    body { margin: 0; }
+    main {
+      max-width: 57ch;
+      margin-inline: auto;
+      padding: clamp(2rem, 6vw, 4.5rem) 1.15rem;
+      font-size: clamp(1.12rem, 2.2vw, 1.3rem);
+      line-height: 1.65;
+    }
+    h1, h2 {
+      color: #145447;
+      line-height: 1.2;
+      text-wrap: balance;
+    }
+    h1 {
+      margin: 0 0 1.4rem;
+      border-top: 4px solid #145447;
+      padding-top: 0.75rem;
+      font-size: clamp(2rem, 6vw, 3.15rem);
+    }
+    h2 {
+      margin: 1.65em 0 0.55em;
+      font-size: 1.25em;
+    }
+    p { margin: 0 0 1em; }
+    @media print {
+      :root { background: white; }
+      main { max-width: none; padding: 0; }
+      h1, h2 { break-after: avoid; }
+    }
+    .racconto-grafico {
+      margin: 1.35rem 0 1.55rem;
+      padding: clamp(0.75rem, 3.2vw, 1.25rem);
+      border: 1px solid #aebfb4;
+      border-radius: 0.75rem;
+      background: #fff;
+      font-size: 0.94em;
+      line-height: 1.42;
+      break-inside: avoid;
+    }
+    .racconto-grafico figcaption {
+      margin: 0 0 0.75rem;
+      color: #145447;
+      font-weight: 750;
+      font-size: 1.1em;
+    }
+    .racconto-grafico .unita {
+      margin: -0.3rem 0 0.85rem;
+      color: #344840;
+      font-size: 0.88em;
+    }
+    .misure, .passi, .confronti { margin: 0; padding: 0; }
+    .misura { margin: 0.65rem 0 0; }
+    .misura dt { font-weight: 600; }
+    .misura dd { margin: 0.1rem 0 0; }
+    .misura strong { font-variant-numeric: tabular-nums; }
+    .traccia {
+      display: block;
+      height: 0.68rem;
+      margin-top: 0.32rem;
+      border-radius: 0.25rem;
+      background: #e6eee9;
+    }
+    .barra {
+      display: block;
+      width: var(--quota);
+      height: 100%;
+      border-radius: inherit;
+      background: #146852;
+    }
+    .misura[data-tono="prima"] .barra { background: #375982; }
+    .misura[data-tono="calo"] .barra { background: #9c4a26; }
+    .gruppo-grafico + .gruppo-grafico {
+      margin-top: 0.85rem;
+      padding-top: 0.65rem;
+      border-top: 1px solid #b7c8be;
+    }
+    .gruppo-grafico p { margin: 0; font-weight: 750; }
+    .riquadri {
+      display: grid;
+      grid-template-columns: repeat(20, minmax(0, 1fr));
+      gap: min(0.23rem, 0.9vw);
+      max-width: 22rem;
+      margin: 0.8rem 0;
+    }
+    .riquadri span, .riquadro-evidenziato {
+      aspect-ratio: 1;
+      border-radius: 0.15rem;
+      background: #d7e5df;
+    }
+    .riquadri .nell-oceano, .riquadro-evidenziato { background: #145447; }
+    .spiegazione-riquadri {
+      display: flex;
+      gap: 0.5rem;
+      align-items: baseline;
+      margin: 0 !important;
+    }
+    .riquadro-evidenziato { width: 0.75em; flex: 0 0 0.75em; }
+    .passi { margin-left: 0.37rem; border-left: 2px solid #88a69a; list-style: none; }
+    .passi li {
+      position: relative;
+      display: grid;
+      grid-template-columns: 3.4em minmax(0, 1fr);
+      gap: 0.45rem;
+      padding: 0.23rem 0 0.45rem 0.75rem;
+    }
+    .passi li::before {
+      content: '';
+      position: absolute;
+      left: -0.36rem;
+      top: 0.65em;
+      width: 0.6rem;
+      height: 0.6rem;
+      border-radius: 50%;
+      background: #145447;
+    }
+    .confronti div { border-top: 1px solid #b7c8be; padding-top: 0.45rem; margin-top: 0.45rem; }
+    .confronti dt { font-weight: 600; }
+    .confronti dd { margin: 0.1rem 0 0; }
+    .freccia { color: #145447; font-weight: 800; padding-inline: 0.18em; }
+    @media print {
+      .barra, .traccia, .riquadri span, .riquadro-evidenziato { print-color-adjust: exact; }
+    }
+  </style>
+  <link rel="stylesheet" href="stile.css">
+</head>
+<body class="pagina-storia">
+  <main>
+    <nav class="menu-storia" aria-label="Menu della storia">
+      <a href="index.html">Tutte le storie</a>
+      <div class="versioni">
+          <a class="versione" href="10A.html" aria-label="La copertura della rete 4G, 10A" aria-current="page">10A</a>
+          <a class="versione" href="10O.html" aria-label="La copertura della rete 4G, 10O">10O</a>
+      </div>
+    </nav>
+    <article aria-labelledby="titolo">
+      <h1 id="titolo">Quante persone raggiunge il 4G?</h1>
+      <p>Un telefono può collegarsi a Internet grazie al segnale di un’antenna. Il <strong>4G</strong> è un tipo di rete che permette di usare Internet sul telefono. Se il segnale di questa rete arriva nel luogo in cui vivi, quel luogo è coperto dal 4G.</p>
+      <h2>La rete raggiunge molte più persone</h2>
+      <p>Nel 2015 vivevano in un luogo coperto dal 4G <strong>44 persone su 100</strong> nel mondo. Nel 2023, otto anni dopo, erano <strong>90 su 100</strong>, cioè 9 su 10. In altre parole, la rete raggiungeva 46 persone in più ogni 100.</p>
+      <p>In Africa, a sud del deserto del Sahara, si è passati da 11 persone su 100 a 63 su 100. Sono 52 in più ogni 100. Nel 2023, dunque, in questa parte dell’Africa la rete raggiungeva più della metà delle persone. Nel mondo ne raggiungeva 9 su 10.</p>
+      <figure class="racconto-grafico" aria-labelledby="titolo-grafico">
+      <figcaption id="titolo-grafico">Persone che vivono dove arriva il segnale 4G</figcaption>
+      <div class="gruppo-grafico">
+      <p>Nel mondo</p>
+      <dl class="misure">
+      <div class="misura" data-tono="prima">
+        <dt>2015</dt>
+        <dd><strong>44 su 100</strong><span class="traccia" aria-hidden="true"><span class="barra" style="--quota:44.000000000%"></span></span></dd>
+      </div>
+      <div class="misura">
+        <dt>2023</dt>
+        <dd><strong>90 su 100</strong><span class="traccia" aria-hidden="true"><span class="barra" style="--quota:90.000000000%"></span></span></dd>
+      </div>
+      </dl>
+      </div>
+      <div class="gruppo-grafico">
+      <p>In Africa, a sud del Sahara</p>
+      <dl class="misure">
+      <div class="misura" data-tono="prima">
+        <dt>2015</dt>
+        <dd><strong>11 su 100</strong><span class="traccia" aria-hidden="true"><span class="barra" style="--quota:11.000000000%"></span></span></dd>
+      </div>
+      <div class="misura">
+        <dt>2023</dt>
+        <dd><strong>63 su 100</strong><span class="traccia" aria-hidden="true"><span class="barra" style="--quota:63.000000000%"></span></span></dd>
+      </div>
+      </dl>
+      </div>
+      </figure>
+      <h2>Il segnale è una parte della storia</h2>
+      <p>Immagina che il segnale 4G arrivi a casa tua. Per usarlo ti servono anche un apparecchio adatto, come un telefono, e un servizio che ti permetta di collegarti. I dati ci dicono quante persone vivono dove arriva il segnale. Alcune di loro possono ancora essere senza Internet.</p>
+      <footer class="fonte-storia">
+        <p>Fonte: Hannah Ritchie, <a href="https://ourworldindata.org/data-insights/nine-in-ten-people-in-the-world-were-in-the-range-of-a-4g-network-in-2023" hreflang="en">Our World in Data</a>. <a href="https://creativecommons.org/licenses/by/4.0/deed.it" rel="license">CC BY 4.0</a>.</p>
+      </footer>
+    </article>
+    <nav class="passaggio-storie" aria-label="Ordine di lettura">
+      <a href="9O.html">Precedente <span>9O</span></a>
+      <a href="10O.html">Successiva <span>10O</span></a>
+    </nav>
+  </main>
+</body>
+</html>

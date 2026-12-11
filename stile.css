@@ -1,0 +1,90 @@
+body.pagina-menu, body.pagina-storia {
+  margin: 0;
+  background: #f9f8f2;
+  color: #172620;
+  font-family: "Atkinson Hyperlegible Next", system-ui, sans-serif;
+}
+.pagina-menu main, .pagina-storia main {
+  box-sizing: content-box;
+  width: auto;
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: clamp(1.3rem, 5vw, 3.2rem) clamp(1rem, 4vw, 1.75rem);
+}
+.pagina-storia main {
+  font-size: clamp(1.12rem, 2.2vw, 1.3rem);
+  line-height: 1.65;
+}
+.pagina-menu h1, .pagina-storia h1 {
+  border: 0;
+  padding: 0;
+  color: #145447;
+  font: 750 clamp(2rem, 6vw, 3.05rem)/1.14 "Atkinson Hyperlegible Next", system-ui, sans-serif;
+}
+.pagina-storia h1 { margin: 1.3rem 0 1.2rem; }
+.pagina-storia header { border: 0; padding: 0; }
+.pagina-storia .body {
+  font: inherit;
+  border-top: 0;
+  padding-top: 0;
+}
+.pagina-menu h1 { margin: 0 0 1.35rem; }
+.pagina-menu a, .menu-storia a, .passaggio-storie a, .fonte-storia a { color: #145447; }
+.pagina-menu a:focus-visible, .menu-storia a:focus-visible, .passaggio-storie a:focus-visible {
+  outline: 3px solid #145447;
+  outline-offset: 3px;
+}
+.menu-storia, .passaggio-storie {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.65rem 1rem;
+  font: 650 0.92rem/1.35 system-ui, sans-serif;
+}
+.menu-storia {
+  padding-bottom: 0.8rem;
+  border-bottom: 1px solid #aebfb4;
+}
+.menu-storia > a { padding-block: 0.6em; }
+.versioni { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.versioni a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0.4rem;
+  border: 1px solid #90ab9f;
+  border-radius: 0.3rem;
+  background: #fff;
+  text-decoration: none;
+  font-weight: 750;
+}
+.versioni a:hover { background: #e4efe9; }
+.versioni a[aria-current="page"] { color: #fff; background: #145447; border-color: #145447; }
+.elenco-storie { margin: 0; padding: 0; list-style: none; }
+.elenco-storie li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  padding: 0.65rem 0;
+  border-top: 1px solid #aebfb4;
+}
+.elenco-storie li:last-child { border-bottom: 1px solid #aebfb4; }
+.elenco-storie li > span { font-size: 1.05rem; line-height: 1.4; font-weight: 600; }
+.fonte-storia {
+  margin-top: 1.7rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid #aebfb4;
+  color: #395147;
+  font: 0.9rem/1.45 system-ui, sans-serif;
+}
+.passaggio-storie { margin-top: 1.2rem; }
+.passaggio-storie span { white-space: nowrap; }
+@media print {
+  .menu-storia, .passaggio-storie { display: none; }
+  .pagina-storia main { max-width: none; padding: 0; }
+}
