@@ -79,6 +79,7 @@
 
   function mostra(id, classe, stile = "") {
     const modello = document.getElementById(id);
+    schermata.querySelector("audio")?.pause();
     document.body.className = classe;
     stileLettura.textContent = stile;
     schermata.replaceChildren(modello.content.cloneNode(true));

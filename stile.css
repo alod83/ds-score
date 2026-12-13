@@ -367,3 +367,23 @@ body.pagina-menu, body.pagina-storia {
 .esito-giusto { background: #e4efe9; color: #145447; }
 .esito-da-rivedere { background: #fbebe1; color: #713e20; }
 .azioni-fine { display: flex; flex-wrap: wrap; align-items: center; gap: 0.65rem 1rem; margin-top: 1.4rem; }
+
+.audio-storia {
+  margin: 0 0 1.35rem;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid #aebfb4;
+  border-radius: 0.6rem;
+  background: #e4efe9;
+}
+.audio-storia p {
+  margin: 0 0 0.4rem;
+  color: #145447;
+  font: 700 1rem/1.35 system-ui, sans-serif;
+}
+.audio-storia audio {
+  display: block;
+  width: min(100%, 28rem);
+}
+@media print {
+  .audio-storia { display: none; }
+}
